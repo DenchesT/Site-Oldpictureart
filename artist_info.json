@@ -8,11 +8,11 @@
   },
   "Александр Жан-Батист Брюн": {
     "born": 1853,
+    "checked": "2026-11-19",
     "died": 1941,
-    "wikidata": null,
-    "wikipedia": "https://fr.wikipedia.org/wiki/Alexandre_Jean-Baptiste_Brun",
     "source": "https://fr.wikipedia.org/wiki/Alexandre_Jean-Baptiste_Brun",
-    "checked": "2026-11-19"
+    "wikidata": null,
+    "wikipedia": "https://fr.wikipedia.org/wiki/Alexandre_Jean-Baptiste_Brun"
   },
   "Александр Иванович Морозов": {
     "born": 1835,
@@ -57,14 +57,14 @@
     "wikipedia": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%88%2C_%D0%90%D0%BD%D0%BD%D0%B0"
   },
   "Анонимные художники, Феликс Огюстен Милиус, Александр-Огюст Розе, Альфред Адольф Ленгле, Огюст Русслен, Огюст Александр Хирш, Эмиль-Анри Лапорт, Огюст Ренуар, Поль Милье, Леонс-Люсьен Кордье, Альбер Дарье": {
-    "collective": true,
     "born": null,
-    "died": null,
-    "wikidata": null,
-    "wikipedia": "",
     "checked": "2026-11-19",
+    "collective": true,
+    "died": null,
+    "note": "Коллективное авторство; общие годы жизни неприменимы. Музейная карточка указывает Anonyme.",
     "source": "https://parismuseescollections.paris.fr/fr/petit-palais/oeuvres/quarante-trois-portraits-de-peintres-de-l-atelier-gleyre",
-    "note": "Коллективное авторство; общие годы жизни неприменимы. Музейная карточка указывает Anonyme."
+    "wikidata": null,
+    "wikipedia": ""
   },
   "Анри Жан Гийом Мартен": {
     "born": 1860,
@@ -89,11 +89,11 @@
   },
   "Аурелиано де Беруэте": {
     "born": 1845,
+    "checked": "2026-11-19",
     "died": 1912,
-    "wikidata": null,
-    "wikipedia": "https://es.wikipedia.org/wiki/Aureliano_de_Beruete",
     "source": "https://www.carmenthyssenmalaga.org/artista/aureliano-de-beruete-y-moret",
-    "checked": "2026-11-19"
+    "wikidata": null,
+    "wikipedia": "https://es.wikipedia.org/wiki/Aureliano_de_Beruete"
   },
   "Берта Мари Полин Моризо": {
     "born": 1841,
@@ -230,11 +230,11 @@
   },
   "Жан Батист Эдуар Детай": {
     "born": 1848,
+    "checked": "2026-11-19",
     "died": 1912,
-    "wikidata": "Q724148",
-    "wikipedia": "https://en.wikipedia.org/wiki/Édouard_Detaille",
     "source": "https://www.musee-orsay.fr/fr/ressources/repertoire-artistes-personnalites/edouard-detaille-10956",
-    "checked": "2026-11-19"
+    "wikidata": "Q724148",
+    "wikipedia": "https://en.wikipedia.org/wiki/Édouard_Detaille"
   },
   "Жан Дезире Гюстав Курбе": {
     "born": 1819,
@@ -273,11 +273,11 @@
   },
   "Закари Астрюк": {
     "born": 1833,
+    "checked": "2026-11-19",
     "died": 1907,
-    "wikidata": "Q50656",
-    "wikipedia": "https://en.wikipedia.org/wiki/Zacharie_Astruc",
     "source": "https://catalogue.bnf.fr/ark:/12148/cb12105995t.public",
-    "checked": "2026-11-19"
+    "wikidata": "Q50656",
+    "wikipedia": "https://en.wikipedia.org/wiki/Zacharie_Astruc"
   },
   "Иван Николаевич Крамской": {
     "born": 1837,
@@ -386,11 +386,11 @@
   },
   "Людовик Пьетт-Монфуко": {
     "born": 1826,
+    "checked": "2026-11-19",
     "died": 1878,
-    "wikidata": "Q3266159",
-    "wikipedia": "https://en.wikipedia.org/wiki/Ludovic_Piette",
     "source": "https://www.musee-orsay.fr/fr/ressources/repertoire-artistes-personnalites/ludovic-jean-baptiste-piette-19971",
-    "checked": "2026-11-19"
+    "wikidata": "Q3266159",
+    "wikipedia": "https://en.wikipedia.org/wiki/Ludovic_Piette"
   },
   "Макс Либерман": {
     "born": 1847,
@@ -455,6 +455,13 @@
     "wikidata": "Q296",
     "wikipedia": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B5%2C_%D0%9A%D0%BB%D0%BE%D0%B4"
   },
+  "Павле Паја Јовановић": {
+    "born": null,
+    "checked": "2026-11-28",
+    "died": null,
+    "wikidata": null,
+    "wikipedia": ""
+  },
   "Пол Джозеф Константин Габриэль": {
     "born": 1843,
     "checked": "2026-10-20",
@@ -499,11 +506,11 @@
   },
   "Сантьяго Рузиньол-и-Пратс": {
     "born": 1861,
+    "checked": "2026-11-19",
     "died": 1931,
-    "wikidata": "Q366930",
-    "wikipedia": "https://en.wikipedia.org/wiki/Santiago_Rusiñol",
     "source": "https://www.museunacional.cat/es/santiago-rusinol",
-    "checked": "2026-11-19"
+    "wikidata": "Q366930",
+    "wikipedia": "https://en.wikipedia.org/wiki/Santiago_Rusiñol"
   },
   "Станислав Юлианович Жуковский": {
     "born": 1873,
@@ -584,11 +591,11 @@
   },
   "Хелмер Осслунд": {
     "born": 1866,
+    "checked": "2026-11-19",
     "died": 1938,
-    "wikidata": "Q6030401",
-    "wikipedia": "https://en.wikipedia.org/wiki/Helmer_Osslund",
     "source": "https://collection.nationalmuseum.se/en/artists/artist/3229/",
-    "checked": "2026-11-19"
+    "wikidata": "Q6030401",
+    "wikipedia": "https://en.wikipedia.org/wiki/Helmer_Osslund"
   },
   "Шарль Теофил Ангран": {
     "born": 1854,
@@ -620,19 +627,19 @@
   },
   "Элисео Мейфрен-и-Роч": {
     "born": 1857,
+    "checked": "2026-11-19",
     "died": 1940,
-    "wikidata": "Q8774927",
-    "wikipedia": "https://en.wikipedia.org/wiki/Eliseu_Meifrèn",
     "source": "https://www.museunacional.cat/en/eliseu-meifren",
-    "checked": "2026-11-19"
+    "wikidata": "Q8774927",
+    "wikipedia": "https://en.wikipedia.org/wiki/Eliseu_Meifrèn"
   },
   "Эмильен Мюло-Дюриваж": {
     "born": 1838,
+    "checked": "2026-11-19",
     "died": 1920,
-    "wikidata": null,
-    "wikipedia": "https://fr.wikipedia.org/wiki/Émilien_Mulot-Durivage",
     "source": "https://books.ub.uni-heidelberg.de/arthistoricum/catalog/view/881/1477/117616",
-    "checked": "2026-11-19"
+    "wikidata": null,
+    "wikipedia": "https://fr.wikipedia.org/wiki/Émilien_Mulot-Durivage"
   },
   "Ялмар Эйлиф Эммануэл Петерссен": {
     "born": 1852,

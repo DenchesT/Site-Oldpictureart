@@ -722,5 +722,14 @@
     "display_name": "Richard Green Fine Paintings, Лондон",
     "source": "override",
     "precision": "exact"
+  },
+  "Национальный музей Панчево, Панчево": {
+    "lat": 44.873888888889,
+    "lon": 20.651944444444,
+    "display_name": "Панчево",
+    "source": "wikidata:Q205432",
+    "precision": "approx",
+    "query": "Национальный музей Панчево, Панчево",
+    "hint": "\n"
   }
 }
