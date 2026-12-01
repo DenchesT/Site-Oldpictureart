@@ -24,10 +24,11 @@
     "wikidata": null
   },
   "Камиль-Леопольд Кабайо-Лассаль": {
-    "checked": "2026-12-01",
-    "country": null,
-    "school": null,
-    "wikidata": null
+    "school": "fr",
+    "country": "Франция",
+    "wikidata": "Q21461407",
+    "source": "https://www.peintres-ecouen.com/camille-leopold-cabaillot-lassalle/",
+    "checked": "2026-12-02"
   },
   "Максимилиан Эмиль Луи Мофра": {
     "checked": "2026-09-23",
@@ -42,10 +43,11 @@
     "wikidata": "Q296"
   },
   "Павле Паја Јовановић": {
-    "checked": "2026-11-28",
-    "country": null,
-    "school": null,
-    "wikidata": null
+    "school": "rs",
+    "country": "Сербия",
+    "wikidata": "Q260892",
+    "source": "https://www.sanu.ac.rs/en/member/jovanovic-pavle-paja/",
+    "checked": "2026-12-02"
   },
   "Пол Джозеф Константин Габриэль": {
     "checked": "2026-10-17",

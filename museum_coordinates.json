@@ -724,12 +724,10 @@
     "precision": "exact"
   },
   "Национальный музей Панчево, Панчево": {
-    "lat": 44.873888888889,
-    "lon": 20.651944444444,
-    "display_name": "Панчево",
-    "source": "wikidata:Q205432",
-    "precision": "approx",
-    "query": "Национальный музей Панчево, Панчево",
-    "hint": "\n"
+    "lat": 44.8716862,
+    "lon": 20.6403838,
+    "display_name": "Национальный музей Панчево, Панчево",
+    "source": "override",
+    "precision": "exact"
   }
 }

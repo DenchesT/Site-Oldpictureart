@@ -198,6 +198,7 @@ ok("поправка в artist_schools.json главнее Wikidata", r["Хан�
 
 # ------------------------------------------------------------ страны → школы
 COUNTRY_CASES = {
+    "Kingdom of Serbia": "rs", "Yugoslavia": "rs",
     "Russian Empire": "ru", "Soviet Union": "ru", "Kingdom of Prussia": "de",
     "Austria-Hungary": "de", "Switzerland": "de", "Grand Duchy of Finland": "north",
     "Sweden": "north", "United Kingdom of the Netherlands": "nl", "Spanish Netherlands": "nl",
@@ -207,6 +208,8 @@ COUNTRY_CASES = {
 }
 wrong = {k: gq.school_from_country(k) for k, v in COUNTRY_CASES.items() if gq.school_from_country(k) != v}
 ok("исторические страны переводятся в школы верно", not wrong, str(wrong))
+ok("сербская фамилия с буквами Ј и ћ распознаётся без сети",
+   gq.school_of("Павле Паја Јовановић") == "rs")
 
 # ------------------------------------------------------------ год создания
 YEARS = {

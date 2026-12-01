@@ -1,6 +1,6 @@
 {
   "_как": "Архив завершившихся выставок Old Picture Art. Записи сохраняются целиком и не публикуются в текущей афише.",
-  "updated": "2026-11-23",
+  "updated": "2026-12-01",
   "exhibitions": [
     {
       "title": "Хрупкое искусство. Пастель из фондов графики XVIII — начала XX века",
@@ -460,6 +460,44 @@
       "address_source": "https://www.hermitagemuseum.org/news/visitus2020/visitus2020_item/route_mc/",
       "lat": 59.941384,
       "lon": 30.3160857
+    },
+    {
+      "title": "Совсем не тот Плюшкин. К 150-летию Псковского музея",
+      "venue": "Псковский музей-заповедник, главное здание",
+      "city": "Псков",
+      "country": "Россия",
+      "start": "2026-05-29",
+      "end": "2026-11-26",
+      "url": "https://museumpskov.ru/expositions?slug=vystavka_sovsem_ne_tot_plyushkin",
+      "note": "Около 600 предметов собрания Ф. М. Плюшкина и музеев: иконы, лицевое шитьё, портреты из Русского музея, фарфор Эрмитажа",
+      "tags": [
+        "russian",
+        "old"
+      ],
+      "lat": 57.81198,
+      "lon": 28.33747,
+      "museum": "Картинная галерея Псковского музея-заповедника",
+      "address": "Улица Некрасова, 7, Псков",
+      "address_source": "https://pskovmuseum.ru/",
+      "source": "https://museumpskov.ru/expositions?slug=vystavka_sovsem_ne_tot_plyushkin"
+    },
+    {
+      "title": "Окрестности Санкт-Петербурга в гравюрах и литографиях XIX века",
+      "venue": "Русский музей, Михайловский дворец",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-08-05",
+      "end": "2026-11-30",
+      "url": "https://rusmuseum.ru/exhibitions/archive/okrestnosti-sankt-peterburga-v-gravyurakh-i-litografiyakh-khikh-veka-iz-sobraniya-russkogo-muzeya/",
+      "source": "https://rusmuseum.ru/exhibitions/archive/okrestnosti-sankt-peterburga-v-gravyurakh-i-litografiyakh-khikh-veka-iz-sobraniya-russkogo-muzeya/",
+      "address": "Санкт-Петербург, Инженерная ул., 4",
+      "note": "Около 100 гравюр и литографий XIX века из собрания Русского музея, посвящённых окрестностям Петербурга",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "artists": [],
+      "query": "Санкт-Петербург, Инженерная ул., 4"
     }
   ]
 }

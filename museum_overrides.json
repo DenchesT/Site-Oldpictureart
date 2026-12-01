@@ -542,5 +542,16 @@
     "address": "147 New Bond Street, London W1S 2TS",
     "address_source": "https://www.richardgreen.com/contact",
     "coordinates_source": "https://www.openstreetmap.org/way/605458715"
+  },
+  "Национальный музей Панчево, Панчево": {
+    "lat": 44.8716862,
+    "lon": 20.6403838,
+    "address": "Трг краља Петра I 7, 26101 Панчево, Србија",
+    "site": "https://www.muzejpancevo.rs/",
+    "city": "Панчево",
+    "country": "Сербия",
+    "address_source": "https://www.muzejpancevo.rs/kontakt/",
+    "coordinates_source": "https://www.openstreetmap.org/way/900563226",
+    "checked": "2026-12-02"
   }
 }

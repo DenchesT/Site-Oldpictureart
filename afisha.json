@@ -1,6 +1,6 @@
 {
   "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Подробнее — README, раздел «Афиша». Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
-  "updated": "2026-11-23",
+  "updated": "2026-12-01",
   "exhibitions": [
     {
       "title": "Айвазовский",
@@ -1946,25 +1946,6 @@
       "address_source": "https://tula.shm.ru/event/farfor-moskovskogo-kremlya-neizvestnaya-kollekciya/"
     },
     {
-      "title": "Совсем не тот Плюшкин. К 150-летию Псковского музея",
-      "venue": "Псковский музей-заповедник, главное здание",
-      "city": "Псков",
-      "country": "Россия",
-      "start": "2026-05-28",
-      "end": "2026-11-26",
-      "url": "https://pln-pskov.ru/culture/588981.html",
-      "note": "Около 600 предметов собрания Ф. М. Плюшкина и музеев: иконы, лицевое шитьё, портреты из Русского музея, фарфор Эрмитажа",
-      "tags": [
-        "russian",
-        "old"
-      ],
-      "lat": 57.81198,
-      "lon": 28.33747,
-      "museum": "Картинная галерея Псковского музея-заповедника",
-      "address": "Улица Некрасова, 7, Псков",
-      "address_source": "https://pskovmuseum.ru/"
-    },
-    {
       "title": "Точка и линия",
       "venue": "Филиал Третьяковской галереи в Калининграде",
       "city": "Калининград",
@@ -3031,24 +3012,6 @@
       "museum_site": "https://kirov-artmuzeum.ru"
     },
     {
-      "title": "Окрестности Санкт-Петербурга в гравюрах и литографиях XIX века",
-      "venue": "Русский музей, Михайловский дворец",
-      "city": "Санкт-Петербург",
-      "country": "Россия",
-      "start": "2026-08-05",
-      "end": "2026-11-30",
-      "url": "https://rusmuseum.ru/museums/mikhailovsky-palace/",
-      "source": "https://rusmuseum.ru/museums/mikhailovsky-palace/",
-      "address": "Санкт-Петербург, Инженерная ул., 4",
-      "note": "Около 100 гравюр и литографий XIX века из собрания Русского музея, посвящённых окрестностям Петербурга",
-      "tags": [
-        "russian",
-        "xix"
-      ],
-      "artists": [],
-      "query": "Санкт-Петербург, Инженерная ул., 4"
-    },
-    {
       "title": "Личная история. Роберт Фальк и Андрей Юмашев",
       "venue": "Ярославский художественный музей, Губернаторский дом",
       "city": "Ярославль",
@@ -3190,15 +3153,15 @@
       "city": "Волгоград",
       "country": "Россия",
       "start": "2026-11-26",
-      "end": "2027-04-18",
-      "url": "https://mashkovmuseum.ru/vystavochnyy-zal",
+      "end": "2027-04-08",
+      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/priglashenie-k-obedu-2026/",
       "note": "44 работы из Русского музея и музея Машкова: натюрморты, жанровая живопись и скульптура XIX — первой трети XX века.",
       "tags": [
         "xix",
         "russian",
         "modern"
       ],
-      "source": "https://mashkovmuseum.ru/vystavochnyy-zal",
+      "source": "https://rusmuseum.ru/exhibitions/traveling-expo/priglashenie-k-obedu-2026/",
       "address": "Улица им. маршала Чуйкова, 37, Волгоград",
       "address_source": "https://mashkovmuseum.ru/vystavochnyy-zal",
       "lat": 48.711947,
@@ -3224,6 +3187,153 @@
       "lat": 43.000539,
       "lon": 41.024835,
       "coordinates_source": "https://yandex.com/maps/org/tsentralny_vystavochny_zal_soyuza_khudozhnikov_respubliki_abkhaziya/1753494584/panorama/"
+    },
+    {
+      "title": "Маркиза де Помпадур. Триумф рококо",
+      "venue": "ГМИИ им. А. С. Пушкина, Главное здание",
+      "city": "Москва",
+      "country": "Россия",
+      "start": "2026-12-01",
+      "end": "2027-03-14",
+      "url": "https://pushkinmuseum.art/events/archive/2026/exhibitions/marquise_de_pompadour/index.php?lang=ru",
+      "note": "Искусство французского рококо XVIII века: портрет маркизы работы Карла Ван Лоо, графика и предметы её окружения.",
+      "tags": [
+        "old"
+      ],
+      "address": "Улица Волхонка, 12, Москва",
+      "address_source": "https://pushkinmuseum.art",
+      "museum": "ГМИИ им. А.С. Пушкина, Москва",
+      "source": "https://pushkinmuseum.art/news/archive/2026/12_/marquise_de_pompadour/index.php?lang=ru"
+    },
+    {
+      "title": "Книжный переплет: от ремесла к искусству",
+      "venue": "ГМИИ им. А. С. Пушкина, Главное здание",
+      "city": "Москва",
+      "country": "Россия",
+      "start": "2026-11-24",
+      "end": "2027-02-28",
+      "url": "https://pushkinmuseum.art/events/archive/2026/exhibitions/bookbinding/index.php?lang=ru",
+      "note": "Европейские художественные переплёты конца XVIII — начала XX века и исторические инструменты переплётчиков.",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "address": "Улица Волхонка, 12, Москва",
+      "address_source": "https://pushkinmuseum.art",
+      "museum": "ГМИИ им. А.С. Пушкина, Москва"
+    },
+    {
+      "title": "Посвящение Василию Кандинскому. К 160-летию со дня рождения",
+      "venue": "Русский музей, Корпус Бенуа",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-05",
+      "end": "2027-02-15",
+      "url": "https://rusmuseum.ru/exhibitions/coming/posvyashchenie-vasiliyu-kandinskomu-k-160-letiyu-so-dnya-rozhdeniya/",
+      "note": "Более 70 работ Кандинского и его художественного круга; ядро проекта — произведения из собрания Русского музея.",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "address": "Набережная канала Грибоедова, 2, Санкт-Петербург",
+      "address_source": "https://rusmuseum.ru/museums/benois-wing/",
+      "museum": "Государственный Русский музей, Санкт-Петербург",
+      "lat": 59.9386397,
+      "lon": 30.3289174,
+      "coordinates_source": "https://www.openstreetmap.org/relation/2614477"
+    },
+    {
+      "title": "«В этой работе было много радостного...» Памяти Натальи Васильевны Тарановской",
+      "venue": "Русский музей, Корпус Бенуа",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-09",
+      "end": "2027-01-18",
+      "url": "https://rusmuseum.ru/exhibitions/coming/-v-etoy-rabote-bylo-mnogo-radostnogo-pamyati-natali-vasilevny-taranovskoy/",
+      "note": "Мемориальная выставка исследователя народного искусства: в числе экспонатов прялка 1927 года, набойная доска и старинная рукописная книжная традиция конца XIX века.",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Набережная канала Грибоедова, 2, Санкт-Петербург",
+      "address_source": "https://rusmuseum.ru/museums/benois-wing/",
+      "museum": "Государственный Русский музей, Санкт-Петербург",
+      "lat": 59.9386397,
+      "lon": 30.3289174,
+      "coordinates_source": "https://www.openstreetmap.org/relation/2614477"
+    },
+    {
+      "title": "Тихая жизнь. Голландское искусство из собрания Курской картинной галереи",
+      "venue": "Курская картинная галерея им. А. А. Дейнеки, выставочный зал",
+      "city": "Курск",
+      "country": "Россия",
+      "start": "2026-11-03",
+      "end": "2026-12-20",
+      "url": "https://www.deinekagallery.ru/news/4799/",
+      "note": "Голландская живопись XVII века из музейной коллекции: натюрморты и камерные жанровые композиции.",
+      "tags": [
+        "old"
+      ],
+      "address": "Улица Радищева, 85, Курск",
+      "address_source": "https://www.deinekagallery.ru/news/4799/",
+      "museum": "Курская картинная галерея имени А. А. Дейнеки",
+      "lat": 51.7460455,
+      "lon": 36.1907173,
+      "coordinates_source": "https://www.openstreetmap.org/way/62283925"
+    },
+    {
+      "title": "Вторая жизнь. Реставрация икон",
+      "venue": "Новосибирский государственный художественный музей, главное здание",
+      "city": "Новосибирск",
+      "country": "Россия",
+      "start": "2026-11-27",
+      "end": "2027-02-28",
+      "url": "https://nsartmuseum.ru/events/exhibitions/detail/vtoraya-zhizn-restavratsiya-ikon/",
+      "note": "Отреставрированные иконы XIX — начала XX века из фондов Новосибирского художественного музея.",
+      "tags": [
+        "russian",
+        "old",
+        "xix"
+      ],
+      "address": "Красный проспект, 5, Новосибирск",
+      "address_source": "https://nsartmuseum.ru/events/exhibitions/?status=current",
+      "museum": "Новосибирский государственный художественный музей"
+    },
+    {
+      "title": "Искусство возрождения искусства",
+      "venue": "Нижнетагильский музей изобразительных искусств, выставочный корпус",
+      "city": "Нижний Тагил",
+      "country": "Россия",
+      "start": "2026-10-30",
+      "end": "2027-01-04",
+      "url": "https://artmnt.ru/news.php?id=2266",
+      "note": "Реставрационное наследие Антонины Наседкиной: произведения русской и западноевропейской живописи XVIII–XIX веков и искусства XX века.",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ],
+      "address": "Улица Уральская, 7, Нижний Тагил",
+      "address_source": "https://artmnt.ru/news.php?id=2266",
+      "museum": "Нижнетагильский музей изобразительных искусств"
+    },
+    {
+      "title": "Степан Эрьзя – скульптор мира",
+      "venue": "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи, главное здание",
+      "city": "Саранск",
+      "country": "Россия",
+      "start": "2026-11-10",
+      "end": "2027-02-07",
+      "url": "https://erzia-museum.ru/novosti/triumfalnoe-vozvrashhenie-geniya-na-rodnuyu-zemlyu/",
+      "note": "Финальный этап межмузейного юбилейного проекта, посвящённого скульптуре Эрьзи, включая произведения первой половины XX века.",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "address": "Улица Коммунистическая, 61, Саранск",
+      "address_source": "https://erzia-museum.ru/kontakty/",
+      "museum": "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи",
+      "source": "https://rusmuseum.ru/exhibitions/traveling-expo/"
     }
   ],
   "sources": [
@@ -3374,7 +3484,7 @@
       "city": "Барнаул",
       "country": "Россия",
       "website": "https://ghmak.ru/",
-      "url": "https://ghmak.ru/",
+      "url": "https://ghmak.ru/exhibitions/current-exhibitions",
       "address": "Барнаул, ул. Максима Горького, 16",
       "address_source": "https://ghmak.ru/o-muzee",
       "notes": "Основное здание на реконструкции; действующие выставки на ул. Максима Горького, 16",
@@ -3388,7 +3498,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://museum-nesterov.ru/",
       "address": "Уфа, ул. Гоголя, 27",
-      "address_source": "https://museum-nesterov.ru/contact/"
+      "address_source": "https://museum-nesterov.ru/contact/",
+      "url": "https://museum-nesterov.ru/poster/"
     },
     {
       "museum": "Белгородский государственный художественный музей",
@@ -3436,7 +3547,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://mashkovmuseum.ru/",
       "address": "Волгоград, проспект им. В. И. Ленина, 21 (основное здание)",
-      "address_source": "https://mashkovmuseum.ru/kontakty-i-adresa"
+      "address_source": "https://mashkovmuseum.ru/kontakty-i-adresa",
+      "url": "https://mashkovmuseum.ru/"
     },
     {
       "museum": "Волгодонский художественный музей",
@@ -3445,7 +3557,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://museum-vdonsk.ru/",
       "address": "Волгодонск, ул. Ленина, 104",
-      "address_source": "https://museum-vdonsk.ru/"
+      "address_source": "https://museum-vdonsk.ru/",
+      "url": "https://museum-vdonsk.ru/exhibit"
     },
     {
       "museum": "Вологодский музей-заповедник",
@@ -3491,7 +3604,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://gmilika22.ru/",
       "address": "Барнаул, ул. Льва Толстого, 2",
-      "address_source": "https://gmilika22.ru/adres.html"
+      "address_source": "https://gmilika22.ru/adres.html",
+      "url": "https://gmilika22.ru/"
     },
     {
       "museum": "Государственный музей художественной культуры Новгородской земли",
@@ -3500,7 +3614,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artmusvn.ru/",
       "address": "Великий Новгород, Десятинный монастырь, 3",
-      "address_source": "https://artmusvn.ru/"
+      "address_source": "https://artmusvn.ru/",
+      "url": "https://www.artmusvn.ru/"
     },
     {
       "museum": "Дагестанский музей изобразительных искусств имени П. С. Гамзатовой",
@@ -3521,7 +3636,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artmuseum27.ru/",
       "address": "Хабаровск, ул. Шевченко, 7",
-      "address_source": "https://artmuseum27.ru/"
+      "address_source": "https://artmuseum27.ru/",
+      "url": "https://artmuseum27.ru/events/exhibitions-now/"
     },
     {
       "museum": "Дербентский музей-заповедник",
@@ -3542,7 +3658,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://dolgoprudnymuseum.ru/",
       "address": "Долгопрудный, ул. Циолковского, 34",
-      "address_source": "https://dolgoprudnymuseum.ru/nashi-koordinaty/"
+      "address_source": "https://dolgoprudnymuseum.ru/nashi-koordinaty/",
+      "url": "https://dolgoprudnymuseum.ru/"
     },
     {
       "museum": "Екатеринбургский музей изобразительных искусств",
@@ -3578,7 +3695,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://zvenmuseum.ru/",
       "address": "Звенигород, ул. Московская, 31/2 (Манеж)",
-      "address_source": "https://zvenmuseum.ru/kontakty/"
+      "address_source": "https://zvenmuseum.ru/kontakty/",
+      "url": "https://zvenmuseum.ru/exhibition/"
     },
     {
       "museum": "Ивановский областной художественный музей",
@@ -3596,7 +3714,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://irbitgmii.ru/",
       "address": "Ирбит, ул. Елизарьевых, 28в (музейный выставочный центр)",
-      "address_source": "https://irbitgmii.ru/contacts"
+      "address_source": "https://irbitgmii.ru/contacts",
+      "url": "https://irbitgmii.ru/exhibitions"
     },
     {
       "museum": "Иркутский областной художественный музей",
@@ -3631,7 +3750,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://koihm.ru/",
       "address": "Калининград, ул. Клиническая, 21",
-      "address_source": "https://koihm.ru/kontaktnaya-informacziya/"
+      "address_source": "https://koihm.ru/kontaktnaya-informacziya/",
+      "url": "https://koihm.ru/"
     },
     {
       "museum": "Калининградский областной музей изобразительных искусств",
@@ -3640,7 +3760,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://kaliningradartmuseum.ru/",
       "address": "Калининград, Ленинский проспект, 83",
-      "address_source": "https://www.kaliningradartmuseum.ru/contacts/"
+      "address_source": "https://www.kaliningradartmuseum.ru/contacts/",
+      "url": "https://kaliningradartmuseum.ru/"
     },
     {
       "museum": "Калужский музей изобразительных искусств",
@@ -3649,7 +3770,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://kmii.ru/",
       "address": "Калуга, ул. Ленина, 104 (основное здание)",
-      "address_source": "https://kmii.ru/contacts"
+      "address_source": "https://kmii.ru/contacts",
+      "url": "https://kmii.ru/events"
     },
     {
       "museum": "Каргопольский государственный историко-архитектурный и художественный музей",
@@ -3671,7 +3793,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artmuseum.karelia.ru/",
       "address": "Петрозаводск, проспект Карла Маркса, 8",
-      "address_source": "https://www.culture.ru/institutes/11810/muzei-izobrazitelnykh-iskusstv-respubliki-kareliya"
+      "address_source": "https://www.culture.ru/institutes/11810/muzei-izobrazitelnykh-iskusstv-respubliki-kareliya",
+      "url": "https://artmuseum.karelia.ru/en/"
     },
     {
       "museum": "Керченская картинная галерея имени Н. Я. Бута",
@@ -3718,7 +3841,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://kosmuseum.ru/",
       "address": "Кострома, проспект Мира, 5 (Художественный музей)",
-      "address_source": "https://kosmuseum.ru/"
+      "address_source": "https://kosmuseum.ru/",
+      "url": "https://kosmuseum.ru/news"
     },
     {
       "museum": "Краснодарский краевой выставочный зал изобразительных искусств",
@@ -3727,7 +3851,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artzal23.ru/",
       "address": "Краснодар, ул. Рашпилевская, 32",
-      "address_source": "https://artzal23.ru/"
+      "address_source": "https://artzal23.ru/",
+      "url": "https://artzal23.ru/afisha/"
     },
     {
       "museum": "Краснодарский краевой художественный музей имени Ф. А. Коваленко",
@@ -3736,7 +3861,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://kovalenkomuseum.ru/",
       "address": "Краснодар, ул. Красная, 13",
-      "address_source": "https://kovalenkomuseum.ru/"
+      "address_source": "https://kovalenkomuseum.ru/",
+      "url": "https://kovalenkomuseum.ru/visitors/afisha/"
     },
     {
       "museum": "Красноярский государственный художественный музей имени В. И. Сурикова",
@@ -3784,7 +3910,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://museums48.ru/",
       "address": "Липецк, ул. Ленина, 25",
-      "address_source": "https://museums48.ru/contacts/"
+      "address_source": "https://museums48.ru/contacts/",
+      "url": "https://museums48.ru/"
     },
     {
       "museum": "Магаданский областной краеведческий музей",
@@ -3793,7 +3920,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://magadanmuseum.ru/",
       "address": "Магадан, проспект Карла Маркса, 55",
-      "address_source": "https://magadanmuseum.ru/"
+      "address_source": "https://magadanmuseum.ru/",
+      "url": "https://magadanmuseum.ru/index.php?do=static&page=plan-vistavok"
     },
     {
       "museum": "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи",
@@ -3802,7 +3930,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://erzia-museum.ru/",
       "address": "Саранск, ул. Коммунистическая, 61",
-      "address_source": "https://erzia-museum.ru/kontakty/"
+      "address_source": "https://erzia-museum.ru/kontakty/",
+      "url": "https://erzia-museum.ru/afisha/"
     },
     {
       "museum": "Моршанский историко-художественный музей",
@@ -3902,7 +4031,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artmmuseum.ru/",
       "address": "Мурманск, ул. Коминтерна, 13 (главное здание)",
-      "address_source": "https://artmmuseum.ru/contacts/"
+      "address_source": "https://artmmuseum.ru/contacts/",
+      "url": "https://artmmuseum.ru/"
     },
     {
       "museum": "Музей современного изобразительного искусства на Дмитровской",
@@ -3935,7 +4065,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://sakhamuseum.ru/",
       "address": "Якутск, ул. Кирова, 9",
-      "address_source": "https://www.sakhamuseum.ru/"
+      "address_source": "https://www.sakhamuseum.ru/",
+      "url": "https://sakhamuseum.ru/"
     },
     {
       "museum": "Нижегородский государственный художественный музей",
@@ -3959,7 +4090,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://www.artmnt.ru/",
       "address": "Нижний Тагил, ул. Уральская, 7 (выставочный корпус)",
-      "address_source": "https://www.artmnt.ru/"
+      "address_source": "https://www.artmnt.ru/",
+      "url": "https://artmnt.ru/news.php"
     },
     {
       "museum": "Новокузнецкий художественный музей",
@@ -3977,7 +4109,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://nsartmuseum.ru/",
       "address": "Новосибирск, Красный проспект, 5 (главное здание); выставочные залы: ул. Свердлова, 10",
-      "address_source": "https://nsartmuseum.ru/"
+      "address_source": "https://nsartmuseum.ru/",
+      "url": "https://nsartmuseum.ru/events/exhibitions/"
     },
     {
       "museum": "Новочебоксарский художественный музей",
@@ -4038,7 +4171,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://orelmusizo.ru/",
       "address": "Орёл, ул. Октябрьская, 29",
-      "address_source": "https://orelmusizo.ru/"
+      "address_source": "https://orelmusizo.ru/",
+      "url": "https://orelmusizo.ru/vystavki"
     },
     {
       "museum": "Государственный музей палехского искусства",
@@ -4121,7 +4255,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://rybmuseum.ru/",
       "address": "Рыбинск, Волжская набережная, 2 (Новая хлебная биржа)",
-      "address_source": "https://rybmuseum.ru/"
+      "address_source": "https://rybmuseum.ru/",
+      "url": "https://rybmuseum.ru/category/vystavki"
     },
     {
       "museum": "Рязанский государственный областной художественный музей имени И. П. Пожалостина",
@@ -4157,7 +4292,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://artmus.ru/",
       "address": "Самара, ул. Куйбышева, 92 (главное здание)",
-      "address_source": "https://artmus.ru/information/contacts/"
+      "address_source": "https://artmus.ru/information/contacts/",
+      "url": "https://artmus.ru/exhibitions/"
     },
     {
       "museum": "Саратовский художественный музей имени А. Н. Радищева",
@@ -4366,7 +4502,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://chelmusart.ru/",
       "address": "Челябинск, площадь Революции, 1",
-      "address_source": "https://chelmusart.ru/node/18050?language=en"
+      "address_source": "https://chelmusart.ru/node/18050?language=en",
+      "url": "https://chelmusart.ru/exhibitions"
     },
     {
       "museum": "Чувашский государственный художественный музей",
@@ -4447,7 +4584,8 @@
       "historical_address": "улица Лакоба, 31, Сухум",
       "checked": "2026-11-19",
       "notes": "Здание на ул. Лакоба, 31 пострадало при пожаре 21.01.2024. Не выдавать исторический адрес за действующий.",
-      "source": "https://www.abkhazinform.com/item/22303-zavershena-protsessualnaya-proverka-po-faktu-pozhara-v-natsionalnoj-kartinnoj-galeree"
+      "source": "https://www.abkhazinform.com/item/22303-zavershena-protsessualnaya-proverka-po-faktu-pozhara-v-natsionalnoj-kartinnoj-galeree",
+      "url": "https://www.minkult.apsny.land/uchrezhdeniya/konkursy/4-natsionalnaya-kartinnaya-galereya-respubliki-abkhaziya"
     },
     {
       "museum": "Бардо (музей)",
@@ -4468,7 +4606,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://sgallery.hazu.hr/",
       "address": "Zrinski trg 11, 10000 Zagreb, Croatia (временно закрыта после землетрясения)",
-      "address_source": "https://sgallery.hazu.hr/en/kontakt/"
+      "address_source": "https://sgallery.hazu.hr/en/kontakt/",
+      "url": "https://sgallery.hazu.hr/izlozbe/"
     },
     {
       "museum": "Музей Кармен Тиссен (Андорра)",
@@ -4477,7 +4616,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://museucarmenthyssenandorra.ad/",
       "address": "Av. Carlemany 37, AD700 Escaldes-Engordany, Andorra",
-      "address_source": "https://museucarmenthyssenandorra.ad/en/visit/"
+      "address_source": "https://museucarmenthyssenandorra.ad/en/visit/",
+      "url": "https://museucarmenthyssenandorra.ad/es/"
     },
     {
       "museum": "Лувр Абу-Даби",
@@ -4486,7 +4626,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://www.louvreabudhabi.ae/",
       "address": "Saadiyat Cultural District, Saadiyat Island, Abu Dhabi, United Arab Emirates",
-      "address_source": "https://www.louvreabudhabi.ae/en/about-us/contact-us"
+      "address_source": "https://www.louvreabudhabi.ae/en/about-us/contact-us",
+      "url": "https://www.louvreabudhabi.ae/en/explore/exhibitions"
     },
     {
       "museum": "Музей африканского искусства имени Теодора Моно",
@@ -4545,7 +4686,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://sakipsabancimuzesi.org/en",
       "address": "Sakıp Sabancı Cad. No:42, Emirgan, 34467 Sarıyer, Istanbul, Türkiye",
-      "address_source": "https://sakipsabancimuzesi.org/en/about-ssm/contact"
+      "address_source": "https://sakipsabancimuzesi.org/en/about-ssm/contact",
+      "url": "https://www.sakipsabancimuzesi.org/en/whatson?activeCollection=exhibitions"
     },
     {
       "museum": "Национальная галерея искусств (Гондурас)",
@@ -4580,7 +4722,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://mnam.md/",
       "address": "str. 31 August 1989, 115, Chișinău, Republic of Moldova",
-      "address_source": "https://mnam.md/en/contacts"
+      "address_source": "https://mnam.md/en/contacts",
+      "url": "https://mnam.md/en/posts/temporary-exhibitions"
     },
     {
       "museum": "Национальный музей изящных искусств (Гавана)",
@@ -4613,7 +4756,8 @@
       "review_status": "официальные данные проверены 2026-10-31",
       "site": "https://portal.museummyanmar.gov.mm/museums/national-museum-yangon",
       "address": "No. 66/74, Pyay Road, Dagon Township, Yangon, Myanmar",
-      "address_source": "https://portal.museummyanmar.gov.mm/museums/national-museum-yangon"
+      "address_source": "https://portal.museummyanmar.gov.mm/museums/national-museum-yangon",
+      "url": "https://portal.museummyanmar.gov.mm/book-entry/national-museum-yangon"
     },
     {
       "museum": "Художественный музей Национального университета Колумбии",

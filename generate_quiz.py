@@ -41,7 +41,7 @@ OUTPUT_DIR = "docs"
 #
 # Коды школ: fr, ru, de (Германия, Австрия, Швейцария), north
 # (Скандинавия и Финляндия), us, gb (Британия и Ирландия), es, it,
-# nl (Нидерланды и Бельгия).
+# nl (Нидерланды и Бельгия), rs (Сербия).
 SCHOOLS = {
     # Франция — и те, кто стал французским художником (Сислей, Луар)
     "fr": """Сислей Дега Писсарро Кайботт Базиль Курбе Форен Гийомен Мане
@@ -58,11 +58,13 @@ SCHOOLS = {
     "es": "Беруэте Мейфрен Рузиньол",
     "it": "Дзандоменеги",
     "nl": "Сегерс Гог Бош",
+    "rs": "Јовановић Йованович",
 }
 SCHOOL_NAMES = {
     "fr": "Франция", "ru": "Россия", "de": "Германия, Австрия, Швейцария",
     "north": "Скандинавия и Финляндия", "us": "США", "gb": "Британия и Ирландия",
     "es": "Испания", "it": "Италия", "nl": "Нидерланды и Бельгия",
+    "rs": "Сербия",
 }
 
 # Если своей школы на три варианта не хватает (британцев всего трое),
@@ -72,6 +74,7 @@ NEAR = {
     "es": ["it", "fr"], "it": ["es", "fr"],
     "nl": ["de", "fr"], "de": ["north", "nl"], "north": ["de", "ru"],
     "fr": ["nl", "it", "es"], "ru": ["north"],
+    "rs": ["de"],
 }
 
 SCHOOLS_CACHE = "artist_schools.json"
@@ -85,7 +88,7 @@ _PATRONYMIC = re.compile(r"(ович|евич|ьич|ична|овна|евна)
 
 
 def _words(name):
-    return re.findall(r"[а-яa-z]+", name.lower().replace("ё", "е"))
+    return re.findall(r"[^\W\d_]+", name.lower().replace("ё", "е"))
 
 
 def school_of(artist):
@@ -110,6 +113,7 @@ WD_API = "https://www.wikidata.org/w/api.php"
 # а не Россия; «United Kingdom of the Netherlands» — Нидерланды, а не
 # Британия; «Spanish Netherlands» — тоже Нидерланды.
 COUNTRY_WORDS = [
+    ("rs", ("serbia", "serbian", "yugoslavia", "yugoslav")),
     ("north", ("norway", "sweden", "denmark", "finland", "iceland")),
     ("nl", ("netherlands", "dutch", "belgium", "holland", "flanders")),
     ("ru", ("russia", "soviet")),
