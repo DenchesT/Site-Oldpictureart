@@ -79,7 +79,7 @@ function core() {
     ['wall', 'Поместится ли картина на стену?', 'Угадай размер оригинала.', 39],
     ['daily', 'Деталь дня', 'Найди деталь на картине.', 199],
     ['edge', 'Что за рамой?', 'Предскажи, что скрыто за краем.', 138],
-    ['labels', 'Музейный регистратор', 'Верни работам этикетки.', 553],
+    ['labels', 'Музейный регистратор', 'Подбери названия трём картинам на один сюжет.', 553],
     ['trail', 'Куда уехала картина?', 'Восстанови историю владельцев.', 191],
     ['curate', 'Выставка для друга', 'Загадай третью картину.', 530]
   ];
@@ -223,19 +223,26 @@ function core() {
   }
 
   function homepage() {
-    clear('Игры и прогулки по музеям');
-    for (const [title, items] of [
-        ['Игры', games],
-        ['Галерея и арт-паспорт', features]
-      ]) {
-      root.append(el('h2', title));
-      const g = box('grid');
-      items.forEach(([v, t, desc, id]) => {
-        const b = btn('', () => route(v), 'tile');
-        b.append(imageOf(byId.get(String(id)), 'hero'), el('strong', t), el('small', desc));
-        g.append(b)
+    clear('Игры');
+    const quiz = ['quiz', 'Квиз', 'Угадай художника или десятилетие по картине.', 225];
+    for (const [title, items] of [[null, [quiz, ...games]], ['Галерея и арт-паспорт', features]]) {
+      if (title) root.append(el('h2', title));
+      const grid = box('grid');
+      items.forEach(([view, title, description, id]) => {
+        const card = el('a', null, 'card');
+        card.href = view === 'quiz' ? website + 'quiz.html' : '#v=' + view;
+        const work = byId.get(String(id)) || works[0];
+        if (work) {
+          const image = imageOf(work, 'hero');
+          image.alt = '';
+          image.loading = 'lazy';
+          card.append(box('card-img', image));
+        }
+        card.append(box('card-body', el('strong', title, 'card-artist'),
+          el('small', description, 'card-title')));
+        grid.append(card);
       });
-      root.append(g)
+      root.append(grid);
     }
   }
 
@@ -318,7 +325,7 @@ function core() {
         rect.setAttribute('width', width * f);
         rect.setAttribute('height', h * f);
         if (reveal) rect.setAttribute('href', imageOf(w).src);
-        else rect.setAttribute('fill', '#b29875');
+        else rect.setAttribute('fill', 'var(--active)');
         svg.append(rect);
         return svg
       }
@@ -979,11 +986,10 @@ function core() {
   const cleanJSON = v => JSON.stringify(v).replace(/</g, '\\u003c');
 
   function portable(open) {
-    const app = document.querySelector('#app').textContent,
-      style = document.querySelector('#theme').textContent;
-    return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Old Picture Art</title><style id="theme">' +
-      style +
-      '</style></head><body><header><strong>Old Picture Art</strong><button id="home">Игры и прогулки</button></header><main></main><p id="notice" role="status"></p>' +
+    const app = document.querySelector('#app').textContent;
+    return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Old Picture Art</title>' +
+      '<link rel="stylesheet" href="https://oldpictureart.ru/fonts/fonts.css"><link rel="stylesheet" href="https://oldpictureart.ru/style.css"></head>' +
+      '<body class="index-page games-shell"><header><strong>Old Picture Art</strong></header><a id="home" class="back games-back" href="#v=home">Все игры</a><main class="games-view"></main><p id="notice" role="status"></p>' +
       scriptTag('application/json', 'catalog', cleanJSON(db)) + scriptTag('application/json',
         'initial', cleanJSON(open)) + scriptTag('', 'app', app) + '</body></html>';
   }
@@ -1071,9 +1077,10 @@ function core() {
       root.append(el('p', 'Проверьте ссылку или вернитесь к списку игр.'), btn('К играм', () => route(
         'home')))
     }
+    document.querySelector('#home').hidden = v === 'home';
     window.scrollTo(0, 0)
   }
-  document.querySelector('#home').onclick = () => route('home');
+
   window.addEventListener('hashchange', render);
   render()
 

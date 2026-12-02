@@ -12,36 +12,19 @@
     a.textContent = label;
     return a;
   }
-  if (page === 'index.html') {
-    const quiz = document.querySelector('a.sidebar-title[href="quiz.html"]');
-    if (quiz) {
-      const section = document.createElement('div'),
-        entry = link('Игры и прогулки', 'home');
-      section.className = quiz.parentElement.className;
-      entry.className = quiz.className;
-      section.append(entry);
-      quiz.parentElement.after(section);
-    }
-  } else if (page === 'quiz.html' || page === 'afisha.html' || page === 'passport.html') {
+  if (page === 'afisha.html' || page === 'passport.html') {
     const bar = document.querySelector('.quiz-topbar,.tag-topbar');
     if (!bar) return;
     const items = page === 'afisha.html' ? [
       ['Афиша поездки', 'weekend']
-    ] : page === 'passport.html' ? [
+    ] : [
       ['Хочу увидеть', 'wish'],
       ['Альбом посещения', 'album'],
       ['Выставка для друга', 'curate']
-    ] : [
-      ['Все игры', 'home']
     ];
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Игры и музейные инструменты');
-    Object.assign(nav.style, {
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: '.6rem 1rem',
-      padding: '.5rem 1rem'
-    });
+    nav.className = 'games-tools-nav';
     for (const [label, mode] of items) {
       const a = link(label, mode);
       a.className = 'back';
@@ -58,4 +41,4 @@
     }
   }
 })();
-// OPA games fac3c94290017540bca5d24f782f805ebfbc283a02e6e10f5fb602ef9f391cc6
+// OPA games 3cad62e2f6f9a5dd12b836d37c09d6c70c2dee13ac8a0eb4bea41dee96a122f4

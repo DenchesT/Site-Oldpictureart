@@ -8,18 +8,23 @@ import re
 import sys
 import tempfile
 
+from art_games.layout import OLD_MENU, NEW_MENU, integrate_quiz, shell, stylesheet
+
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 ASSETS = ROOT / 'art_games'
 TAG = '<script src="art-games-nav.js?v=1" defer></script>'
-# Only the four directory pages need the navigation script in their head.
-# Artwork pages already include passport-actions.js.
-HEAD_NAV = """{'<script src="art-games-nav.js?v=1" defer></script>' if canonical and canonical.rstrip('/') in (BASE_URL.rstrip('/'), *(BASE_URL.rstrip('/') + '/' + n for n in ('afisha.html', 'quiz.html', 'passport.html'))) else ''}"""
+LEGACY_TAG = TAG
+TAG = TAG.replace('?v=1', '?v=2')
+LEGACY_HEAD = """{'<script src="art-games-nav.js?v=1" defer></script>' if canonical and canonical.rstrip('/') in (BASE_URL.rstrip('/'), *(BASE_URL.rstrip('/') + '/' + n for n in ('afisha.html', 'quiz.html', 'passport.html'))) else ''}"""
+HEAD_NAV = """{'<script src="art-games-nav.js?v=2" defer></script>' if canonical and canonical.rstrip('/') in (BASE_URL.rstrip('/') + '/afisha.html', BASE_URL.rstrip('/') + '/passport.html') else ''}"""
 POST_NAV = """  if(root.document.body && root.document.body.classList.contains('post-page')){
     var gameNav=root.document.createElement('script');gameNav.src='art-games-nav.js?v=1';
     root.document.head.appendChild(gameNav);
   }
 """
+LEGACY_POST = POST_NAV
+POST_NAV = POST_NAV.replace('?v=1', '?v=2')
 MANIFEST = '<link rel="manifest" href="manifest.json">'
 HOOK = '    from update_art_games import render_assets\n    render_assets()\n'
 COLLECTION_SEARCH = """    var filter=root.document.createElement('input');
@@ -42,6 +47,13 @@ CHANGES = {
         ('      list.replaceChildren();var cols=read().collections;\n', '      list.replaceChildren();var cols=read().collections;\n'+FILTER_ROWS)
     ]
 }
+
+CHANGES.update({
+    'sitebuild/posts.py': [(OLD_MENU, NEW_MENU)],
+    'docs/index.html': [(OLD_MENU, NEW_MENU)],
+    'generate_quiz.py': [('        f.write(html)', '        from art_games.layout import integrate_quiz\n        f.write(integrate_quiz(html))')],
+})
+
 
 def read(filename):
     return json.loads(filename.read_text(encoding='utf-8-sig'))
@@ -69,20 +81,22 @@ def catalog():
         history=[h for h in read(ASSETS/'history.json') if h['id'] in ids])
 
 def built_files():
-    from site_common import BASE_URL, CLOUD_JS, head_common, script_json, site_footer
+    from site_common import BASE_URL, CLOUD_JS, COMMON_JS, head_common, script_json, site_footer
     js = (ASSETS/'app.js').read_text(encoding='utf-8')
     for key in ('daily','registrar','search'):
         js = js.replace('/*__'+key.upper()+'__*/', (ASSETS/(key+'.js')).read_text(encoding='utf-8'))
-    css = (ASSETS/'style.css').read_text(encoding='utf-8')
-    head = head_common('Игры и прогулки по музеям — Old Picture Art',
-        'Шесть игр по собранию живописи, сравнение работ, музейные списки и альбомы посещений.',
+    head = head_common('Игры — Old Picture Art',
+        'Квиз и шесть игр по картинам из собрания Old Picture Art.',
         canonical=BASE_URL.rstrip('/')+'/art-games.html')
-    head = head.replace(MANIFEST+'\n\n',MANIFEST+'\n')
+    stamp = hashlib.sha1(stylesheet()[2]).hexdigest()[:8]
+    head = re.sub(r'href="style\.css\?v=[^"]+"', f'href="style.css?v={stamp}"', head)
+    head = re.sub(re.escape(MANIFEST) + r'\n+', MANIFEST + '\n', head)
     html = f'''<!doctype html>
-<html lang="ru" data-integrated="yes"><head>{head}
-<style id="theme">{css}</style></head>
-<body><header><strong>Old Picture Art</strong><a href="./">Галерея</a><button type="button" id="home">Игры и прогулки</button><a href="quiz.html">Квиз</a><a href="passport.html">Арт-паспорт</a></header>
-<main></main><p id="notice" role="status"></p><noscript>Для игр включите JavaScript в браузере.</noscript>
+<html lang="ru" data-theme="light" data-integrated="yes"><head>{head}</head>
+<body class="index-page games-shell">{shell()}
+<a class="back games-back" id="home" href="#v=home" hidden><span class="icon-back" aria-hidden="true"></span> Все игры</a>
+<main class="games-view"></main><p id="notice" role="status"></p><noscript>Для игр включите JavaScript в браузере.</noscript>
+</div></div>{COMMON_JS}
 {site_footer()}
 <script type="application/json" id="catalog">{script_json(catalog(),ensure_ascii=False)}</script>
 <script type="application/json" id="initial">""</script>
@@ -147,6 +161,13 @@ def generated_plan(remove=False):
         if old is not None and old!=new and not generated_unchanged(old):
             raise ValueError(f'Есть посторонние правки в {path.name}. Сохраните файл отдельно перед заменой.')
         result[path]=(old,new)
+    path, old, new = stylesheet(remove)
+    result[path] = (old, new)
+    quiz = DOCS / 'quiz.html'
+    old = quiz.read_bytes()
+    nl = '\r\n' if b'\r\n' in old else '\n'
+    html = old.decode().replace('\r\n', '\n')
+    result[quiz] = (old, integrate_quiz(html, remove).replace('\n', nl).encode())
     return result
 
 def render_assets():
@@ -159,6 +180,11 @@ def install(remove=False):
         raw=path.read_bytes()
         newline=b'\r\n' if b'\r\n' in raw else b'\n'
         new=raw
+        legacy = {'site_common.py': (LEGACY_HEAD, HEAD_NAV),
+                  'docs/passport-actions.js': (LEGACY_POST, POST_NAV)}.get(name)
+        if legacy:
+            old_version, new_version = (s.encode().replace(b'\n',newline) for s in legacy)
+            new = new.replace(old_version, new_version, 1)
         for before,after in pairs:
             a,b=(s.encode().replace(b'\n',newline) for s in (before,after))
             if remove:
@@ -173,20 +199,20 @@ def install(remove=False):
         path=DOCS/name
         if not path.exists():
             continue
-        raw=path.read_bytes()
+        original,raw=edits.get(path, (None, None))
+        if original is None:
+            original=raw=path.read_bytes()
         anchor=MANIFEST.encode()
         if anchor not in raw:
             continue
         nl=b'\r\n' if b'\r\n' in raw else b'\n'
+        new=raw.replace(anchor+nl+LEGACY_TAG.encode(),anchor,1)
         replacement=anchor+nl+tag
-        if remove:
-            new=raw.replace(replacement,anchor,1)
-        elif tag not in raw:
-            new=raw.replace(anchor,replacement,1)
-        else:
-            continue
-        if raw!=new:
-            edits[path]=(raw,new)
+        if remove or name in ('index.html','quiz.html'):
+            new=new.replace(replacement,anchor,1)
+        elif tag not in new:
+            new=new.replace(anchor,replacement,1)
+        edits[path]=(original,new)
     return apply(edits)
 
 if __name__=='__main__':
