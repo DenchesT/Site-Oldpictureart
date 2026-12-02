@@ -703,6 +703,7 @@ def head_common(title, description="", og_image="", canonical="", og_type="websi
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+{'<script src="art-games-nav.js?v=1" defer></script>' if canonical and canonical.rstrip('/') in (BASE_URL.rstrip('/'), *(BASE_URL.rstrip('/') + '/' + n for n in ('afisha.html', 'quiz.html', 'passport.html'))) else ''}
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="feed.xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/old-standard-tt-cyrillic-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">

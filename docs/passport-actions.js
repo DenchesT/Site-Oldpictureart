@@ -274,6 +274,10 @@
     resizeDialog();
     return {dialog:dialog,close:dismiss};
   }
+  if(root.document.body && root.document.body.classList.contains('post-page')){
+    var gameNav=root.document.createElement('script');gameNav.src='art-games-nav.js?v=1';
+    root.document.head.appendChild(gameNav);
+  }
   function collectionPicker(work,title){
     var body=root.document.createElement('div'),tip=root.document.createElement('p');
     tip.textContent='Добавить «'+(title||'картину')+'» в коллекцию:';body.append(tip);
@@ -282,9 +286,17 @@
     var input=root.document.createElement('input');input.placeholder='Новая коллекция';input.maxLength=60;input.required=true;
     var create=root.document.createElement('button');create.type='submit';create.textContent='Создать и добавить';
     form.append(input,create);body.append(form);
+    var filter=root.document.createElement('input');
+    filter.type='search';filter.placeholder='Поиск по названию коллекции';
+    filter.setAttribute('aria-label',filter.placeholder);
+    filter.addEventListener('input',draw);body.insertBefore(filter,list);
     var modal=openDialog('Мои коллекции',body);
     function draw(){
       list.replaceChildren();var cols=read().collections;
+      var query=filter.value.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
+      var any=cols.length>0;
+      cols=cols.filter(function(c){return c.name.toLocaleLowerCase('ru').replace(/ё/g,'е').includes(query);});
+      if(any&&!cols.length){list.textContent='Коллекции не найдены';return;}
       cols.forEach(function(c){
         var b=root.document.createElement('button');b.type='button';
         var active=c.works.includes(work);b.textContent=(active?'✓ ':'+ ')+c.name;
