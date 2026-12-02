@@ -154,8 +154,6 @@ def main():
                           offline="--offline" in sys.argv or "--no-geocode" in sys.argv):
         print("✓ Афиша")
 
-    from update_art_games import render_assets
-    render_assets()
     bs.save_image_sizes()
 
     # Метки не на своём месте — последними, чтобы не потерялись в логе.

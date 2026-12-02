@@ -20,48 +20,269 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<script src="art-games-nav.js?v=1" defer></script>
 <link rel="alternate" type="application/rss+xml" title="Old Picture Art" href="feed.xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/old-standard-tt-cyrillic-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=ab8c8c76&amp;games=1f15d1b2">
+<link rel="stylesheet" href="style.css?v=ab8c8c76">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<!-- Quiz styles in style.css -->
-</head><body class="index-page games-shell quiz-page"><!-- OPA games shell --><a href="#game-content" class="skip-link">К содержанию</a>
-<button type="button" class="menu-toggle" id="menu-toggle" onclick="toggleMenu()" aria-expanded="false" aria-controls="sidebar"><span class="icon-menu" aria-hidden="true"></span> Меню</button>
-<div class="overlay" id="overlay" onclick="toggleMenu()" aria-hidden="true" hidden></div>
-<header><div class="head-text"><a class="games-brand" href="index.html"><span class="icon-logo" aria-hidden="true"></span> Old Picture Art</a></div></header>
-<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Разделы сайта"><p class="opa-sidebar-heading">Разделы сайта</p>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-artists no-arrow" href="index.html">Галерея</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-afisha no-arrow" href="afisha.html">Выставки</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-map no-arrow" href="museums.html">Карта собраний</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-visits no-arrow" href="visits.html">Посещения</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-fav no-arrow" href="passport.html">Мой арт-паспорт</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-artists no-arrow" href="ukazatel.html">Указатель</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-decades no-arrow" href="stats.html">Статистика</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-tg no-arrow" href="https://t.me/oldpictureart" target="_blank" rel="noopener">Канал</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-quiz no-arrow" aria-current="location" href="art-games.html">Игры</a></div>
-<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-timeline no-arrow" href="timeline.html">Хронология</a></div>
-<div class="sidebar-section"><button type="button" class="sidebar-title sidebar-icon icon-theme no-arrow" data-theme-toggle aria-pressed="false" onclick="toggleTheme()">Тема</button></div>
-</aside>
-<script>function toggleMenu(force) {
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const btn = document.getElementById('menu-toggle');
-    if (!sidebar) return;
-    const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
-    sidebar.classList.toggle('open', open);
-    if (overlay) { overlay.classList.toggle('visible', open); overlay.hidden = !open; }
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+<style>
+* { box-sizing: border-box; }
+
+.quiz-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 0.5rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape' && document.getElementById('sidebar').classList.contains('open')) {
-    toggleMenu(false); document.getElementById('menu-toggle').focus();
+
+.quiz-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.quiz-container h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.quiz-stage {
+  /* Постоянная высота. Раньше картина просто меняла размер от вопроса
+     к вопросу, и вместе с ней прыгали вверх-вниз кнопки ответов: палец
+     уже летел к нужной, а под ним оказывалась соседняя. */
+  height: 35vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.quiz-painting {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px var(--shadow);
+  margin: 0 auto;
+  display: block;
+  object-fit: contain;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.quiz-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: all .2s;
+  font-family: inherit;
+  white-space: normal;
+  word-break: break-word;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.quiz-btn:hover { border-color: var(--active); background: var(--border); }
+.quiz-btn.correct { border-color: #27ae60; background: rgba(39,174,96,.15); color: #27ae60; font-weight: 700; }
+.quiz-btn.wrong { border-color: var(--like-color); background: rgba(231,76,60,.15); color: var(--like-color); }
+.quiz-btn:disabled { pointer-events: none; opacity: 0.8; }
+
+.quiz-score {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--active);
+}
+
+.quiz-next { 
+  display: none;
+  background: var(--active);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1.5rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  margin: 0 auto;
+  transition: opacity .2s;
+}
+
+.quiz-next:hover { opacity: .8; }
+
+.quiz-result {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 1.2rem;
+  margin: 0;
+}
+
+.quiz-reset-btn {
+  background: var(--reset-bg);
+  color: var(--reset-text);
+  border: none;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  margin: 0 0.3rem;
+  transition: opacity .2s;
+}
+
+.quiz-reset-btn:hover { opacity: .8; }
+
+.quiz-modes { align-self: center; margin: 0.2rem 0; }
+.quiz-artist { margin: 0; font-weight: 700; font-size: 0.9rem; line-height: 1.2; }
+
+.quiz-title {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.quiz-buttons {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.quiz-buttons .random-btn {
+  font-size: 0.85rem;
+  padding: 0.3rem 1rem;
+  margin: 0;
+}
+
+/* Десктоп */
+@media (min-width: 769px) {
+  .quiz-container {
+    justify-content: center;
   }
-});
-</script><div class="main-content" id="game-content" tabindex="-1"><main><!-- /OPA games shell -->
+  
+  .quiz-stage {
+    height: 40vh;
+  }
+  
+  .quiz-answers {
+    gap: 0.75rem;
+  }
+  
+  .quiz-btn {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    min-height: 3rem;
+  }
+  
+  .quiz-container h1 {
+    font-size: 1.8rem;
+  }
+  
+  .quiz-score {
+    font-size: 1.2rem;
+  }
+}
+
+/* Планшеты */
+@media (max-width: 768px) {
+  .quiz-stage {
+    height: 30vh;
+  }
+  
+  .quiz-answers {
+    gap: 0.5rem;
+  }
+  
+  .quiz-btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.7rem;
+    min-height: 2.5rem;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+  .quiz-wrapper {
+    padding: 0 0.5rem 0.5rem;
+  }
+  
+  .quiz-container h1 {
+    font-size: 1.1rem;
+  }
+  
+  .quiz-stage {
+    height: 25vh;
+  }
+  
+  .quiz-answers {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  
+  .quiz-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    min-height: 2.2rem;
+    border-radius: 8px;
+  }
+  
+  .quiz-score {
+    font-size: 0.9rem;
+  }
+  
+  .quiz-title {
+    font-size: 0.75rem;
+  }
+  
+  .quiz-next {
+    padding: 0.35rem 1.2rem;
+    font-size: 0.8rem;
+  }
+  
+  .quiz-result {
+    font-size: 0.75rem;
+  }
+  
+  .quiz-reset-btn {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.7rem;
+  }
+  
+  .quiz-buttons .random-btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.8rem;
+  }
+}
+</style>
+</head><body class="quiz-page">
 <div class="quiz-topbar">
-  <a href="art-games.html" class="back"><span class="icon-back" aria-hidden="true"></span> Все игры</a>
+  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
   <button type="button" class="theme-toggle theme-toggle-inline" data-theme-toggle onclick="toggleTheme()" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="icon-theme-toggle" aria-hidden="true"></span></button>
 </div>
 <div class="quiz-wrapper">
@@ -84,7 +305,7 @@ document.addEventListener('keydown', function(e) {
     </div>
   </div>
 </div>
-<!-- OPA games shell --></main></div></div><!-- /OPA games shell --><footer class="site-footer"><p class="footer-source">Собрано из канала <a href="https://t.me/oldpictureart" target="_blank" rel="noopener"><span class="icon-telegram" aria-hidden="true"></span>@oldpictureart</a></p><p class="footer-links"><a href="ukazatel.html">Указатель</a> · <a href="stats.html">Статистика</a> · <a href="museums.html">Карта собраний</a> · <a href="visits.html">Посещения</a> · <a href="afisha.html">Афиша</a> · <a href="feed.xml">RSS</a> · <a href="privacy.html">Конфиденциальность</a></p></footer>
+<footer class="site-footer"><p class="footer-source">Собрано из канала <a href="https://t.me/oldpictureart" target="_blank" rel="noopener"><span class="icon-telegram" aria-hidden="true"></span>@oldpictureart</a></p><p class="footer-links"><a href="ukazatel.html">Указатель</a> · <a href="stats.html">Статистика</a> · <a href="museums.html">Карта собраний</a> · <a href="visits.html">Посещения</a> · <a href="afisha.html">Афиша</a> · <a href="feed.xml">RSS</a> · <a href="privacy.html">Конфиденциальность</a></p></footer>
 <script>
 function toggleTheme(){
   try{

@@ -210,8 +210,6 @@ async def main():
         f.write(render_privacy())
     with open(os.path.join(OUTPUT_DIR, "auth.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render_auth_page())
-    from update_art_games import render_assets
-    render_assets()
     save_image_sizes()
     logger.info(f"Новых постов: {len(accepted)}. Всего: {len(all_posts)}")
     map_reminder(all_posts, all_visits)
