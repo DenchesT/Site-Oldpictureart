@@ -729,5 +729,21 @@
     "display_name": "Национальный музей Панчево, Панчево",
     "source": "override",
     "precision": "exact"
+  },
+  "Рейксмюсеум, Амстердам": {
+    "lat": 52.36,
+    "lon": 4.885277777777778,
+    "display_name": "Рейксмюсеум",
+    "source": "wikidata:Q190804",
+    "precision": "exact",
+    "query": "Рейксмюсеум",
+    "hint": "\n",
+    "details": {
+      "lat": 52.36,
+      "lon": 4.885277777777778,
+      "address": "Museumstraat 1",
+      "site": "https://www.rijksmuseum.nl/",
+      "country": "Нидерланды"
+    }
   }
 }

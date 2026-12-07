@@ -330,12 +330,12 @@
   },
   "Камиль-Леопольд Кабайо-Лассаль": {
     "born": 1839,
-    "died": 1902,
-    "wikidata": "Q21461407",
-    "wikipedia": "https://en.wikipedia.org/wiki/Camille-Léopold_Cabaillot-Lassalle",
-    "source": "https://www.peintres-ecouen.com/camille-leopold-cabaillot-lassalle/",
     "checked": "2026-12-02",
-    "note": "В записи Musée d’Orsay указан 1889 год смерти; выбран 1902 по справочнику художников Экуана и Wikidata Q21461407."
+    "died": 1902,
+    "note": "В записи Musée d’Orsay указан 1889 год смерти; выбран 1902 по справочнику художников Экуана и Wikidata Q21461407.",
+    "source": "https://www.peintres-ecouen.com/camille-leopold-cabaillot-lassalle/",
+    "wikidata": "Q21461407",
+    "wikipedia": "https://en.wikipedia.org/wiki/Camille-Léopold_Cabaillot-Lassalle"
   },
   "Карл Павлович Брюллов": {
     "born": 1799,
@@ -466,11 +466,11 @@
   },
   "Павле Паја Јовановић": {
     "born": 1859,
+    "checked": "2026-12-02",
     "died": 1957,
-    "wikidata": "Q260892",
-    "wikipedia": "https://en.wikipedia.org/wiki/Paja_Jovanović",
     "source": "https://www.sanu.ac.rs/en/member/jovanovic-pavle-paja/",
-    "checked": "2026-12-02"
+    "wikidata": "Q260892",
+    "wikipedia": "https://en.wikipedia.org/wiki/Paja_Jovanović"
   },
   "Пол Джозеф Константин Габриэль": {
     "born": 1843,
@@ -657,5 +657,12 @@
     "died": 1928,
     "wikidata": "Q739176",
     "wikipedia": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D1%81%D1%81%D0%B5%D0%BD%2C_%D0%AD%D0%B9%D0%BB%D0%B8%D1%84"
+  },
+  "Ян Бартолд Йонгкинд": {
+    "born": 1819,
+    "checked": "2026-12-07",
+    "died": 1891,
+    "wikidata": "Q704585",
+    "wikipedia": "https://ru.wikipedia.org/wiki/%D0%99%D0%BE%D0%BD%D0%B3%D0%BA%D0%B8%D0%BD%D0%B4%2C_%D0%AF%D0%BD_%D0%91%D0%B0%D1%80%D1%82%D0%BE%D0%BB%D0%B4"
   }
 }
