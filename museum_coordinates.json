@@ -745,5 +745,15 @@
       "site": "https://www.rijksmuseum.nl/",
       "country": "Нидерланды"
     }
+  },
+  "Частная коллекция, Австрия": {
+    "lat": 47.59397,
+    "lon": 14.12456,
+    "display_name": "Австрия",
+    "source": "nominatim",
+    "precision": "approx",
+    "kind": "boundary=administrative",
+    "query": "Частная коллекция, Австрия",
+    "hint": "\n"
   }
 }

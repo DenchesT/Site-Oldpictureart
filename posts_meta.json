@@ -5705,5 +5705,49 @@
       "images/views/jongkind-ulitsa-notr-dam-parizh-1866-1.jpg"
     ],
     "card": "images/cards/jongkind-ulitsa-notr-dam-parizh-1866.jpg"
+  },
+  {
+    "id": 653,
+    "date": "2026-12-12",
+    "filename": "luazo-vysoty-trielya-1914.html",
+    "images": [
+      "images/luazo-vysoty-trielya-1914-1.jpg"
+    ],
+    "hires": [
+      "images/luazo-vysoty-trielya-1914-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/luazo-vysoty-trielya-1914.jpg"
+    ],
+    "links": [],
+    "artist": "Гюстав Луазо",
+    "title": "Les Hauteurs de Triel (Высоты Триеля), 1914",
+    "medium": "Холст, масло, 46 x 61 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "46 x 61 см",
+    "museum": "Частная коллекция, Австрия",
+    "history": [
+      "1) Аукцион Sotheby’s, Лондон, 1 декабря 1993 г.",
+      "2) Частная коллекция, Австрия (приобретено на указанном аукционе)",
+      "3) Далее передавалось по наследству"
+    ],
+    "description": "",
+    "urls": [
+      "https://www.dorotheum.com/en/l/10107748/"
+    ],
+    "tags": [
+      "loiseau",
+      "pc",
+      "картина"
+    ],
+    "raw": "Гюстав Луазо\n⸻\nLes Hauteurs de Triel (Высоты Триеля), 1914\n⸻\nХолст, масло, 46 x 61 см\n⸻\nЧастная коллекция, Австрия\n⸻\n1) Аукцион Sotheby’s, Лондон, 1 декабря 1993 г.\n2) Частная коллекция, Австрия (приобретено на указанном аукционе)\n3) Далее передавалось по наследству\n⸻\nhttps://www.dorotheum.com/en/l/10107748/\n⸻\n#loiseau@oldpictureart\n#pc@oldpictureart\n#картина@oldpictureart\n",
+    "creation_year": 1914,
+    "views": [
+      "images/views/luazo-vysoty-trielya-1914-1.jpg"
+    ],
+    "card": "images/cards/luazo-vysoty-trielya-1914.jpg"
   }
 ]
