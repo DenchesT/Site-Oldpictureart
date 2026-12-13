@@ -5749,5 +5749,47 @@
       "images/views/luazo-vysoty-trielya-1914-1.jpg"
     ],
     "card": "images/cards/luazo-vysoty-trielya-1914.jpg"
+  },
+  {
+    "id": 654,
+    "date": "2026-12-13",
+    "filename": "signac-sneg-bulvar-klishi-parizh-1886.html",
+    "images": [
+      "images/signac-sneg-bulvar-klishi-parizh-1886-1.jpg"
+    ],
+    "hires": [
+      "images/signac-sneg-bulvar-klishi-parizh-1886-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/signac-sneg-bulvar-klishi-parizh-1886.jpg"
+    ],
+    "links": [],
+    "artist": "Поль Синьяк",
+    "title": "Snow, Boulevard de Clichy, Paris (Снег, бульвар Клиши, Париж), 1886",
+    "medium": "Холст, масло, 48,1 x 65,5 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "48,1 x 65,5 см",
+    "museum": "Институт искусств Миннеаполиса, Миннеаполис",
+    "history": [
+      "1) Завещание Putnam Dana McMillan"
+    ],
+    "description": "",
+    "urls": [
+      "https://collections.artsmia.org/art/1414/snow-paul-signac"
+    ],
+    "tags": [
+      "mia",
+      "signac",
+      "картина"
+    ],
+    "raw": "Поль Синьяк\n⸻\nSnow, Boulevard de Clichy, Paris (Снег, бульвар Клиши, Париж), 1886\n⸻\nХолст, масло, 48,1 x 65,5 см\n⸻\nИнститут искусств Миннеаполиса, Миннеаполис\n⸻\n1) Завещание Putnam Dana McMillan\n⸻\nhttps://collections.artsmia.org/art/1414/snow-paul-signac\n⸻\n#signac@oldpictureart\n#mia@oldpictureart\n#картина@oldpictureart\n",
+    "creation_year": 1886,
+    "views": [
+      "images/views/signac-sneg-bulvar-klishi-parizh-1886-1.jpg"
+    ],
+    "card": "images/cards/signac-sneg-bulvar-klishi-parizh-1886.jpg"
   }
 ]
