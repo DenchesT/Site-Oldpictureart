@@ -144,7 +144,7 @@ finally:
 
 # ---------- сборка ----------
 src = open("build_site.py", encoding="utf-8").read()
-ok("после push сборка зовёт IndexNow", "pushed = push_to_github()" in src and "notify_indexnow(pushed)" in src)
+ok("нет фоновой отправки из сборки", "push_to_github" not in src and "notify_indexnow(" not in src)
 ok("ключ --indexnow — отправить вручную", '"--indexnow" in sys.argv' in src and hasattr(bs, "notify_commits"))
 ok("файл ключа пишут и сборка, и пересборка", "generate_key_file()" in src
    and "generate_key_file()" in open("rebuild_pages.py", encoding="utf-8").read())

@@ -257,6 +257,8 @@ def has_afisha(path=AFISHA_FILE):
     except Exception:
         return False
     items = data.get("exhibitions") if isinstance(data, dict) else data
+    if not items and os.path.basename(path) == "afisha.json":
+        return has_afisha(os.path.join(os.path.dirname(path), "afisha_archive.json"))
     return bool(items)
 
 

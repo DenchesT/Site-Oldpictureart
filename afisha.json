@@ -1,6 +1,6 @@
 {
-  "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Подробнее — README, раздел «Афиша». Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
-  "updated": "2026-12-01",
+  "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
+  "updated": "2026-12-14",
   "exhibitions": [
     {
       "title": "Айвазовский",
@@ -46,7 +46,7 @@
       "country": "Россия",
       "start": "2026-10-17",
       "end": "2027-03-14",
-      "url": "https://portal-kultura.ru/articles/news/379253-pervyy-monparnasets-i-posledniy-rytsar-impressionizma-v-ermitazhe-otkrylas-vystavka-kuznetsova/",
+      "url": "https://hermitagemuseum.org/what-s-on/russian_parisian",
       "note": "21 картина импрессиониста Константина Кузнецова (1863–1936) рядом с французской живописью Эрмитажа",
       "tags": [
         "impr",
@@ -162,34 +162,15 @@
       "country": "Россия",
       "start": "2026-09-10",
       "end": "2027-01-17",
-      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/",
+      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/iskusstvo-stseny-akademicheskaya-zhivopis/",
       "note": "72 работы академической живописи из Русского музея, к 150-летию СТД России",
       "tags": [
         "xix",
         "russian"
       ],
       "address": "Проспект Мира, 119, строение 1, Москва",
-      "address_source": "https://vdnh.ru/places/pavilon-1-tsentralnyy/"
-    },
-    {
-      "title": "Михаил Нестеров",
-      "venue": "Башкирский художественный музей им. М. В. Нестерова",
-      "city": "Уфа",
-      "lat": 54.7244028,
-      "lon": 55.935986,
-      "country": "Россия",
-      "start": "2026-09-26",
-      "end": "2026-12-06",
-      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/mikhail-nesterov-2026/",
-      "note": "«Святая Русь»: Нестеров из собрания Русского музея — в родном городе художника, в музее его имени",
-      "tags": [
-        "xix",
-        "russian"
-      ],
-      "source": "https://xn--80ayms.xn--p1ai/events/exhibitions",
-      "address": "Улица Гоголя, 27, Уфа",
-      "address_source": "https://museum-nesterov.ru/contact/",
-      "coordinates_source": "https://www.openstreetmap.org/way/95408994"
+      "address_source": "https://vdnh.ru/places/pavilon-1-tsentralnyy/",
+      "source": "https://rusmuseum.ru/exhibitions/traveling-expo/"
     },
     {
       "title": "Илья Репин",
@@ -199,7 +180,7 @@
       "lon": 39.89725,
       "country": "Россия",
       "start": "2026-10-24",
-      "end": "2027-01-24",
+      "end": "2027-02-14",
       "url": "https://yarartmuseum.ru/exhibitions/ilya-repin/",
       "note": "Выставка Репина из собрания Русского музея",
       "tags": [
@@ -226,23 +207,6 @@
       ],
       "address": "Советский проспект, 48, Кемерово",
       "address_source": "https://kuzbassizo.ru/"
-    },
-    {
-      "title": "Западноевропейское искусство XVII–XIX веков из Тульского музейного объединения",
-      "venue": "Самарский областной художественный музей",
-      "city": "Самара",
-      "lat": 53.18947,
-      "lon": 50.08983,
-      "country": "Россия",
-      "start": "2026-10-23",
-      "end": "2026-12-13",
-      "url": "https://artmus.ru/exhibitions/id-1172.html",
-      "note": "52 вещи из Тулы: живопись Бассано, Джордано, Фетти, Снейдерса, Тенирса, Юбера Робера",
-      "tags": [
-        "old"
-      ],
-      "address": "Улица Куйбышева, 92, Самара",
-      "address_source": "https://artmus.ru/museum/information/"
     },
     {
       "title": "Отличники",
@@ -272,14 +236,15 @@
       "country": "Франция",
       "start": "2026-10-06",
       "end": "2027-01-31",
-      "url": "https://www.musee-orsay.fr/en/whats-on/exhibitions/mary-cassatt-choice-independence",
+      "url": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/mary-cassatt-being-independent",
       "note": "Ретроспектива к 100-летию смерти: около 80 картин, пастелей и гравюр американской импрессионистки",
       "tags": [
         "impr"
       ],
       "museum": "Музей д’Орсе, Париж",
       "address": "1 Rue de la Légion d'Honneur, Paris",
-      "address_source": "https://www.musee-orsay.fr"
+      "address_source": "https://www.musee-orsay.fr",
+      "source": "https://www.musee-orsay.fr/en/whats-on/exhibitions/mary-cassatt-choice-independence"
     },
     {
       "title": "Сурбаран",
@@ -823,7 +788,7 @@
       "lon": -73.9671675,
       "country": "США",
       "start": "2026-10-15",
-      "end": "2027-01-18",
+      "end": "2027-01-17",
       "url": "https://www.frick.org/exhibitions/siena",
       "note": "Почти 40 бронз Донателло, Веккьетты, Франческо ди Джорджо",
       "tags": [
@@ -904,26 +869,6 @@
       "source": "https://www.clarkart.edu/About/Press-Room/Press-Room-Archives/2026-Archives/An-Exquisite-Eye-Exhibition",
       "address": "225 South St, Williamstown",
       "address_source": "https://www.clarkart.edu"
-    },
-    {
-      "title": "Шедевры Ренессанса из Лувра",
-      "title_orig": "Masterpieces of the Renaissance from the Musée du Louvre",
-      "venue": "Национальный центр искусств",
-      "city": "Токио",
-      "lat": 35.6653369,
-      "lon": 139.7264411,
-      "country": "Япония",
-      "start": "2026-09-09",
-      "end": "2026-12-13",
-      "url": "https://www.ntv.co.jp/louvre2026/",
-      "note": "Более 50 работ Возрождения из Лувра; впервые в Японии — «Прекрасная Ферроньера» Леонардо",
-      "tags": [
-        "old"
-      ],
-      "source": "https://www.nact.jp/english/artcommons/user/detail/80797",
-      "address": "7-22-2 Roppongi, Minato-ku, Tokyo",
-      "address_source": "https://www.nact.jp/english/",
-      "coordinates_source": "https://www.openstreetmap.org/way/103425086"
     },
     {
       "title": "Какой чудесный мир: шедевры из Музея д’Орсе",
@@ -1011,7 +956,7 @@
       "country": "Япония",
       "start": "2026-10-31",
       "end": "2027-01-31",
-      "url": "https://daiei-ten2026.exhibit.jp/",
+      "url": "https://daiei-ten2026.exhibit.jp/outline.html",
       "note": "Около 200 картин и гравюр эпохи Эдо: Хокусай, Утамаро, Маруяма Окё",
       "tags": [
         "east"
@@ -1020,25 +965,6 @@
       "address": "4-3-1 Nakanoshima, Kita-ku, Osaka",
       "address_source": "https://nakka-art.jp/en/",
       "coordinates_source": "https://www.openstreetmap.org/way/343837388"
-    },
-    {
-      "title": "Альбер Марке: ретроспектива",
-      "title_orig": "Albert Marquet: A Retrospective",
-      "venue": "Музей искусств SOMPO",
-      "city": "Токио",
-      "lat": 35.69272,
-      "lon": 139.69611,
-      "country": "Япония",
-      "start": "2026-09-22",
-      "end": "2026-12-13",
-      "url": "https://www.sompo-museum.org/exhibitions/2025/albertmarquet/",
-      "note": "Около 90 работ: виды Сены, юга Франции и Алжира; первая крупная выставка Марке в Японии за 35 лет",
-      "tags": [
-        "modern"
-      ],
-      "source": "https://www.nact.jp/artcommons/user/detail/82558",
-      "address": "1-26-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
-      "address_source": "https://www.sompo-museum.org/exhibitions/2025/albertmarquet/"
     },
     {
       "title": "Небесные кони: шедевры из Дворца-музея",
@@ -1160,7 +1086,7 @@
       "country": "Россия",
       "start": "2026-10-22",
       "end": "2027-01-24",
-      "url": "https://www.rusimp.su/exhibitions/peterhof",
+      "url": "https://peterhof.rusimp.su/",
       "note": "Вместе с Петергофом: предметы, которые собирал для музеев Петергофа его директор Вадим Знаменов",
       "tags": [
         "xix",
@@ -1237,14 +1163,15 @@
       "country": "Россия",
       "start": "2026-09-16",
       "end": "2027-03-28",
-      "url": "https://riamo.ru/news/kultura/vystavka-bogi-i-ljudi-otkrylas-v-serpuhove/",
+      "url": "https://bil.serpuhov-museum.ru/",
       "note": "60+ работ: Крамской, Суриков, Репин, Васнецов, Поленов, Лебрен, Риччи — из Эрмитажа, ГРМ, ГТГ, ГИМ",
       "tags": [
         "xix",
         "russian"
       ],
       "address": "Улица Чехова, 87, галерея «Каретный сарай», Серпухов",
-      "address_source": "https://serpuhov-museum.ru/"
+      "address_source": "https://serpuhov-museum.ru/",
+      "source": "https://riamo.ru/news/kultura/vystavka-bogi-i-ljudi-otkrylas-v-serpuhove/"
     },
     {
       "title": "Urbi et orbi: Рим барочный и Рим античный",
@@ -1252,14 +1179,14 @@
       "city": "Санкт-Петербург",
       "country": "Россия",
       "start": "2026-11-14",
-      "end": "2027-02-28",
-      "url": "https://www.kp.ru/afisha/spb/vistavki/vystavka-urbi-et-orbi-rim-barochnyj-i-rim-antichnyj-v-sankt-peterburge-2026-2027/",
+      "end": "2027-03-14",
+      "url": "https://hermitagemuseum.org/what-s-on/Urbi_et_orbi",
       "note": "400+ экспонатов: античная скульптура, караваджисты, Пьетро да Кортона, терракоты Бернини, Пиранези",
       "tags": [
         "old"
       ],
       "museum": "Государственный Эрмитаж",
-      "source": "https://www.sobaka.ru/entertainment/art/220014",
+      "source": "https://hermitagemuseum.org/news/news_341_26",
       "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
       "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
       "lat": 59.9412641,
@@ -1324,16 +1251,16 @@
       "city": "Санкт-Петербург",
       "country": "Россия",
       "start": "2026-12-08",
-      "end": "2027-03-14",
-      "url": "https://www.kp.ru/afisha/spb/vistavki/vystavka-novaya-gollandiya-v-sankt-peterburge-2026-2027/",
+      "end": "2027-09-26",
+      "url": "https://hermitagemuseum.org/what-s-on/hd26",
       "note": "Более 100 голландских картин Эрмитажа, чьё авторство и история установлены недавними исследованиями",
       "tags": [
         "old"
       ],
       "museum": "Государственный Эрмитаж",
-      "source": "https://www.fontanka.ru/2025/12/02/76150744/",
-      "address": "Дворцовая набережная, 34, Санкт-Петербург",
-      "address_source": "https://www.hermitagemuseum.org"
+      "source": "https://hermitagemuseum.org/news/news_376_26",
+      "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus"
     },
     {
       "title": "Веера императрицы Марии Фёдоровны. 1860–1910-е годы",
@@ -1342,7 +1269,7 @@
       "country": "Россия",
       "start": "2026-04-29",
       "end": "2027-03-28",
-      "url": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-aprel-2026-god",
+      "url": "https://www.hermitagemuseum.org/what-s-on/fans",
       "note": "Веера императрицы из Аничкова дворца — свадебные, траурные, сувенирные — и её платья",
       "tags": [
         "xix",
@@ -1350,7 +1277,8 @@
       ],
       "museum": "Государственный Эрмитаж",
       "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
-      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus"
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "source": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-aprel-2026-god"
     },
     {
       "title": "Леда и лебедь. Микеланджело (круг). Из частной коллекции",
@@ -1449,25 +1377,6 @@
       "coordinates_source": "https://www.openstreetmap.org/way/62364875"
     },
     {
-      "title": "Классика французского искусства XVII–XX веков из собрания ГМИИ им. А. С. Пушкина",
-      "venue": "Челябинский музей изобразительных искусств",
-      "city": "Челябинск",
-      "lat": 55.1596385,
-      "lon": 61.4043789,
-      "country": "Россия",
-      "start": "2026-08-28",
-      "end": "2026-12-06",
-      "url": "https://www.chelmusart.ru/node/20146",
-      "note": "49 работ из ГМИИ: Вуэ, Пуссен, Грёз, Юбер Робер, Виже-Лебрен, Писсарро — живопись, гравюра, скульптура",
-      "tags": [
-        "old",
-        "xix"
-      ],
-      "address": "Площадь Революции, 1, Челябинск",
-      "address_source": "https://chelmusart.ru/node/18050?language=en",
-      "coordinates_source": "https://www.openstreetmap.org/node/513562776"
-    },
-    {
       "title": "Рафаэль. Версии",
       "venue": "Новосибирский художественный музей",
       "city": "Новосибирск",
@@ -1549,7 +1458,7 @@
       "lat": 43.77622,
       "lon": 11.26108,
       "country": "Италия",
-      "start": "2026-10-21",
+      "start": "2026-10-20",
       "end": "2027-04-04",
       "url": "https://www.museodeglinnocenti.it/mostra/artemisia-gentileschi-a-firenze/",
       "note": "Флорентийский период Артемизии: «Юдифь», «Магдалина»; рядом два Караваджо, Аллори, Фурини",
@@ -1840,7 +1749,7 @@
       "country": "Финляндия",
       "start": "2026-09-24",
       "end": "2027-01-10",
-      "url": "https://www.museot.fi/exhibitions/index.php?nayttely_id=33283",
+      "url": "https://sinebrychoffintaidemuseo.fi/en/exhibitions/the-peacock-in-the-garden-mathias-withoos-and-rome/",
       "note": "Витхос (1627–1703) и голландцы в Риме: ван Виттел, Бот, Пуленбург; работы из музеев Нидерландов",
       "tags": [
         "old"
@@ -1913,7 +1822,7 @@
       "city": "Великий Новгород",
       "country": "Россия",
       "start": "2026-03-20",
-      "end": "2026-12-07",
+      "end": "2027-02-15",
       "url": "https://novgorodmuseum.ru/visit/sobytiya/skorye-pomoshchniki-tyoplye-zastupniki-liki-i-prostranstva-narodnoj-ikony",
       "note": "Более 100 народных икон XVIII — начала XX века: «краснушки», подокладные, киоты и прориси из фондов музея и частных собраний",
       "tags": [
@@ -2020,26 +1929,6 @@
       "address_source": "https://kazan-kremlin.ru"
     },
     {
-      "title": "Алексей Арапов. Рассвет",
-      "venue": "Дом-музей Павла Кузнецова (филиал Радищевского музея)",
-      "city": "Саратов",
-      "country": "Россия",
-      "start": "2026-10-23",
-      "end": "2026-12-13",
-      "url": "https://radmuseumart.ru/news/announcements/54025/",
-      "note": "Ранние работы саратовца Алексея Арапова (1904–1948), ученика Юстицкого, — авангард 1920-х",
-      "tags": [
-        "modern",
-        "russian"
-      ],
-      "lat": 51.5340243,
-      "lon": 46.0485581,
-      "museum": "Саратовский государственный художественный музей имени А.Н. Радищева",
-      "address": "Октябрьская улица, 56, Саратов",
-      "address_source": "https://radmuseumart.ru/news/announcements/54025/",
-      "coordinates_source": "https://www.openstreetmap.org/way/671057880"
-    },
-    {
       "title": "Отражение эпохи в классическом искусстве многонациональной России",
       "venue": "Ставропольский краевой музей изобразительных искусств",
       "city": "Ставрополь",
@@ -2076,24 +1965,6 @@
       "address": "Улица Константина Иванова, 4, Чебоксары",
       "address_source": "https://www.artmuseum.ru/afisha/2026/09/30/Vystavka_Vladimira_Favorskogo_Svetonosnyy_shtrikh",
       "coordinates_source": "https://www.openstreetmap.org/way/55497226"
-    },
-    {
-      "title": "Купеческий портрет",
-      "venue": "Астраханская картинная галерея им. П. М. Догадина",
-      "city": "Астрахань",
-      "country": "Россия",
-      "start": "2026-09-17",
-      "end": "2026-12-06",
-      "url": "https://dogadinka.ru/event/%d0%b2%d1%8b%d1%81%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%ba%d1%83%d0%bf%d0%b5%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d0%bf%d0%be%d1%80%d1%82%d1%80%d0%b5%d1%82/",
-      "note": "Купеческие портреты XIX века, портреты Сапожниковых после реставрации и предметы из Исторического музея",
-      "tags": [
-        "russian",
-        "xix"
-      ],
-      "lat": 46.34921,
-      "lon": 48.05201,
-      "address": "Улица Свердлова, 81, Астрахань",
-      "address_source": "https://dogadinka.ru/event/%d0%b2%d1%8b%d1%81%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%ba%d1%83%d0%bf%d0%b5%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d0%bf%d0%be%d1%80%d1%82%d1%80%d0%b5%d1%82/"
     },
     {
       "title": "Дом наш напоминал музей… Нидерландская живопись из собрания музея-заповедника «Архангельское»",
@@ -2238,21 +2109,23 @@
     },
     {
       "title": "От красоты небесной к красоте земной",
-      "venue": "Екатеринбургский музей изобразительных искусств",
+      "venue": "Екатеринбургский музей изобразительных искусств, центр «Эрмитаж-Урал»",
       "city": "Екатеринбург",
       "country": "Россия",
       "start": "2026-09-05",
       "end": "2027-01-24",
-      "url": "https://eanews.ru/ekaterinburg/20260831120757/iskusstvo-evropy-epohi-vozrozhdeniya-predstavyat-v-ekaterinburge",
-      "note": "Искусство Европы XIV–XVIII веков из частного собрания, около 90 работ: Джованни Беллини, Луис де Моралес, Йос ван Клеве, Тенирс",
+      "url": "https://i-z-o.art/exhibitions/ot-krasoty-nebesnoi-k-krasote-zemnoi-iskusstvo-stran-evropy-xiv-xviii-vekov-event-3820.html",
+      "note": "Более 90 произведений европейских мастеров XIV–XVIII веков из частной коллекции, в том числе Беллини, Моралеса и Йоса ван Клеве.",
       "tags": [
         "old"
       ],
-      "lat": 56.83293,
-      "lon": 60.59661,
-      "source": "https://weekend.rambler.ru/exhibitions/57077499-madonna-s-mladentsem-i-agitatsionnyy-farfor-kakie-vystavki-idut-za-predelami-moskvy/",
-      "address": "Улица 8 Марта, 37, Екатеринбург",
-      "address_source": "https://eanews.ru/ekaterinburg/20260831120757/iskusstvo-evropy-epohi-vozrozhdeniya-predstavyat-v-ekaterinburge"
+      "lat": 56.8329471,
+      "lon": 60.5963159,
+      "source": "https://eanews.ru/ekaterinburg/20260831120757/iskusstvo-evropy-epohi-vozrozhdeniya-predstavyat-v-ekaterinburge",
+      "address": "Улица Вайнера, 11, Екатеринбург",
+      "address_source": "https://i-z-o.art/exhibitions/ot-krasoty-nebesnoi-k-krasote-zemnoi-iskusstvo-stran-evropy-xiv-xviii-vekov-event-3820.html",
+      "museum_site": "https://i-z-o.art/",
+      "coordinates_source": "https://www.openstreetmap.org/node/4914245843"
     },
     {
       "title": "Праздники по-русски",
@@ -2279,37 +2152,19 @@
       "city": "Владивосток",
       "country": "Россия",
       "start": "2026-10-16",
-      "end": "2027-02-16",
-      "url": "https://kirmuseum.org/ru/news/kulturnoe-nasledie-vologodskoy-oblasti-predstavyat-na-dalnem-vostoke",
+      "end": "2027-01-31",
+      "url": "https://kirmuseum.org/ru/news/shedevry-kirillo-belozerskogo-muzeya-zapovednika-na-dalnem-vostoke-uspekh-muzeynykh-kollekciy",
       "note": "Около 50 памятников из Кирилло-Белозерского музея: иконостас 1645 года, иконы XVIII века, золотное шитьё XVI–XVIII веков",
       "tags": [
         "old",
         "russian"
       ],
-      "lat": 43.1143182,
-      "lon": 131.8819272,
-      "address": "Алеутская улица, 12, Владивосток",
-      "address_source": "https://www.openstreetmap.org/node/11152750810",
-      "coordinates_source": "https://www.openstreetmap.org/node/11152750810"
-    },
-    {
-      "title": "Михаил Врубель. Метаморфозы",
-      "venue": "Омский музей изобразительных искусств им. М. А. Врубеля, центр «Эрмитаж-Сибирь»",
-      "city": "Омск",
-      "lat": 54.98507,
-      "lon": 73.3728,
-      "country": "Россия",
-      "start": "2026-08-28",
-      "end": "2026-11-29",
-      "url": "https://www.om1.ru/news/society/430344-gk_titan_podderzhala_vystavku_mikhail_vrubel__metamorfozy/",
-      "note": "Около 30 картин и рисунков к 170-летию Врубеля из Русского музея, Третьяковки и Омска: «Царевна-Лебедь», «Пан», «Шестикрылый серафим»",
-      "tags": [
-        "russian",
-        "modern"
-      ],
-      "source": "https://xn--80ayms.xn--p1ai/events/exhibitions",
-      "address": "Музейная улица, 4, Омск",
-      "address_source": "https://vrubel.ru/museum/czentr-ermitazh-sibir/"
+      "lat": 43.1244628,
+      "lon": 131.8934184,
+      "address": "Партизанский проспект, 12, Владивосток",
+      "address_source": "https://primgallery.com/",
+      "coordinates_source": "https://www.openstreetmap.org/way/112428570",
+      "source": "https://primgallery.com/"
     },
     {
       "title": "Николай Рерих",
@@ -2320,7 +2175,7 @@
       "country": "Россия",
       "start": "2026-10-02",
       "end": "2027-01-24",
-      "url": "https://pg12.ru/news/118269",
+      "url": "https://rmii.ru/vystavka-iz-kollekcii-russkogo-muzeya-nikolay-rerih",
       "note": "89 работ Рериха из Русского музея: «Гималайская сюита», этюды азиатских экспедиций, эскизы декораций",
       "tags": [
         "russian",
@@ -2359,15 +2214,15 @@
       "country": "Россия",
       "start": "2026-09-13",
       "end": "2027-01-12",
-      "url": "https://newstula.ru/fn_1935533.html",
+      "url": "https://museum-tula.ru/muzei/fond-iskusstv/news/16017/",
       "note": "Агитфарфор 1918–1930-х из Всероссийского музея декоративного искусства — Чехонин, Данько; палех, жостово, хохлома",
       "tags": [
         "modern",
         "russian"
       ],
-      "source": "https://weekend.rambler.ru/exhibitions/57077499-madonna-s-mladentsem-i-agitatsionnyy-farfor-kakie-vystavki-idut-za-predelami-moskvy/",
+      "source": "https://newstula.ru/fn_1935533.html",
       "address": "Улица Фридриха Энгельса, 64, строение 1, Тула",
-      "address_source": "https://museum-tula.ru/muzei/tmii/fond-iskusstv/",
+      "address_source": "https://museum-tula.ru/muzei/fond-iskusstv/news/16017/",
       "coordinates_source": "https://www.openstreetmap.org/way/1484347948"
     },
     {
@@ -2389,30 +2244,11 @@
       "address_source": "https://radmuseumart.ru"
     },
     {
-      "title": "Эффект Оперы Зимина",
-      "venue": "Ярославский музей-заповедник",
-      "city": "Ярославль",
-      "lat": 57.621369323657,
-      "lon": 39.889376944458,
-      "country": "Россия",
-      "start": "2026-10-08",
-      "end": "2026-12-20",
-      "url": "https://www.bakhrushinmuseum.ru/2026/10/08/bahrushinskij-muzej-predstavil-vystavku-effekt-opery-zimina-k-150-letiyu-osnovatelya-chastnoj-opery/",
-      "note": "Выставка Бахрушинского музея: более 250 эскизов и документов — Поленов, Коровин, Малютин, Рерих, Билибин; «Принцесса Грёза» Врубеля",
-      "tags": [
-        "russian",
-        "modern"
-      ],
-      "address": "Богоявленская площадь, 25, зал «Классика», Ярославль",
-      "address_source": "https://yarkremlin.ru/events/temporary/effekt-opery-zimina/",
-      "coordinates_source": "https://yarkremlin.ru/events/temporary/effekt-opery-zimina/"
-    },
-    {
       "title": "Звери земные и птицы небесные. Образы животных в христианском искусстве",
       "venue": "Ростовский кремль",
       "city": "Ростов Великий",
       "country": "Россия",
-      "start": "2026-10-29",
+      "start": "2026-10-19",
       "end": "2027-01-17",
       "url": "https://www.rostmuseum.ru/events/vystavki/vystavka-zveri-zemnye-i-ptitsy-nebesnye-obrazy-zhivotnykh-v-khristianskom-iskusstve/",
       "note": "Вместе с Сергиево-Посадским музеем-заповедником: животные и птицы в иконах и церковном искусстве XVI — начала XX века",
@@ -2432,7 +2268,7 @@
       "country": "Россия",
       "start": "2026-12-04",
       "end": "2027-01-31",
-      "url": "https://perm.aif.ru/culture/v-permskoy-galeree-predstavyat-relikvii-imperatorskoy-semi",
+      "url": "https://permartmuseum.ru/event/1087",
       "note": "Более 270 предметов из Исторического музея: парадные портреты императоров, иконы, церковная утварь, ювелирные изделия",
       "tags": [
         "russian",
@@ -2441,7 +2277,7 @@
       "museum": "Пермская государственная художественная галерея, Пермь",
       "source": "https://59i.ru/novosti/novosti-permi-i-permskogo-kraja/v-permskoi-galeree-pokazhut-veschi-imperatorskoi-semi-i-nagradnoe-oruzhie.html",
       "address": "улица Советская, 1, корпус 5, Пермь",
-      "address_source": "https://permartmuseum.ru"
+      "address_source": "https://permartmuseum.ru/event/1087"
     },
     {
       "title": "Учитель и ученица. Василий Матэ и Анна Остроумова-Лебедева",
@@ -2876,26 +2712,6 @@
       "coordinates_source": "https://www.openstreetmap.org/relation/63938"
     },
     {
-      "title": "Фараоны-новаторы. Три правителя золотого века Египта",
-      "title_orig": "Maverick Kings: Three Visionary Pharaohs of Egypt’s Golden Age",
-      "venue": "Музей изящных искусств Бостона",
-      "city": "Бостон",
-      "country": "США",
-      "start": "2026-09-06",
-      "end": "2026-12-06",
-      "url": "https://www.mfa.org/press-release/maverick-kings",
-      "note": "Около 100 памятников древнеегипетского искусства эпохи Хатшепсут, Аменхотепа III и Эхнатона.",
-      "tags": [
-        "old",
-        "east"
-      ],
-      "address": "465 Huntington Avenue, Boston, MA 02115",
-      "address_source": "https://www.mfa.org/visit",
-      "lat": 42.3394573,
-      "lon": -71.093897,
-      "coordinates_source": "https://www.openstreetmap.org/relation/63938"
-    },
-    {
       "title": "Мастерская гравюры. Художники за работой",
       "title_orig": "Tinker Tinker: Printmakers at Work",
       "venue": "Национальная галерея искусства, Западное здание",
@@ -2961,7 +2777,7 @@
       "city": "Вашингтон",
       "country": "США",
       "start": "2027-01-16",
-      "end": "2027-06-13",
+      "end": "2027-06-06",
       "url": "https://www.nga.gov/exhibitions/women-and-index-american-design",
       "note": "Акварели художниц проекта 1935–1942 годов, документировавших декоративное и народное искусство США прошлых столетий.",
       "tags": [
@@ -3169,26 +2985,6 @@
       "coordinates_source": "https://yandex.com/maps/org/volgogradskiy_muzey_izobrazitelnykh_iskusstv_imeni_i_i_mashkova/1011762068/reviews/"
     },
     {
-      "title": "Море не волнуется",
-      "venue": "Центральный выставочный зал Союза художников Республики Абхазия",
-      "city": "Сухум",
-      "country": "Абхазия",
-      "start": "2026-10-01",
-      "end": "2026-12-13",
-      "url": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
-      "note": "35 работ из трёх музеев, включая полотна Ивана Айвазовского, Валентина Серова и Константина Богаевского.",
-      "tags": [
-        "xix",
-        "russian"
-      ],
-      "source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
-      "address": "Сухум, ул. Лакоба, 31",
-      "address_source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
-      "lat": 43.000539,
-      "lon": 41.024835,
-      "coordinates_source": "https://yandex.com/maps/org/tsentralny_vystavochny_zal_soyuza_khudozhnikov_respubliki_abkhaziya/1753494584/panorama/"
-    },
-    {
       "title": "Маркиза де Помпадур. Триумф рококо",
       "venue": "ГМИИ им. А. С. Пушкина, Главное здание",
       "city": "Москва",
@@ -3250,7 +3046,7 @@
       "start": "2026-12-09",
       "end": "2027-01-18",
       "url": "https://rusmuseum.ru/exhibitions/coming/-v-etoy-rabote-bylo-mnogo-radostnogo-pamyati-natali-vasilevny-taranovskoy/",
-      "note": "Мемориальная выставка исследователя народного искусства: в числе экспонатов прялка 1927 года, набойная доска и старинная рукописная книжная традиция конца XIX века.",
+      "note": "Памяти исследовательницы народного искусства. Среди экспонатов — прялка 1927 года, набойная доска и рукописная книга конца XIX века.",
       "tags": [
         "russian",
         "xix"
@@ -3276,7 +3072,6 @@
       ],
       "address": "Улица Радищева, 85, Курск",
       "address_source": "https://www.deinekagallery.ru/news/4799/",
-      "museum": "Курская картинная галерея имени А. А. Дейнеки",
       "lat": 51.7460455,
       "lon": 36.1907173,
       "coordinates_source": "https://www.openstreetmap.org/way/62283925"
@@ -3314,8 +3109,7 @@
         "russian"
       ],
       "address": "Улица Уральская, 7, Нижний Тагил",
-      "address_source": "https://artmnt.ru/news.php?id=2266",
-      "museum": "Нижнетагильский музей изобразительных искусств"
+      "address_source": "https://artmnt.ru/news.php?id=2266"
     },
     {
       "title": "Степан Эрьзя – скульптор мира",
@@ -3332,8 +3126,51 @@
       ],
       "address": "Улица Коммунистическая, 61, Саранск",
       "address_source": "https://erzia-museum.ru/kontakty/",
-      "museum": "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи",
-      "source": "https://rusmuseum.ru/exhibitions/traveling-expo/"
+      "source": "https://rusmuseum.ru/exhibitions/traveling-expo/stepan-erzya-skulptor-mira/",
+      "lat": 54.1852662,
+      "lon": 45.1797367,
+      "coordinates_source": "https://www.openstreetmap.org/way/98459574"
+    },
+    {
+      "title": "Иван Билибин. К 150-летию со дня рождения",
+      "venue": "Русский музей, Михайловский замок",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-18",
+      "end": "2027-05-12",
+      "url": "https://rusmuseum.ru/exhibitions/coming/ivan-bilibin-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "note": "Книжная графика Ивана Билибина, в том числе иллюстрации к пушкинской «Сказке о царе Салтане».",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "museum": "Государственный Русский музей, Санкт-Петербург",
+      "address": "Садовая улица, 2, Санкт-Петербург",
+      "address_source": "https://rusmuseum.ru/exhibitions/coming/ivan-bilibin-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "museum_site": "https://rusmuseum.ru/",
+      "lat": 59.9403826,
+      "lon": 30.3385382,
+      "coordinates_source": "https://www.openstreetmap.org/relation/238571"
+    },
+    {
+      "title": "Николай Ге. В поисках истины",
+      "venue": "Калужский музей изобразительных искусств, выставочный центр",
+      "city": "Калуга",
+      "country": "Россия",
+      "start": "2026-11-27",
+      "end": "2027-02-28",
+      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/nikolay-ge-v-poiskakh-istiny/",
+      "note": "Выставка к 195-летию Николая Ге. Работы из Русского музея и собраний Калуги и Тулы.",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Улица Ленина, 103, Калуга",
+      "address_source": "https://visit-kaluga.ru/events/vystavka-nikolaj-ge-v-poiskax-istiny/",
+      "museum_site": "https://kmii.ru/",
+      "lat": 54.5086951,
+      "lon": 36.2580025,
+      "coordinates_source": "https://www.openstreetmap.org/way/131648920"
     }
   ],
   "sources": [
@@ -3669,7 +3506,7 @@
       "city": "Екатеринбург",
       "country": "Россия",
       "website": "https://i-z-o.art/",
-      "url": "https://i-z-o.art/",
+      "url": "https://i-z-o.art/exhibitions/",
       "address": "Екатеринбург, ул. Воеводина, 5 (главное здание)",
       "address_source": "https://i-z-o.art/about/kontakty/",
       "notes": "Эрмитаж-Урал: Вайнера, 11; музей наива: Розы Люксембург, 18",
@@ -3721,15 +3558,16 @@
       "museum": "Иркутский областной художественный музей",
       "wikipedia_url": "https://ru.wikipedia.org/wiki/%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
       "wikipedia_category": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BC%D1%83%D0%B7%D0%B5%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
-      "review_status": "официальные данные проверены вручную 2026-10-31",
+      "review_status": "Адрес главного здания и афиша сверены 14.12.2026",
       "city": "Иркутск",
       "country": "Россия",
       "website": "https://museum.irk.ru/",
-      "url": "https://museum.irk.ru/",
+      "url": "https://www.museum.irk.ru/afisha/",
       "address": "Иркутск, ул. Ленина, 5 (главное здание)",
-      "address_source": "https://old.iokm.ru/map/",
+      "address_source": "https://www.museum.irk.ru/posetitelyam/adres-i-sxema-proezda.html",
       "priority": "medium",
-      "site": "https://museum.irk.ru/"
+      "site": "https://museum.irk.ru/",
+      "checked": "2026-12-14"
     },
     {
       "museum": "Искусство Омска (музей)",
@@ -3761,7 +3599,7 @@
       "site": "https://kaliningradartmuseum.ru/",
       "address": "Калининград, Ленинский проспект, 83",
       "address_source": "https://www.kaliningradartmuseum.ru/contacts/",
-      "url": "https://kaliningradartmuseum.ru/"
+      "url": "https://kaliningradartmuseum.ru/exhibitions/"
     },
     {
       "museum": "Калужский музей изобразительных искусств",
@@ -4097,10 +3935,12 @@
       "museum": "Новокузнецкий художественный музей",
       "wikipedia_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D0%BE%D0%BA%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BA%D0%B8%D0%B9_%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9",
       "wikipedia_category": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BC%D1%83%D0%B7%D0%B5%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
-      "review_status": "адрес и сайт по официальному каталогу города; музейный сайт возвращает 403 при проверке 2026-10-31",
+      "review_status": "Адрес и программа сверены на сайте музея 14.12.2026",
       "site": "https://artkuznetsk.ru/",
       "address": "Новокузнецк, ул. Кирова, 62",
-      "address_source": "https://kultura-novokuznetsk.ru/mesta/muzei/municipalnoe-byudzhetnoe-uchrezhdenie-kultury-novokuzneckij-hudozhestvennyj-muzej.html"
+      "address_source": "https://artkuznetsk.ru/exhibition-modern/",
+      "url": "https://artkuznetsk.ru/exhibition-modern/",
+      "checked": "2026-12-14"
     },
     {
       "museum": "Новосибирский государственный художественный музей",
@@ -4318,7 +4158,7 @@
       "city": "Южно-Сахалинск",
       "address": "улица Ленина, 137, Южно-Сахалинск",
       "website": "https://sakhartmuseum.ru/",
-      "url": "https://sakhartmuseum.ru/",
+      "url": "https://sakhartmuseum.ru/playbills/",
       "address_source": "https://www.culture.ru/institutes/11636/sakhalinskii-oblastnoi-khudozhestvennyi-muzei",
       "checked": "2026-11-19"
     },
@@ -4491,7 +4331,7 @@
       "city": "Екатеринбург",
       "address": "улица Добролюбова, 14, Екатеринбург",
       "website": "https://en-artmuseum.ru/",
-      "url": "https://en-artmuseum.ru/",
+      "url": "https://en-artmuseum.ru/category/exhibitions/",
       "address_source": "https://www.culture.ru/institutes/12292/khudozhestvennyi-muzei-ernsta-neizvestnogo",
       "checked": "2026-11-19"
     },
@@ -4753,11 +4593,15 @@
       "museum": "Национальный музей Мьянмы",
       "wikipedia_url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%9C%D1%8C%D1%8F%D0%BD%D0%BC%D1%8B",
       "wikipedia_category": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A5%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BC%D1%83%D0%B7%D0%B5%D0%B8",
-      "review_status": "официальные данные проверены 2026-10-31",
-      "site": "https://portal.museummyanmar.gov.mm/museums/national-museum-yangon",
+      "review_status": "Адрес подтверждён Министерством информации. Общая программа департамента, проверять площадку в Янгоне отдельно.",
+      "site": "https://portal.museummyanmar.gov.mm/",
       "address": "No. 66/74, Pyay Road, Dagon Township, Yangon, Myanmar",
-      "address_source": "https://portal.museummyanmar.gov.mm/museums/national-museum-yangon",
-      "url": "https://portal.museummyanmar.gov.mm/book-entry/national-museum-yangon"
+      "address_source": "https://www.moi.gov.mm/moi%3Aeng/news/3630",
+      "url": "https://portal.museummyanmar.gov.mm/exhibitions",
+      "fallback_urls": [
+        "https://portal.museummyanmar.gov.mm/book-entry/national-museum-yangon"
+      ],
+      "checked": "2026-12-14"
     },
     {
       "museum": "Художественный музей Национального университета Колумбии",

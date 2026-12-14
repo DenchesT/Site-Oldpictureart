@@ -1,6 +1,6 @@
 # OPA PERSONAL ART PASSPORT 2026-11-08
 # -*- coding: utf-8 -*-
-"""Build and automatically publish Old Picture Art. Tests run in GitHub Actions."""
+"""Локальная сборка Old Picture Art. Отправкой в Git управляет пользователь."""
 import asyncio
 import os
 import sys
@@ -41,8 +41,6 @@ from sitebuild.deps import *  # noqa: F401,F403
 from sitebuild.indexnow import *  # noqa: F401,F403
 from sitebuild.afisha import *  # noqa: F401,F403
 from sitebuild.passport import *  # noqa: F401,F403
-from sitebuild.indexnow import notify as notify_indexnow
-from sitebuild.safety import publish_generated
 
 
 def auto_update_modules():
@@ -50,13 +48,6 @@ def auto_update_modules():
     if ensure_requirements() == "installed":
         sys.exit(subprocess.call([sys.executable] + sys.argv + ["--no-update"]))
 
-
-def push_to_github():
-    root = Path(__file__).resolve().parent
-    if Path.cwd().resolve() != root:
-        raise RuntimeError("Запустите сборку из корня репозитория")
-    logger.info("GitHub: автоматический commit и push. Тесты — только в GitHub Actions.")
-    return publish_generated(root)
 
 async def _image_comments(client, message):
     """Изображения из комментариев к картине или посещению."""
@@ -76,29 +67,43 @@ async def _image_comments(client, message):
 
 
 async def main():
-    if "--rebuild" in sys.argv: rebuild_reset()
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.makedirs(IMAGES_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, ".nojekyll"), "w") as f: pass
-    if not PIL_AVAILABLE: logger.warning("Pillow не установлен")
-    processed_ids = set(load_json(PROCESSED_FILE, []))
-    all_posts = load_json(META_FILE, [])
-    all_visits = load_json(VISITS_FILE, [])
+    if Path.cwd().resolve() != Path(__file__).resolve().parent:
+        raise RuntimeError("Запустите сборку из корня репозитория")
+    rebuilding = "--rebuild" in sys.argv
+    if rebuilding and "--refresh" in sys.argv:
+        raise ValueError("--rebuild удаляет записи, выбранные для --refresh. Запускайте команды отдельно.")
+    processed_ids = set() if rebuilding else set(load_json(PROCESSED_FILE, []))
+    all_posts = [] if rebuilding else load_json(META_FILE, [])
+    all_visits = [] if rebuilding else load_json(VISITS_FILE, [])
+    # Без сохранённых ID сборка повторно скачает уже опубликованные альбомы.
+    if any(p.get("id") and p["id"] not in processed_ids for p in all_posts + all_visits):
+        raise RuntimeError(f"В {PROCESSED_FILE} нет части сохранённых постов. "
+                           "Восстановите согласованные файлы данных из резервной копии или Git.")
     to_refresh = refresh_targets(all_posts + all_visits)
     if to_refresh is not None and not to_refresh:
         raise ValueError("--refresh: ни один пост не подошёл, сборка не начата")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(IMAGES_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, ".nojekyll"), "w"):
+        pass
+    if not PIL_AVAILABLE: logger.warning("Pillow не установлен")
     logger.info("Подключение к Telegram...")
     api_id, api_hash, phone = require_credentials()
-    client = await connect_with_proxy(api_id, api_hash, phone, PROXY_LIST)
+    client = await connect_with_proxy(api_id, api_hash, phone, load_telegram_proxies())
     try:
         if to_refresh:
             await refetch_texts(client, to_refresh)
         await backfill_links(client, all_posts + all_visits)
-        full_scan = (not os.path.exists(VISITS_FILE)
+        full_scan = (rebuilding or not os.path.exists(VISITS_FILE)
                      or not all(v.get("extras_done") for v in all_visits)
                      or "--rescan" in sys.argv)
         accepted, new_visits, extras_for_known = await fetch_new_posts(
             client, processed_ids, full_scan, all_visits)
+        if rebuilding:
+            # Не удаляем локальную базу при ошибке подключения или пустом канале.
+            if not accepted:
+                raise RuntimeError("--rebuild: не найдены картины, сброс отменён")
+            rebuild_reset()
         for i, (mm, group, parsed) in enumerate(accepted, 1):
             date = mm.date.strftime("%Y-%m-%d")
             provisional = {**parsed, "date": date}
@@ -115,8 +120,6 @@ async def main():
                     "links":message_links(group),**parsed}
             all_posts.append(post)
             processed_ids.update(m.id for m in group)
-            with open(os.path.join(OUTPUT_DIR, fn), "w", encoding="utf-8", newline="\n") as f:
-                f.write(render_post_page(post, all_posts))
 
         async def add_photos(visit, groups, slug):
             for g in groups:
@@ -170,13 +173,16 @@ async def main():
                 p["thumbs"] = th
         shrink_thumbs(all_posts + all_visits)
         build_views(all_posts + all_visits)
-        build_cards(all_posts)
     sync_hires(all_posts + all_visits)
     refresh_visits(all_visits)
     refresh_posts(all_posts)
     fix_work_years(all_posts)
     prepare_slugs(all_posts)
     rename_pages(all_posts, all_visits)
+    # refresh_posts сбрасывает превью при правке подписи. Пересоздаём его
+    # в этом же запуске, когда уже известны новые поля и окончательный адрес.
+    if PIL_AVAILABLE:
+        build_cards(all_posts)
     prepare_museums(all_posts, all_visits)
     save_json(VISITS_FILE, all_visits)
     for post in all_posts:
@@ -213,14 +219,7 @@ async def main():
     save_image_sizes()
     logger.info(f"Новых постов: {len(accepted)}. Всего: {len(all_posts)}")
     map_reminder(all_posts, all_visits)
-    if "--no-push" in sys.argv:
-        logger.info("Сборка завершена локально (--no-push); Git и IndexNow не вызываются")
-        return
-    pushed = push_to_github()
-    if pushed:
-        try:
-            notify_indexnow(pushed)
-        except Exception as e: logger.warning(f"IndexNow: {e}")
+    logger.info("Сайт собран локально.")
 
 
 def indexnow_command():
@@ -236,6 +235,8 @@ if __name__ == "__main__":
         else:
             if "--no-update" not in sys.argv: auto_update_modules()
             asyncio.run(main())
+            from preflight import publish
+            publish()
     except KeyboardInterrupt:
         logger.info("Прервано")
         sys.exit(130)

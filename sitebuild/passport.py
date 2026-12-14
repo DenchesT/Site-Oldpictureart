@@ -6,7 +6,8 @@ import os
 from site_common import (AUTH_JS, BASE_URL, COMMON_JS, SCROLL_TOP_JS, TOAST_JS,
                          head_common, script_json, scroll_top_button, MAP_LAYERS_JS,
                          site_footer, theme_button, museum_page)
-from .afisha import load_afisha, _afisha_favorites_script, _afisha_favorite_key
+from .catalog import stamp_for
+from .afisha import AFISHA_FILE, load_afisha_catalog, _afisha_favorites_script, _afisha_favorite_key
 from .config import OUTPUT_DIR
 from .places import museum_names, museum_directory, museum_info, LEAFLET_CSS, LEAFLET_JS
 from .slugs import artist_slug
@@ -54,7 +55,7 @@ def passport_catalog(posts, visits):
 
 def render_passport_page(posts, visits, exhibitions=None):
     catalog = passport_catalog(posts, visits)
-    events = exhibitions if exhibitions is not None else load_afisha()[0]
+    events = exhibitions if exhibitions is not None else load_afisha_catalog()[0]
     catalog['exhibitions'] = [{
         'id': str(it['id']), 'key': _afisha_favorite_key(it['id']),
         'title': str(it.get('title') or ''), 'venue': str(it.get('venue') or ''),
@@ -65,7 +66,8 @@ def render_passport_page(posts, visits, exhibitions=None):
         title='Мой арт-паспорт — Old Picture Art',
         description='Личный арт-паспорт: музейный дневник, увиденные оригиналы и коллекции.',
         canonical=f'{BASE_URL}/passport.html',
-        extra='\n<meta name="robots" content="noindex, nofollow">',
+        extra='\n<meta name="robots" content="noindex, nofollow">' + (
+            "\n" + stamp_for(AFISHA_FILE) if exhibitions is None and events else ""),
     )
     payload = script_json(catalog, ensure_ascii=False)
     tabs = [('overview','Обзор'), ('visits','Дневник'), ('artists','Художники'),

@@ -4,7 +4,9 @@
 Часть сборки сайта (build_site.py), вынесена в отдельный модуль.
 """
 
+import json
 import os
+
 
 def load_dotenv(path=".env"):
     if not os.path.exists(path): return
@@ -46,10 +48,25 @@ VIEW_DIR = "docs/images/views"
 VIEW_DIMENSION = 2000
 VIEW_QUALITY = 82
 
-PROXY_LIST = [
-    {'server': '62.113.59.20', 'port': 443, 'secret': '3f71a99978cf97e115dc89cc80aeca1f706574726f766963682e7275'},
-    {'server': '138.226.237.34', 'port': 8443, 'secret': '5a76b164eadb451a845bfae212bf864973616D73756E672E636F6D'},
-]
+
+def load_telegram_proxies(path="telegram_proxies.secret"):
+    """Локальный JSON-массив прокси нужен только при чтении канала."""
+    try:
+        with open(path, encoding="utf-8-sig") as stream:
+            proxies = json.load(stream)
+    except FileNotFoundError:
+        return []
+    except ValueError:
+        raise ValueError(f"{path}: не удалось прочитать список прокси") from None
+    if not isinstance(proxies, list) or not all(
+        isinstance(entry, dict)
+        and isinstance(entry.get("server"), str) and entry["server"].strip()
+        and isinstance(entry.get("secret"), str) and entry["secret"].strip()
+        and type(entry.get("port")) is int and 0 < entry["port"] < 65536
+        for entry in proxies
+    ):
+        raise ValueError(f"{path}: нужен список прокси с полями server, port и secret")
+    return proxies
 
 # ---------------------------------------------------------- карточка ссылки
 #
@@ -82,7 +99,7 @@ __all__ = [
     'VIEW_DIR',
     'VIEW_DIMENSION',
     'VIEW_QUALITY',
-    'PROXY_LIST',
+    'load_telegram_proxies',
     'CARD_DIR',
     'SIZES_FILE',
 ]

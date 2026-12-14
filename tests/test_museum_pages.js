@@ -24,7 +24,8 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
 
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'posts_meta.json'), 'utf8'));
 const overrides = JSON.parse(fs.readFileSync(path.join(ROOT, 'museum_overrides.json'), 'utf8'));
-const pages = fs.readdirSync(DOCS).filter(n => /^museum-.*\.html$/.test(n));
+const museumFiles = fs.readdirSync(DOCS).filter(n => /^museum-.*\.html$/.test(n));
+const pages = museumFiles.filter(n => !read(n).includes('http-equiv="refresh"'));
 
 function ldOf(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -63,6 +64,14 @@ function ldOf(html) {
 
   // ---------- карта собраний ----------
   const map = read('museums.html');
+  const moved = museumFiles.filter(n => !pages.includes(n));
+  const redirects = moved.every(n => {
+    const target = read(n).match(/url=museums[.]html#([^"]+)"/);
+    return target && map.includes('id="' + decodeURIComponent(target[1]) + '"');
+  });
+  const expected = museums.filter(m => (overrides[m] || {}).redirect_to_map);
+  ok('старые адреса частных собраний ведут на карточки карты',
+     redirects && moved.length === expected.length, moved.join(', '));
   const titleLinks = [...map.matchAll(/class="museum-page-link" href="([^"]+)"/g)].map(m => m[1]);
   ok('в карточке на карте собраний — ссылка на страницу музея', titleLinks.length >= pages.length - 1,
     `${titleLinks.length} ссылок`);

@@ -346,12 +346,13 @@ def image_size(rel_path):
     подгрузившуюся миниатюру: на телефоне опись из восьмидесяти строк
     дёргается под пальцем. С размерами место резервируется сразу.
 
-    Считанное складываем в image_sizes.json — заново открывать полтысячи
-    файлов при каждой пересборке незачем.
+    При сборке читаем заголовок каждого файла один раз. Картинку могли
+    заменить под тем же именем, поэтому прошлые размеры из image_sizes.json
+    используем только при сборке без Pillow.
     """
     global _image_sizes
     if _image_sizes is None:
-        _image_sizes = load_json(SIZES_FILE, {})
+        _image_sizes = {} if PIL_AVAILABLE else load_json(SIZES_FILE, {})
     if not rel_path:
         return None
     hit = _image_sizes.get(rel_path)
@@ -362,6 +363,9 @@ def image_size(rel_path):
     try:
         with Image.open(os.path.join(OUTPUT_DIR, rel_path)) as im:
             size = [im.width, im.height]
+            # Браузер показывает повёрнутые на 90° фотографии с учётом EXIF.
+            if im.getexif().get(274) in (5, 6, 7, 8):
+                size.reverse()
     except Exception:
         size = []          # запоминаем и неудачу, чтобы не пытаться снова
     _image_sizes[rel_path] = size
@@ -370,15 +374,14 @@ def image_size(rel_path):
 
 def forget_image_size(rel_path):
     """Файл пересоздан другого размера — забыть запомненные width/height."""
-    global _image_sizes
-    if _image_sizes is None:
-        _image_sizes = load_json(SIZES_FILE, {})
-    _image_sizes.pop(rel_path, None)
+    if _image_sizes is not None:
+        _image_sizes.pop(rel_path, None)
 
 
 def save_image_sizes():
-    if _image_sizes:
-        save_json(SIZES_FILE, _image_sizes)
+    """Сохраняем только измеренные картинки текущей сборки в стабильном порядке."""
+    if PIL_AVAILABLE and _image_sizes is not None:
+        save_json(SIZES_FILE, {k: v for k, v in sorted(_image_sizes.items()) if v})
 
 
 def size_attrs(rel_path):

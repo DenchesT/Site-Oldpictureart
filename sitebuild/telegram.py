@@ -41,8 +41,11 @@ def require_credentials():
 # ===================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====================
 
 async def connect_with_proxy(api_id, api_hash, phone, proxy_list):
+    if not proxy_list:
+        raise SystemExit("Задайте список Telegram-прокси в telegram_proxies.secret (JSON: server, port, secret)")
     for i, cfg in enumerate(proxy_list, 1):
-        logger.info(f"Прокси #{i}: {cfg['server']}:{cfg['port']}")
+        logger.info(f"Подключение через прокси #{i}")
+        client = None
         try:
             client = TelegramClient(f"session_{i}", api_id, api_hash,
                 connection=TelethonFakeTLS.ConnectionTcpMTProxyFakeTLS,
@@ -51,7 +54,12 @@ async def connect_with_proxy(api_id, api_hash, phone, proxy_list):
             logger.info(f"Подключено через прокси #{i}")
             return client
         except Exception as e:
-            logger.error(f"Прокси #{i} не работает: {str(e)[:80]}")
+            logger.error(f"Прокси #{i} не работает: {type(e).__name__}")
+            if client is not None:
+                try:
+                    await client.disconnect()
+                except Exception as err:
+                    logger.warning(f"Ошибка отключения прокси #{i}: {type(err).__name__}")
     raise SystemExit("Все прокси не работают!")
 
 
@@ -184,7 +192,11 @@ async def fetch_new_posts(client, processed_ids, full_scan=False, known_visits=N
             # Оставляем в очереди до ближайшего посещения; любая запись
             # с текстом очередь обрывает: между постами дня она не тянется.
             if not ft.strip() and any(getattr(m, "photo", None) or getattr(m, "document", None) for m in group):
-                pending.append(group)
+                # На --rescan видны и уже скачанные альбомы. Они не должны
+                # ни добавляться повторно, ни прерывать ряд новых снимков.
+                fresh = [m for m in group if m.id not in processed_ids]
+                if fresh:
+                    pending.append(fresh)
             else:
                 pending.clear()
             stats["no_main_msg"] += 1
@@ -209,8 +221,24 @@ async def fetch_new_posts(client, processed_ids, full_scan=False, known_visits=N
     mid = 0 if full_scan else (max(processed_ids) if processed_ids else 0)
     if full_scan:
         logger.info("Полный проход по каналу: собираю прошлые походы и снимки к ним")
+    # Новые снимки могли появиться сразу после уже обработанного посещения.
+    # В этом случае дочитываем историю до его подписи или ближайшего текста.
+    last_visit = max(known, default=0)
+    lower_bound = last_visit - 1 if 0 < last_visit <= mid else mid
     cai, cg = None, []
-    async for msg in client.iter_messages(CHANNEL_URL, min_id=mid):
+    async for msg in client.iter_messages(CHANNEL_URL, min_id=lower_bound):
+        if msg.id <= mid:
+            if cg:
+                _pg(cg)
+                cg = []
+            if not pending or _day(msg) != _day(pending[-1][0]):
+                break
+            if msg.id == last_visit:
+                _pg([msg])
+                break
+            if (msg.raw_text or "").strip():
+                break
+            continue
         if msg.grouped_id:
             if cai == msg.grouped_id: cg.append(msg)
             else:

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Smoke/regression checks for Old Picture Art afisha redesign.
-Run after `python apply_afisha_ui.py --apply` and offline rebuild.
-"""
+"""Проверка генератора и страниц после офлайн-сборки."""
 import ast
+import shutil
 import subprocess
 from pathlib import Path
 
+from sitebuild.afisha import AFISHA_JS
+
 ROOT = Path(__file__).resolve().parent
-# ZIP is unpacked into the site root, so ROOT is the current project.
 checks = []
 
 
@@ -23,13 +23,13 @@ for name in ('sitebuild/afisha.py', 'sitebuild/posts.py'):
 af = (ROOT / 'sitebuild/afisha.py').read_text(encoding='utf-8')
 posts = (ROOT / 'sitebuild/posts.py').read_text(encoding='utf-8')
 css = (ROOT / 'docs/style.css').read_text(encoding='utf-8')
-js = (ROOT / 'opa-ui.js').read_text(encoding='utf-8')
+js = (ROOT / 'docs/opa-ui.js').read_text(encoding='utf-8')
 check('переключатели статусов и избранного', 'data-status="favorites"' in af and 'data-status="archive"' in af)
 check('один видимый поиск', 'opa-afisha-unified-search' in af and '<input id="afisha-artist" type="hidden"' in af)
 check('контекстные даты и архив', 'afisha-closing-box' in af and 'afisha-opening-box' in af and 'afisha-archive-year-box' in af)
 check('группировка дополнительных фильтров', '<details class="opa-afisha-more"' in af)
 check('избранное сохраняется в существующем механизме', 'setAfishaFavorite(' in af and "s.status === 'favorites'" in af)
-check('короткий блок завершения', 'id="afisha-week-more"' in af and "r.hidden = index >= 3" in af)
+check('короткий блок завершения', 'id="afisha-week-more"' in af and "rows.slice(0, expanded ? rows.length : 3)" in af and "updateWeek(true)" in af)
 check('количество результатов и сброс', 'afisha-results-count' in af and 'afisha-active-filters' in af and 'afisha-reset-inline' in af)
 check('сортировка вынесена к результатам', 'opa-afisha-results-bar' in af and 'id="afisha-sort"' in af)
 check('на главной вместо анонсов пункт «Выставки»', 'href="afisha.html">Выставки</a>' in posts and '{afisha_html}\n{map_link_html}' in posts and "{('<details class=\"opa-now-collapsible\"" not in posts)
@@ -41,15 +41,12 @@ if (ROOT / 'docs/afisha.html').exists():
 if (ROOT / 'docs/index.html').exists():
     page = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
     check('на собранной главной только ссылка на выставки', 'href="afisha.html">Выставки</a>' in page and 'id="afisha-block"' not in page)
-try:
-    import shutil
-    if shutil.which('node'):
-        import apply_afisha_ui as patch
-        code = patch.extract_js(af)
-        proc = subprocess.run(['node', '--check'], input=code, capture_output=True, text=True)
-        check('весь JavaScript афиши: синтаксис', proc.returncode == 0)
-except Exception as exc:
-    check('весь JavaScript афиши: синтаксис', False)
-    print(str(exc))
+if shutil.which('node'):
+    code = AFISHA_JS.strip().removeprefix('<script>').removesuffix('</script>')
+    for label, script in (('Афиша', code), ('opa-ui.js', js)):
+        proc = subprocess.run(['node', '--check'], input=script, capture_output=True, encoding='utf-8')
+        check(label + ': синтаксис JavaScript', proc.returncode == 0)
+        if proc.returncode:
+            print(proc.stderr)
 print(f'\nПроверок: {len(checks)}; ошибок: {sum(not ok for _, ok in checks)}')
 raise SystemExit(1 if any(not ok for _, ok in checks) else 0)

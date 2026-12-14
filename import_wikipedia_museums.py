@@ -216,9 +216,19 @@ def merge_sources(old, new):
     return merged,added,updated
 
 
-def merge_exhibitions(old, new):
+def _archive_key(event):
+    # После продления выставки дата закрытия в архиве может отличаться.
+    return (norm(event.get("city")), norm(event.get("venue")),
+            norm(event.get("title")), event.get("start"))
+
+
+def merge_exhibitions(old, new, archived=()):
     merged=deepcopy(old);added=[];skipped=[]
+    archived_keys = {_archive_key(event) for event in archived}
     for exhibition in new:
+        if _archive_key(exhibition) in archived_keys:
+            skipped.append(exhibition["title"])
+            continue
         city=norm(exhibition["city"]);title=norm(exhibition["title"])
         duplicate=False
         for existing in merged:
@@ -233,8 +243,9 @@ def merge_exhibitions(old, new):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--check",action="store_true", help="вывести план, ничего не изменять")
-    p.add_argument("--apply",action="store_true", help="записать изменения в afisha.json")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check",action="store_true", help="вывести план, ничего не изменять")
+    mode.add_argument("--apply",action="store_true", help="записать изменения в afisha.json")
     p.add_argument("--online",action="store_true", help="считать также вложенные категории Википедии онлайн")
     p.add_argument("--wikidata",action="store_true", help="обогатить официальными сайтами/адресами из Wikidata; только с --online")
     p.add_argument("--depth",type=int,default=4,help="глубина обхода подкатегорий")
@@ -242,7 +253,6 @@ def main(argv=None):
     p.add_argument("--no-exhibitions",action="store_true")
     p.add_argument("--file",type=Path,default=Path("afisha.json"),help="путь к текущему afisha.json")
     args=p.parse_args(argv)
-    if not args.check and not args.apply:p.error("Выберите --check или --apply")
     if args.wikidata and not args.online:p.error("--wikidata используется только вместе с --online")
     if not args.file.is_file():p.error("Не найден afisha.json; запустите в корне проекта")
     obj=json.loads(args.file.read_text(encoding="utf-8-sig"))
@@ -258,8 +268,16 @@ def main(argv=None):
         discovery.update(wikidata_enrich(seed))
     apply_reviewed(seed)
     new_sources,a,u=merge_sources(obj["sources"],seed)
-    reviewed=json.loads((BASE/"verified_exhibitions.json").read_text(encoding="utf-8"))
-    new_exhib, added, skipped=merge_exhibitions(obj["exhibitions"],[] if args.no_exhibitions else reviewed)
+    reviewed, archived = [], []
+    if not args.no_exhibitions:
+        reviewed = json.loads((BASE / "verified_exhibitions.json").read_text(encoding="utf-8"))
+        archive_path = args.file.with_name("afisha_archive.json")
+        if archive_path.is_file():
+            archive = json.loads(archive_path.read_text(encoding="utf-8-sig"))
+            if not isinstance(archive, dict) or not isinstance(archive.get("exhibitions"), list):
+                p.error(f"Неверный формат {archive_path}: нужен массив exhibitions")
+            archived = archive["exhibitions"]
+    new_exhib, added, skipped = merge_exhibitions(obj["exhibitions"], reviewed, archived)
     report={"discovery":discovery, "sources_before":len(obj["sources"]),"sources_after":len(new_sources),
             "new_sources":a,"enriched_sources":u,"exhibitions_before":len(obj["exhibitions"]),
             "exhibitions_after":len(new_exhib),"new_verified_exhibitions":added,
@@ -274,7 +292,7 @@ def main(argv=None):
     if not backup.exists():shutil.copy2(args.file,backup)
     obj["sources"]=new_sources;obj["exhibitions"]=new_exhib
     if added:
-        obj["updated"]="2026-10-31"
+        obj["updated"] = max(obj.get("updated") or "", "2026-10-31")
     obj["source_selection_rule"]=(obj.get("source_selection_rule") or "")
     obj["wikipedia_museum_sources"]={"categories":[wiki_url(x) for x in ROOT_CATEGORIES],
                                       "seed_created":"2026-10-31", "seed_may_be_outdated":True,

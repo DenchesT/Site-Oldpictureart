@@ -85,7 +85,7 @@ try:
         item("Идёт в Париже", end="2026-11-30", museum="Музей д’Орсе, Париж", title_orig="En cours"),
         item("Последние дни", end="2026-10-22"),
         item("Закрылась", start="2026-01-01", end="2026-09-30"),
-        item("Давно закрылась", start="2025-01-01", end="2025-06-30"),
+        item("Давно закрылась", start="2025-01-01", end="2025-06-30", lat=48.12345, lon=2.34567),
         item("Скоро откроется", start="2026-11-20", end="2027-03-01"),
         item("Откроется нескоро", start="2027-06-01", end="2027-09-01"),
         item("Айвазовский", country="Россия", city="Санкт-Петербург", venue="Русский музей", start="2026-10-16", end="2027-05-10",
@@ -414,6 +414,19 @@ try:
         n = af.generate_afisha(known, TODAY, path, offline=True, places=os.path.join(tmp, "p.json"),
                                links=os.path.join(tmp, "links-gen.json"))
         ok("generate_afisha пишет afisha.html", n == 5 and os.path.exists(os.path.join(out, "afisha.html")), str(n))
+        with open(os.path.join(out, "afisha.html"), encoding="utf-8") as generated:
+            ok("архивная выставка сохраняет свою метку", 'data-lat="48.12345" data-lon="2.34567"' in generated.read())
+        invalid = os.path.join(tmp, "invalid.json")
+        for raw in ('{', '{"exhibitions": {}}', '{"exhibitions": [{"tags":[{}]}]}'):
+            with open(invalid, "w", encoding="utf-8") as f:
+                f.write(raw)
+            try:
+                af.generate_afisha(known, TODAY, invalid, offline=True)
+            except ValueError:
+                with open(os.path.join(out, "afisha.html"), encoding="utf-8") as generated:
+                    ok("повреждённые данные не стирают готовую афишу", "Давно закрылась" in generated.read())
+            else:
+                ok("сборка должна остановиться на повреждённой афише", False)
         empty = os.path.join(tmp, "empty.json")
         with open(empty, "w", encoding="utf-8") as f:
             json.dump({"exhibitions": []}, f)

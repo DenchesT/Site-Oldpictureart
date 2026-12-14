@@ -58,7 +58,8 @@ const state = page => page.evaluate(() => {
     console.log('\nВсего: 0, провалено: 0');
     process.exit(0);
   }
-  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'afisha.json'), 'utf8')).exhibitions;
+  const data = ['afisha.json', 'afisha_archive.json'].flatMap(file =>
+    JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')).exhibitions);
   // День проверки берём из самого списка — тот, когда идёт больше всего
   // выставок и в России, и в мире. Тогда проверка не зависит ни от
   // сегодняшнего дня, ни от того, как давно обновляли afisha.json.
@@ -191,6 +192,9 @@ const state = page => page.evaluate(() => {
   }
   // «Успеть на этой неделе».
   const weekWant = live.filter(x => x.start <= DAY && (new Date(x.end) - new Date(DAY)) / 864e5 <= 7).length;
+  const preview = await page.locator('#afisha-week-list li:visible').count();
+  ok('в кратком списке не более трёх строк', preview === Math.min(weekWant, 3));
+  if (weekWant > 3) await page.click('#afisha-week-more');
   const weekHave = await page.evaluate(() => { const w = document.getElementById('afisha-week'); return w.hidden ? 0 : w.querySelectorAll('li').length; });
   ok('«Успеть на этой неделе» — выставки в последние дни', weekHave === weekWant, `${weekHave} из ${weekWant}`);
   // «На сайте: …» и «Был».
@@ -245,6 +249,11 @@ const state = page => page.evaluate(() => {
     await page.click('.afisha-switch [data-region="russia"]');
     await page.waitForTimeout(150);
     const ru = await mapState();
+    await page.click('.afisha-status-switch [data-status="archive"]');
+    await page.waitForTimeout(150);
+    const archiveMap = await mapState();
+    ok('метки архива совпадают со списком', mapMatchesList(archiveMap), JSON.stringify(archiveMap));
+    await page.click('.afisha-status-switch [data-status="current"]');
     await page.click('.afisha-switch [data-region="world"]');
     await page.waitForTimeout(150);
     const wo = await mapState();

@@ -376,7 +376,7 @@ def generate_extra_pages(all_posts, offline=False):
         if p.get("artist"):
             by_artist[p["artist"].strip()].append(p)
     for artist, posts in by_artist.items():
-        with open(os.path.join(OUTPUT_DIR, artist_slug(artist)), "w", encoding="utf-8") as f:
+        with open(os.path.join(OUTPUT_DIR, artist_slug(artist)), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_artist_page(artist, posts, all_posts, cat_no, cat_width, info.get(artist)))
     logger.info(f"Сгенерировано {len(by_artist)} страниц художников")
 

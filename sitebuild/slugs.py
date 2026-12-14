@@ -306,7 +306,7 @@ def write_redirect(old_name, new_name):
     запрет к той самой странице, на которую мы переносим. В отчёте Google
     такие адреса и всплыли — в разделе «запрещено тегом noindex».
     """
-    target = urllib.parse.quote(new_name)
+    target = urllib.parse.quote(new_name, safe="#")
     with open(os.path.join(OUTPUT_DIR, old_name), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"""<!DOCTYPE html><html lang="ru"><head>
 <meta charset="UTF-8">

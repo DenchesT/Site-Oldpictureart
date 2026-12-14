@@ -20,6 +20,8 @@
 import json
 import hashlib
 import logging
+from pathlib import Path
+import sys
 import os
 import re
 from datetime import date
@@ -27,14 +29,16 @@ from html import escape as h
 
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, SCROLL_TOP_JS,
-    BASE_URL, latin_slug, museum_page, AFISHA_FILE, has_afisha, MAP_LAYERS_JS, AUTH_JS,
+    BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS,
 )
 from .config import OUTPUT_DIR
+from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for
 from .text import load_json, plural_ru, save_json
 from .html import jsonld_script, tidy
 from .images import size_attrs
 from .places import LEAFLET_CSS, LEAFLET_JS, museum_directory, museum_info
 from .slugs import artist_slug
+from .venues import supplement, retry_due
 
 logger = logging.getLogger("build_site")
 
@@ -51,21 +55,17 @@ STALE_DAYS = 14
 SOON_DAYS = 92
 # В панели главной — столько выставок в России и в мире (упор на Россию).
 INDEX_COUNT = {"russia": 3, "world": 2}
-REQUIRED = ("title", "venue", "city", "country", "start", "end", "url")
 # Во вкладке «Россия» выставок много — её можно сузить до Москвы, Петербурга
 # или остальных городов. Город относится к Москве или Петербургу по этим
 # спискам (пригороды тоже); любой другой — «Другие города». Если город не
 # угадывается, в записи можно указать "area": "moscow" | "spb" | "regions".
-AREAS = (("moscow", "Москва"), ("spb", "Петербург"), ("regions", "Другие города"))
 MOSCOW_AREA = {"Москва", "Абрамцево", "Архангельское", "Серпухов", "Коломна", "Сергиев Посад", "Истра",
                "Новый Иерусалим", "Мелихово", "Мураново", "Подольск", "Клин", "Звенигород", "Дмитров",
                "Можайск", "Бородино", "Кусково", "Коломенское", "Царицыно", "Ясенево"}
 SPB_AREA = {"Санкт-Петербург", "Петербург", "Петергоф", "Пушкин", "Царское Село", "Павловск", "Гатчина",
             "Ломоносов", "Ораниенбаум", "Кронштадт", "Стрельна", "Репино"}
 # Эпохи и темы — фильтр на странице. У записи — "tags": ["xix", "russian"].
-EPOCHS = (("old", "Старые мастера"), ("xix", "XIX век"), ("impr", "Импрессионизм"),
-          ("russian", "Русское искусство"), ("modern", "Модерн и авангард"), ("east", "Искусство Востока"))
-# Ссылки афиши проверяются раз в столько дней (сборкой, если есть сеть);
+# Отдельная проверка --check-links запоминает результат на несколько дней.
 # итог — в этом файле, он только для себя и в репозиторий не идёт.
 LINKS_FILE = "afisha_links.json"
 LINKS_EVERY_DAYS = 7
@@ -80,53 +80,18 @@ def _iso(s):
         return None
 
 
-def problems(item):
-    """Что не так с записью афиши — пустой список, если всё хорошо."""
-    out = []
-    if not isinstance(item, dict):
-        return ["это не запись (нужны фигурные скобки)"]
-    for k in REQUIRED:
-        if not str(item.get(k) or "").strip():
-            out.append(f"нет поля {k}")
-    start, end = _iso(item.get("start")), _iso(item.get("end"))
-    if item.get("start") and not start:
-        out.append(f"start не дата ГГГГ-ММ-ДД: {item.get('start')}")
-    if item.get("end") and not end:
-        out.append(f"end не дата ГГГГ-ММ-ДД: {item.get('end')}")
-    if start and end and end < start:
-        out.append("end раньше start")
-    if item.get("url") and not re.match(r"https?://", str(item["url"])):
-        out.append("url должен начинаться с https://")
-    if ("lat" in item) != ("lon" in item):
-        out.append("lat и lon пишутся парой")
-    elif "lat" in item:
-        try:
-            lat, lon = float(item["lat"]), float(item["lon"])
-            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-                raise ValueError
-        except (TypeError, ValueError):
-            out.append("lat и lon — числа: широта от -90 до 90, долгота от -180 до 180")
-    if item.get("area") and item["area"] not in dict(AREAS):
-        out.append(f"area бывает только {', '.join(k for k, _ in AREAS)}")
-    tags = item.get("tags")
-    if tags is not None and (not isinstance(tags, list) or set(tags) - set(dict(EPOCHS))):
-        out.append(f"tags — список из: {', '.join(k for k, _ in EPOCHS)}")
-    for k in ("artists",):
-        if item.get(k) is not None and not isinstance(item[k], list):
-            out.append(f"{k} — список имён, как в постах: [\"Пьер Огюст Ренуар\"]")
-    return out
-
-
 def load_afisha(path=AFISHA_FILE):
     """(записи, ошибки, дата обновления). Записи с ошибками пропускаются."""
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-    except OSError:
+    except FileNotFoundError:
         return [], [], ""
-    except ValueError as e:
+    except (OSError, ValueError) as e:
         return [], [f"{path} не читается как JSON: {e}"], ""
-    raw = data.get("exhibitions", []) if isinstance(data, dict) else data
+    raw = data.get("exhibitions") if isinstance(data, dict) else data
+    if not isinstance(raw, list):
+        return [], [f"{path}: нужен массив exhibitions"], ""
     updated = data.get("updated", "") if isinstance(data, dict) else ""
     items, errors, seen = [], [], set()
     for i, item in enumerate(raw or [], 1):
@@ -135,13 +100,29 @@ def load_afisha(path=AFISHA_FILE):
         if bad:
             errors.append(f"«{name}»: " + "; ".join(bad))
             continue
-        key = (item["title"].strip().lower(), item["venue"].strip().lower())
+        key = (item["title"].strip().casefold(), item["venue"].strip().casefold(), item["city"].strip().casefold())
         if key in seen:
             errors.append(f"«{name}»: записана дважды")
             continue
         seen.add(key)
         items.append(dict(item, id=afisha_id(item)))
     return items, errors, updated
+
+
+def load_afisha_catalog(path=AFISHA_FILE):
+    """Общий каталог для фильтров, старых ссылок и избранного в паспорте."""
+    current, errors, updated = load_afisha(path)
+    archived, issues, _ = load_afisha(Path(path).with_name("afisha_archive.json"))
+    if (errors and not current) or (issues and not archived):
+        return [], errors + issues, updated
+    seen, catalog = set(), []
+    for item in current + archived:
+        if item['id'] in seen:
+            errors.append(f"Повтор якоря {item['id']} у выставки «{item['title']}»")
+            continue
+        seen.add(item['id'])
+        catalog.append(item)
+    return catalog, errors + issues, updated
 
 
 # OPA MOBILE & EXHIBITION FAVORITES 2026-10-31
@@ -160,11 +141,6 @@ def _afisha_favorites_script(items):
     # Safe even when a museum sends a title containing HTML or </script>.
     payload = json.dumps(catalog, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e")
     return '<script>window.OPA_AFISHA_CATALOG=' + payload + ';</script>'
-
-
-def afisha_id(item):
-    """Якорь записи на странице: латиница из названия и города."""
-    return "a-" + (latin_slug(f"{item.get('title', '')} {item.get('city', '')}", 70) or "x")
 
 
 def region(item):
@@ -232,15 +208,16 @@ def locate(items, known=(), offline=False, path=PLACES_FILE, log=logger.info):
         if cached and (cached.get("hint") or "") == hint:
             out[it["id"]] = (cached["lat"], cached["lon"], cached.get("precision") == "approx")
             continue
-        if key in cache and cached is None and not hint:
-            continue                                   # уже искали — не нашлось
+        if key in cache and cached is None and not hint and (not network or not retry_due('event ' + key)):
+            continue
         if not network:
             if cached:
                 out[it["id"]] = (cached["lat"], cached["lon"], cached.get("precision") == "approx")
             continue
         try:
             import generate_map as gm
-            found = gm.geocode(key, cache, {key: {"query": hint}} if hint else {}, retry_failed=bool(hint),
+            manual = {"query": hint} if hint else {"address": it.get("address", "")}
+            found = gm.geocode(key, cache, {key: manual}, retry_failed=True,
                                hint=f'Точнее — впишите в {AFISHA_FILE} у этой выставки "query": "адрес, город" '
                                     f'или "lat" и "lon".')
         except Exception as e:                         # сеть пропала — остальных в следующий раз
@@ -249,7 +226,7 @@ def locate(items, known=(), offline=False, path=PLACES_FILE, log=logger.info):
             continue
         changed = True
         if found:
-            cache[key] = dict(found, hint=hint)
+            cache[key] = dict(found, hint=hint, lookup_details=True)
             out[it["id"]] = (found["lat"], found["lon"], found.get("precision") == "approx")
     if changed:
         save_json(path, cache)
@@ -506,11 +483,13 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
     # Exhibition venues may not have a page on the collections map.
     # Their official website and address come from verified afisha.json fields.
     museum_site = str(item.get("museum_site") or "").strip()
+    site_label = 'Сайт по данным карты' if item.get('auto_site') else 'Официальный сайт музея'
     external = (f'<a class="afisha-venue-site" href="{h(museum_site)}" target="_blank" rel="noopener">'
-                'Официальный сайт музея ↗</a>'
+                f'{site_label} ↗</a>'
                 if re.match(r"^https://[^/]+", museum_site) else "")
     links = " · ".join(x for x in (link, external) if x)
-    address = (f'<p class="afisha-address">Адрес: {h(item["address"])}</p>'
+    prefix = "Адрес по данным карты" if item.get("auto_address") else "Адрес"
+    address = (f'<p class="afisha-address">{prefix}: {h(item["address"])}</p>'
                if item.get("address") else "")
     attrs = f' data-country="{h(item["country"])}"'
     if item.get("tags"):
@@ -736,7 +715,11 @@ AFISHA_JS = """<script>
       lists.archive.appendChild(li);
     });
   }
+  var lastOrder = 'default';
   function applySort() {
+    var mode = state.near && state.sort === 'default' ? 'near' : state.sort;
+    if (mode === lastOrder) return;
+    lastOrder = mode;
     if (state.near && state.sort === 'default') {
       Object.keys(lists).forEach(function (k) { order(lists[k], 'data-dist', true); });
       return;
@@ -763,6 +746,7 @@ AFISHA_JS = """<script>
   var favorites = readAfishaFavorites();
   items.forEach(function (li) {
     li.setAttribute('data-title-sort', (li.querySelector('.afisha-title') || {}).textContent.trim().toLocaleLowerCase('ru'));
+    li.setAttribute('data-venue', li.querySelector('.afisha-place').textContent.split(' · ')[0]);
     li.setAttribute('data-venue-sort', (li.querySelector('.afisha-place') || {}).textContent.trim().toLocaleLowerCase('ru'));
   });
   function norm(s) { return String(s || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim(); }
@@ -813,8 +797,8 @@ AFISHA_JS = """<script>
     if (skip !== 'area' && s.reg === 'russia' && s.area !== 'all' && li.getAttribute('data-area') !== s.area) return false;
     if (skip !== 'country' && s.reg === 'world' && s.country !== 'all' && li.getAttribute('data-country') !== s.country) return false;
     if (skip !== 'epoch' && s.epoch !== 'all' && tags(li).indexOf(' ' + s.epoch + ' ') < 0) return false;
-    if (skip !== 'venue' && s.venue !== 'all' && li.querySelector('.afisha-place').textContent.split(' · ')[0] !== s.venue) return false;
-    if (skip !== 'archiveYear' && s.archiveYear !== 'all' &&
+    if (skip !== 'venue' && s.venue !== 'all' && li.getAttribute('data-venue') !== s.venue) return false;
+    if (s.status === 'archive' && skip !== 'archiveYear' && s.archiveYear !== 'all' &&
         li.getAttribute('data-phase') === 'archive' && li.getAttribute('data-end').slice(0, 4) !== s.archiveYear) return false;
     var phase = li.getAttribute('data-phase');
     if (s.status === 'current' && (phase === 'archive' ||
@@ -837,31 +821,39 @@ AFISHA_JS = """<script>
   function recount() {
     regionBtns.forEach(function (b) {
       var c = b.querySelector('.visit-count'), r = b.getAttribute('data-region');
-      if (c) c.textContent = items.filter(function (li) {
-        return fits(li, Object.assign({}, state, {reg: r, area: 'all', country: 'all'}));
-      }).length;
+      var target = r === state.reg ? state :
+        Object.assign({}, state, {reg: r, area: 'all', country: 'all', venue: 'all'});
+      if (c) c.textContent = items.filter(function (li) { return fits(li, target); }).length;
     });
+    // Один проход на фильтр, независимо от количества музеев в выпадающем списке.
     Object.keys(sel).forEach(function (k) {
       if (!sel[k]) return;
+      var counts = Object.create(null);
+      counts.all = 0;
+      items.forEach(function (li) {
+        if (!fits(li, state, k)) return;
+        counts.all++;
+        var values = k === 'epoch' ? tags(li).trim().split(/\\s+/) :
+          k === 'archiveYear' ? [li.getAttribute('data-end').slice(0, 4)] : [li.getAttribute('data-' + k)];
+        values.forEach(function (v) { if (v && v !== 'all') counts[v] = (counts[v] || 0) + 1; });
+      });
       Array.prototype.forEach.call(sel[k].options, function (o) {
-        var s2 = Object.assign({}, state);
-        s2[k] = o.value;
-        var n = items.filter(function (li) { return fits(li, s2); }).length;
-        o.textContent = o.getAttribute('data-label') + ' (' + n + ')';
+        var n = counts[o.value] || 0;
+        var label = o.getAttribute('data-label') + ' (' + n + ')';
+        if (o.textContent !== label) o.textContent = label;
         o.hidden = o.disabled = !n && o.value !== 'all' && o.value !== state[k];
       });
     });
   }
   // «Успеть на этой неделе»: последние дни среди того, что сейчас в списке.
   var week = document.getElementById('afisha-week'), weekList = document.getElementById('afisha-week-list');
-  function updateWeek() {
+  function updateWeek(expanded) {
     if (!week) return;
     var rows = items.filter(function (li) { return !li.hidden && li.classList.contains('now-last'); })
       .sort(function (a, b) { return a.getAttribute('data-end') < b.getAttribute('data-end') ? -1 : 1; });
     weekList.innerHTML = '';
-    rows.forEach(function (li, index) {
+    rows.slice(0, expanded ? rows.length : 3).forEach(function (li) {
       var a = li.querySelector('.afisha-title a'), r = document.createElement('li');
-      r.hidden = index >= 3;
       var link = document.createElement('a');
       link.href = '#' + li.id;
       link.textContent = a.textContent;
@@ -875,14 +867,13 @@ AFISHA_JS = """<script>
     week.hidden = !rows.length;
     var more = document.getElementById('afisha-week-more');
     if (more) {
-      more.hidden = rows.length <= 3;
+      more.hidden = expanded || rows.length <= 3;
       more.textContent = 'Показать остальные (' + (rows.length - 3) + ')';
     }
   }
   var weekMore = document.getElementById('afisha-week-more');
   if (weekMore) weekMore.addEventListener('click', function () {
-    Array.prototype.forEach.call(weekList.children, function (li) { li.hidden = false; });
-    weekMore.hidden = true;
+    updateWeek(true);
   });
   // Count, active filters and quick removal above the exhibition list.
   function updateAfishaSummary(shown) {
@@ -994,7 +985,12 @@ AFISHA_JS = """<script>
     page.dispatchEvent(new CustomEvent('afisha:shown'));
   }
   regionBtns.forEach(function (b) {
-    b.addEventListener('click', function () { state.reg = b.getAttribute('data-region'); show(); });
+    b.addEventListener('click', function () {
+      var region = b.getAttribute('data-region');
+      if (state.reg !== region) state.venue = state.area = state.country = 'all';
+      state.reg = region;
+      show();
+    });
   });
   Object.keys(sel).forEach(function (k) {
     if (sel[k]) sel[k].addEventListener('change', function () { state[k] = sel[k].value; show(); });
@@ -1023,12 +1019,13 @@ AFISHA_JS = """<script>
   [q, artist].forEach(function (el) {
     el.addEventListener('input', function () {
       clearTimeout(searchTimer);
-      var key = el === q ? 'query' : 'artist', val = el.value;
-      searchTimer = setTimeout(function () { state[key] = val; show(); }, 130);
+      state[el === q ? 'query' : 'artist'] = el.value;
+      searchTimer = setTimeout(function () { show(); }, 130);
     });
   });
   favoritesOnly.addEventListener('change', function () { state.favoritesOnly = favoritesOnly.checked; show(); });
   document.getElementById('afisha-reset').addEventListener('click', function () {
+    clearTimeout(searchTimer);
     state.area = state.country = state.epoch = state.venue = state.archiveYear = 'all';
     state.closing = state.opening = 'all'; state.sort = 'default';
     state.status = 'current'; state.query = state.artist = ''; state.favoritesOnly = false;
@@ -1061,8 +1058,8 @@ AFISHA_JS = """<script>
       span.textContent = distText(d);
       li.querySelector('.afisha-where').appendChild(span);
     });
-    if (state.near) { order(lists.running, 'data-dist', true); order(lists.soon, 'data-dist', true); }
-    else defaultOrder();
+    lastOrder = null;
+    applySort();
   }
   function say(html) { nearNote.innerHTML = html; nearNote.hidden = !html; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
@@ -1086,7 +1083,9 @@ AFISHA_JS = """<script>
       applyNear();
       var best = null;
       items.forEach(function (li) {
-        if (li.getAttribute('data-phase') !== 'archive' && li.hasAttribute('data-lat') &&
+        var current = li.getAttribute('data-phase') === 'running' ||
+          (li.getAttribute('data-phase') === 'soon' && (day(li.getAttribute('data-start')) - today) / 864e5 <= __SOON__);
+        if (current && li.hasAttribute('data-lat') &&
             (!best || +li.getAttribute('data-dist') < +best.getAttribute('data-dist'))) best = li;
       });
       if (best) {
@@ -1109,7 +1108,11 @@ AFISHA_JS = """<script>
   });
 
   // Пришли по ссылке на запись — открываем её вкладку (без сужения).
-  var target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  function linkedItem() {
+    try { return location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; }
+    catch (e) { return null; }
+  }
+  var target = linkedItem();
   if (target && target.classList.contains('afisha-item')) {
     state.reg = target.getAttribute('data-region');
     state.status = target.getAttribute('data-phase');
@@ -1151,7 +1154,7 @@ AFISHA_JS = """<script>
   if (target && !target.hidden) { highlight(target); target.scrollIntoView(); }
   // Ссылка из подсказки на карте или из «Успеть на этой неделе» — на запись.
   window.addEventListener('hashchange', function () {
-    var el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    var el = linkedItem();
     if (!el || !el.classList.contains('afisha-item')) return;
     if (el.hidden) { state.reg = el.getAttribute('data-region'); state.area = state.country = state.epoch = 'all';
       state.status = el.getAttribute('data-phase'); state.archiveYear = state.venue = 'all';
@@ -1200,8 +1203,8 @@ AFISHA_MAP_JS = """
   function refresh() {
     cluster.clearLayers();
     byId = {};
-    var pts = [], opts = popupOptions();
-    Array.prototype.forEach.call(page.querySelectorAll('.afisha-item[data-lat]:not([data-phase="archive"])'), function (li) {
+    var pts = [], markers = [], opts = popupOptions();
+    Array.prototype.forEach.call(page.querySelectorAll('.afisha-item[data-lat]'), function (li) {
       if (li.hidden) return;
       var ll = [+li.getAttribute('data-lat'), +li.getAttribute('data-lon')];
       var cls = li.classList.contains('now-last') ? ' afisha-dot-last' : li.classList.contains('now-soon') ? ' afisha-dot-soon' : '';
@@ -1215,10 +1218,12 @@ AFISHA_MAP_JS = """
         '<span class="popup-when">' + esc(li.querySelector('.now-when').textContent || li.querySelector('.afisha-range').textContent) + '</span>' +
         (li.hasAttribute('data-approx') ? '<span class="popup-approx">место на карте приблизительное</span>' : '') +
         '<a class="popup-site" href="' + esc(a.getAttribute('href')) + '" target="_blank" rel="noopener">Сайт выставки ↗</a>', opts);
-      cluster.addLayer(m);
+      markers.push(m);
       byId[li.id] = m;
       pts.push(ll);
     });
+    if (cluster.addLayers) cluster.addLayers(markers);
+    else markers.forEach(function (m) { cluster.addLayer(m); });
     if (wrap) wrap.hidden = !pts.length;
     if (toggle) toggle.querySelector('.visit-count').textContent = pts.length;
     if (!pts.length || !opened()) return;
@@ -1313,7 +1318,7 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
     soon = sorted(parts["russia"]["soon"] + parts["world"]["soon"], key=lambda x: x["start"])
     # OPA AFISHA UI 2026-10-31
     # The main page now includes ended events (archive) and distant future
-    # events. Structured data, map and sidebar still use the existing live set.
+    # events. Structured data and sidebar still use the existing live set.
     archive = sorted((it for it in items if _iso(it["end"]) < today),
                      key=lambda x: (x["end"], x["start"]), reverse=True)
     future = sorted((it for it in items if _iso(it["start"]) > today and
@@ -1334,7 +1339,7 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
     archive_year_select = _options([(y, y) for y in archive_years], "Все годы")
     upd = _iso(updated)
     upd_text = f"Список обновлён {ru_date(upd)}. " if upd else ""
-    has_map = any(it["id"] in coords for it in live)
+    has_map = any(it["id"] in coords for it in all_items)
     head = head_common(
         title="Афиша: выставки в России и в мире — Old Picture Art",
         description=("Крупные выставки искусства до 1940 года в музеях России и мира: что идёт сейчас "
@@ -1523,11 +1528,11 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
     all_posts — для «На сайте: …», visits — для «Был — снимки».
     """
     today = today or date.today()
-    items, errors, updated = load_afisha(path)
+    items, errors, updated = load_afisha_catalog(path)
     target = os.path.join(OUTPUT_DIR, AFISHA_PAGE)
-    if not has_afisha(path):
-        for e in errors:
-            logger.warning(f"Афиша: {e}")
+    if errors and not items:
+        raise ValueError("Невозможно собрать афишу: " + "; ".join(errors[:3]))
+    if not items:
         # Списка нет — нет и страницы, и ссылок на неё в меню и подвале.
         if os.path.exists(target):
             os.remove(target)
@@ -1537,13 +1542,26 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
         logger.info(f"Афиша: музея «{name}» нет на карте собраний — ссылки на его страницу не будет")
     parts = split(items, today)
     live_items = [it for r in parts.values() for p in r.values() for it in p]
-    coords = locate(live_items, known, offline, places)
+    upcoming = [it for it in items if _iso(it["end"]) >= today]
+    coords = locate(upcoming, known, offline, places)
+    # Архив тоже виден через фильтры. Для него используем
+    # ручные и сохранённые координаты без дополнительных запросов в сеть.
+    live_ids = {it["id"] for it in upcoming}
+    other_items = [it for it in items if it["id"] not in live_ids]
+    if other_items:
+        coords.update(locate(other_items, known, True, places))
+    data = load_json(path, {})
+    sources = data.get("sources", []) if isinstance(data, dict) else []
+    supplement(items, sources, coords, places, offline=offline, today=today)
     index = works_index(all_posts)
     visited = match_visits(items, visits)  # include historical visits in archive
+    html = render_afisha_page(items, updated, known, today, coords, index, visited)
+    html = html.replace("</head>", stamp_for(path) + "\n</head>", 1)
     with open(target, "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_afisha_page(items, updated, known, today, coords, index, visited))
-    afisha_report(items, errors, updated, today)
-    check_afisha_links(live_items, today, offline, links)
+        f.write(html)
+    afisha_report(load_afisha(path)[0], errors, updated, today)
+    if "--check-links" in sys.argv:
+        check_afisha_links(live_items, today, offline, links)
     missing = [it for it in live_items if it["id"] not in coords]
     approx = sorted({place_key(it) for it in live_items if it["id"] in coords and coords[it["id"]][2]})
     if missing and not offline:
@@ -1562,7 +1580,7 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
 
 __all__ = [
     'AFISHA_FILE', 'AFISHA_PAGE', 'RUSSIA', 'MIN_RUNNING', 'STALE_DAYS', 'SOON_DAYS', 'INDEX_COUNT',
-    'REQUIRED', 'AREAS', 'MOSCOW_AREA', 'SPB_AREA', 'area', 'problems', 'load_afisha', 'afisha_id', 'region', 'phase',
+    'REQUIRED', 'AREAS', 'MOSCOW_AREA', 'SPB_AREA', 'area', 'problems', 'load_afisha', 'load_afisha_catalog', 'afisha_id', 'region', 'phase',
     'ru_date', 'date_range', 'split', 'where_line', 'museum_link', 'afisha_item', 'museum_afisha_block', 'MUSEUM_AFISHA_JS', 'afisha_block',
     'AFISHA_JS', 'AFISHA_MAP_JS', 'PLACES_FILE', 'place_key', 'locate', 'render_afisha_page', 'afisha_report',
     'generate_afisha', 'EPOCHS', 'LINKS_FILE', 'LINKS_EVERY_DAYS', 'COMMON_SURNAMES', 'SURNAME_ALIASES',

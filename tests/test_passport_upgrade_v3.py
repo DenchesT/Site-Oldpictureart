@@ -1,38 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Offline validation for the incremental upgrade and backend schema."""
+"""Validate passport v3 records using the deployed backend's schema."""
 import ast
-import importlib.util
 import json
-import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('upgrader', ROOT/'apply_passport_upgrade_v3.py')
-upgrader = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(upgrader)
+sys.path.insert(0, str(ROOT))
+from cloud.auth.index import Fail, validate_passport_changes
 
 
 class BackendValidators(unittest.TestCase):
-    def setUp(self):
-        class Fail(Exception):
-            def __init__(self, status, message):
-                self.status = status
-                super().__init__(message)
-        self.Fail = Fail
-        namespace = {'POST_ID_RE':re.compile(r'^[0-9A-Za-z_-]{1,40}$'),
-                     'Fail':Fail,'json':json,'re':re}
-        exec(upgrader.VALIDATOR, namespace)
-        self.validate = namespace['validate_passport_changes']
-
     def test_collection_memberships_and_order(self):
         valid = [('collection_work|c-aa|p001','1'),('collection_work|c-aa|p002','2'),
                  ('collection_work|c-aa|p003',None)]
         rows = [{'key':k,'value':v} for k,v in valid]
-        self.assertEqual(self.validate(rows),valid)
+        self.assertEqual(validate_passport_changes(rows),valid)
         for bad in ['0','-1','3001','hello','1;DROP TABLE','999999']:
-            with self.assertRaises(self.Fail):
-                self.validate([{'key':'collection_work|c-aa|p001','value':bad}])
+            with self.assertRaises(Fail):
+                validate_passport_changes([{'key':'collection_work|c-aa|p001','value':bad}])
 
     def test_visits_and_sightings(self):
         valid=[
@@ -40,7 +27,7 @@ class BackendValidators(unittest.TestCase):
           {'key':'sightings|s-test','value':json.dumps({'work':'p001','date':'2026-11-08','museum':'m_1','note':''})},
           {'key':'exhibitions|exh_abc','value':json.dumps({'status':'want','date':'','note':'Хочу'})}
         ]
-        self.assertEqual(len(self.validate(valid)),3)
+        self.assertEqual(len(validate_passport_changes(valid)),3)
         invalid=[
           {'key':'visits|x','value':json.dumps({'museum':'m_1','date':'not a date'})},
           {'key':'sightings|x','value':json.dumps({'work':'invalid|id','date':''})},
@@ -49,17 +36,17 @@ class BackendValidators(unittest.TestCase):
           {'key':'collections|c','value':json.dumps({'name':'','works':[]})},
         ]
         for row in invalid:
-            with self.subTest(row=row),self.assertRaises(self.Fail):
-                self.validate([row])
+            with self.subTest(row=row),self.assertRaises(Fail):
+                validate_passport_changes([row])
 
     def test_existing_legacy_collections_still_valid(self):
         val=json.dumps({'name':'Старая коллекция','works':['p001','p002']})
-        self.assertEqual(len(self.validate([{'key':'collections|c-old','value':val}])),1)
+        self.assertEqual(len(validate_passport_changes([{'key':'collections|c-old','value':val}])),1)
         modern=json.dumps({'name':'Новая','description':'Тест','cover':'p001'})
-        self.assertEqual(len(self.validate([{'key':'collections|c-new','value':modern}])),1)
+        self.assertEqual(len(validate_passport_changes([{'key':'collections|c-new','value':modern}])),1)
 
     def test_python_sources_syntax(self):
-        for f in (ROOT/'sitebuild/passport.py',ROOT/'sitebuild/passport_ids.py',ROOT/'apply_passport_upgrade_v3.py'):
+        for f in (ROOT/'sitebuild/passport.py',ROOT/'sitebuild/passport_ids.py'):
             ast.parse(f.read_text('utf-8'),filename=str(f))
 
 

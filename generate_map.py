@@ -34,7 +34,7 @@ OVERRIDES_FILE = "museum_overrides.json"
 USER_AGENT = 'OldPictureArt/1.0 (github.com/DenchesT/Site-Oldpictureart)'
 
 
-def _get_json(url, timeout=15):
+def _get_json(url, timeout=8):
     req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read().decode())
@@ -1909,11 +1909,17 @@ def generate_museums_page(retry_failed=False, offline=False):
     t0 = time.time()
     locations = {}
     not_found = []
+    from sitebuild.venues import retry_due, verify_website
     for museum in sorted(museums_dict.keys()):
+        retry = retry_failed or (not offline and museum in cache and cache[museum] is None
+                                 and retry_due('collection ' + museum))
         result = geocode(museum, cache, overrides=overrides,
-                         retry_failed=retry_failed, offline=offline, stats=geo_stats)
+                         retry_failed=retry, offline=offline, stats=geo_stats)
         if result:
-            if enrich(museum, result, overrides.get(museum), offline=offline):
+            fresh = enrich(museum, result, overrides.get(museum), offline=offline)
+            if not offline and not (overrides.get(museum) or {}).get('site'):
+                verify_website(result, fresh=fresh)
+            if fresh:
                 geo_stats['details'] = geo_stats.get('details', 0) + 1
             city, country = museum_place(museum, overrides.get(museum), result)
             locations[museum] = {

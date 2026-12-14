@@ -1,22 +1,24 @@
-"""CI regression tests for automatic commits and absence of local test runs."""
+"""CI regression tests for manual Git publication and atomic writes."""
 import ast
 import importlib.util
 import json
-import logging
+import sys
 import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import preflight  # noqa: E402
 spec = importlib.util.spec_from_file_location("safety_under_test", ROOT / "sitebuild/safety.py")
 safety = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(safety)
 
 
-class AutoPublishTests(unittest.TestCase):
+class PreflightTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -37,71 +39,118 @@ class AutoPublishTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.run(["git", *args], check=True, capture_output=True).stdout
 
-    def publish(self, fail=False):
-        real = safety.git
-        self.calls = []
-        def run(*args, **kwargs):
-            self.calls.append(args)
-            if args == ("push",):
-                if fail: raise RuntimeError("simulated push failure")
-                return b""
-            return real(*args, **kwargs)
-        with patch.object(safety, "git", side_effect=run):
-            return safety.publish_generated(self.root)
+    def commit_all(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "test")
+        return self.git("rev-parse", "HEAD").strip().decode()
 
-    def test_source_and_content_committed_together(self):
-        (self.root / "build_site.py").write_text("new code")
-        (self.root / "docs/index.html").write_text("new page")
-        self.assertEqual(self.publish(), ["build_site.py", "docs/index.html"])
-        self.assertEqual(self.git("diff", "HEAD", "--name-only"), b"")
-        self.assertIn(("push",), self.calls)
+    def test_reads_outgoing_object_without_touching_index(self):
+        (self.root / "docs/afisha.html").write_text("committed")
+        (self.root / "путь с пробелами.json").write_text("[]")
+        tip = self.commit_all()
+        (self.root / "docs/afisha.html").write_text("staged")
+        self.git("add", "docs/afisha.html")
+        (self.root / "docs/afisha.html").write_text("working")
+        index = self.git("ls-files", "-s")
+        names, data = preflight.snapshot(tip)
+        self.assertIn("путь с пробелами.json", names)
+        self.assertEqual(data["docs/afisha.html"], b"committed")
+        self.assertEqual(self.git("ls-files", "-s"), index)
+        self.assertEqual((self.root / "docs/afisha.html").read_text(), "working")
 
-    def test_staged_source_is_accepted(self):
-        (self.root / "build_site.py").write_text("staged source")
-        self.git("add", "build_site.py")
-        self.assertEqual(self.publish(), ["build_site.py"])
+    def test_publication_checks_real_commit_before_push(self):
+        self.git("branch", "-M", "main")
+        self.git("remote", "add", "origin", "https://github.com/DenchesT/Site-Oldpictureart.git")
+        self.git("config", "protocol.https.allow", "never")
+        old = self.git("rev-parse", "HEAD").decode().strip()
+        self.git("update-ref", "refs/remotes/origin/main", old)
+        (self.root / "docs/index.html").write_text("new")
+        (self.root / "новый файл.txt").write_text("new")
+        (self.root / "build_site.py").unlink()
+        (self.root / ".env").write_text("local")
+        real_run = subprocess.run
+        pushed = []
 
-    def test_new_source_and_workflow_are_included(self):
-        (self.root / "helper.py").write_text("# new source")
-        (self.root / ".github/workflows").mkdir(parents=True)
-        (self.root / ".github/workflows/tests.yml").write_text("name: tests")
-        self.assertEqual(self.publish(), [".github/workflows/tests.yml", "helper.py"])
+        def intercept(args, **kw):
+            if args[:2] == ["git", "push"]:
+                pushed.append(args)
+                return subprocess.CompletedProcess(args, 0)
+            return real_run(args, **kw)
 
-    def test_sensitive_and_temp_files_excluded(self):
-        for name in (".env", ".env.local", "a.session", "data.json.bak", "private.pem", "archive.zip"):
-            (self.root / name).write_text("not for publication")
-        (self.root / "build_site.py").write_text("new")
-        self.assertEqual(self.publish(), ["build_site.py"])
-        tracked = self.git("ls-files").decode().splitlines()
-        self.assertNotIn("a.session", tracked)
-        self.assertNotIn(".env.local", tracked)
+        with patch.object(preflight, "ROOT", self.root), patch.object(subprocess, "run", intercept), \
+                patch.object(preflight, "check", side_effect=[False, True, False, True, True]), \
+                patch.object(preflight, "validate", return_value=[]):
+            with self.assertRaises(RuntimeError):
+                preflight.publish()
+            self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), old)
+            with self.assertRaises(RuntimeError):
+                preflight.publish()
+            self.assertFalse(pushed)
+            tip = self.git("rev-parse", "HEAD").decode().strip()
+            self.assertNotEqual(tip, old)
+            names, _ = preflight.snapshot(tip)
+            self.assertNotIn(".env", names)
+            self.assertNotIn("build_site.py", names)
+            self.assertIn("новый файл.txt", names)
+            preflight.publish()
+            self.assertEqual(pushed, [["git", "push", "origin", tip + ":refs/heads/main"]])
 
-    def test_gitignore_honored(self):
-        (self.root / "ignored.txt").write_text("ignored")
-        self.assertIsNone(self.publish())
-        self.assertNotIn("ignored.txt", self.git("ls-files").decode())
+    def test_deletion_and_multiple_refs(self):
+        zero, tip = "0"*40, "a"*40
+        self.assertEqual(list(preflight.outgoing([f"a {zero} b {tip}", f"c {tip} d {zero}"])), [(tip, zero)])
+        with self.assertRaises(ValueError):
+            list(preflight.outgoing([f"ref --help main {zero}"]))
 
-    def test_staged_secret_is_refused(self):
-        (self.root / ".env").write_text("SECRET=x")
-        self.git("add", "-f", ".env")
-        with self.assertRaises(RuntimeError): self.publish()
-        self.assertNotIn(("push",), self.calls)
+    def test_private_paths_even_if_deleted_in_last_commit(self):
+        before = self.git("rev-parse", "HEAD").strip().decode()
+        secret = self.root / "private.secret"
+        secret.write_text("test")
+        self.commit_all()
+        secret.unlink()
+        tip = self.commit_all()
+        self.assertEqual(preflight.private_history(tip, before), ["private.secret"])
+        self.assertNotIn("private.secret", preflight.snapshot(tip)[0])
 
-    def test_deleted_file_committed(self):
-        (self.root / "docs/index.html").unlink()
-        self.assertEqual(self.publish(), ["docs/index.html"])
-        self.assertEqual(self.git("ls-tree", "--name-only", "HEAD", "docs/index.html"), b"")
+    def test_gitignore_and_private_paths(self):
+        for name in (".opa-cache/report.csv", "test.session", ".env.prod", "a.key", "config.secret", "file.log"):
+            self.assertFalse(safety.publishable(name))
+        (self.root / ".env").write_text("test")
+        with patch.object(preflight, 'ROOT', self.root):
+            self.assertNotIn('.env', preflight.working()[0])
 
-    def test_filename_with_space(self):
-        (self.root / "new helper.py").write_text("pass")
-        self.assertEqual(self.publish(), ["new helper.py"])
+    def test_fallback_zip_preserves_bytes_and_old_versions(self):
+        from zipfile import ZipFile
+        files = {"afisha.json": b'{"a": 1}\n', "afisha_archive.json": b'{"b": 2}'}
+        target = preflight.export_catalog(files, self.root)
+        with ZipFile(target) as archive:
+            self.assertEqual(archive.namelist(), list(files))
+            self.assertEqual({name: archive.read(name) for name in files}, files)
+        self.assertEqual(preflight.export_catalog(files, self.root), target)
+        saved = target.read_bytes()
+        files["afisha.json"] = b'{"a": 2}'
+        self.assertNotEqual(preflight.export_catalog(files, self.root), target)
+        self.assertEqual(target.read_bytes(), saved)
 
-    def test_push_retry_without_diff(self):
-        self.assertIsNone(self.publish())
-        self.assertIn(("push",), self.calls)
+    def test_bad_json_and_missing_images(self):
+        with patch.object(preflight, 'ROOT', ROOT):
+            names, data = preflight.working()
+        damaged = dict(data, **{"afisha.json": b'{"a":0,"a":1}'})
+        self.assertTrue(any("afisha.json" in e for e in preflight.validate(names, damaged)))
+        with self.assertRaises(ValueError):
+            preflight.unique([('a', 1), ('a', 1)])
+        self.assertTrue(preflight.validate({n for n in names if not n.startswith('docs/images/')}, data))
 
-    def test_push_error_propagates(self):
-        with self.assertRaises(RuntimeError): self.publish(fail=True)
+    def test_stale_catalog_and_duplicate(self):
+        with patch.object(preflight, 'ROOT', ROOT):
+            files, data = preflight.working()
+        current = json.loads(data['afisha.json'])
+        archive = json.loads(data['afisha_archive.json'])
+        archive['exhibitions'].append(current['exhibitions'][0])
+        data['afisha_archive.json'] = json.dumps(archive).encode()
+        errors = preflight.validate(files, data)
+        self.assertTrue(any('идентификатор' in e for e in errors))
+        self.assertTrue(any('docs/afisha.html' in e for e in errors))
+        self.assertTrue(any('docs/passport.html' in e for e in errors))
 
 
 class StorageAndBuildTests(unittest.TestCase):
@@ -132,20 +181,18 @@ class StorageAndBuildTests(unittest.TestCase):
         for text in ("tests/run.js", "tests/test_safety.py", "npm ci", "playwright install"):
             self.assertNotIn(text, source)
 
-    def test_push_function_only_delegates(self):
-        tree = ast.parse((ROOT / "build_site.py").read_text(encoding="utf-8"))
-        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "push_to_github")
-        publish = Mock(return_value=["build_site.py"])
-        ns = {"Path": Path, "__file__": str(ROOT / "build_site.py"),
-              "logger": logging.getLogger("test"), "publish_generated": publish}
-        exec(compile(ast.Module(body=[fn], type_ignores=[]), "build_site.py", "exec"), ns)
-        with patch.object(Path, "cwd", return_value=ROOT), patch.object(subprocess, "run") as run:
-            self.assertEqual(ns["push_to_github"](), ["build_site.py"])
-        run.assert_not_called()
-        publish.assert_called_once_with(ROOT)
+    def test_publication_after_default_build(self):
+        code = (ROOT / "build_site.py").read_text(encoding="utf-8")
+        self.assertIn("asyncio.run(main())\n            from preflight import publish\n            publish()", code)
+        self.assertNotIn("--publish", code)
+        for file in ("build_site.py", "update.bat", ".github/workflows/afisha_publish.yml"):
+            source = (ROOT / file).read_text(encoding="utf-8")
+            for text in ("git add", "git commit", "git push", "git pull", "git reset", "contents: write",
+                         "publish_generated", "push_to_github"):
+                self.assertNotIn(text, source, file)
 
     def test_safety_exports(self):
-        for name in ("atomic_json", "publishable", "git", "publish_generated", "GENERATED_FILES"):
+        for name in ("atomic_json", "publishable"):
             self.assertIn(name, safety.__all__)
 
     def test_newline_arguments(self):

@@ -1,13 +1,15 @@
 'use strict';
 // Browser-independent behavior tests with an in-memory stand-in for the existing cloud API.
 const vm = require('vm');
-const { execFileSync } = require('child_process');
-// The Python installer stores the exact shared JS to avoid code drift in tests.
-const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
-const src = execFileSync(python, ['-c',
-  "import sys;sys.path.insert(0,sys.argv[1]);import apply_mobile_favorites as x;print(x.SHARED_FAVORITES_JS)",
-  __dirname], {encoding:'utf8'});
+const fs = require('fs');
+const path = require('path');
 const assert = require('assert');
+// Test the script served to visitors. The session and network are mocked below.
+const page = fs.readFileSync(path.join(__dirname, 'docs', 'afisha.html'), 'utf8');
+const start = page.indexOf('function readAfishaFavorites()');
+const end = page.indexOf('function getSession()', start);
+assert(start >= 0 && end > start, 'Не найден код избранного в docs/afisha.html');
+const src = page.slice(start, end);
 const remote = new Map();
 const local = new Map();
 let current = 'ya:111', connected = true, session = true;

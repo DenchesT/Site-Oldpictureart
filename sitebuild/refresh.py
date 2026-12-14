@@ -8,9 +8,8 @@ import os
 import re
 import sys
 import hires_store
-from site_common import (VISITS_FILE)
 import logging
-from .config import META_FILE, OUTPUT_DIR, PROCESSED_FILE
+from .config import OUTPUT_DIR
 from .text import parse_post
 from .slugs import visit_filename
 from .html import download_name
@@ -208,14 +207,18 @@ def sync_hires(records):
 
 
 def rebuild_reset():
+    """Сбросить страницы после успешного чтения канала.
+
+    Данные собираются заново в памяти. Старые JSON нужны до атомарной
+    замены, чтобы при сбое загрузки они оставались на месте, а после
+    успешной записи были доступны резервные копии.
+    """
     logger.warning("--rebuild: удаление старых страниц")
     if input("Продолжить? [y/N]: ").strip().lower() not in ("y","yes","д","да"): print("Отмена."); sys.exit(0)
     if os.path.isdir(OUTPUT_DIR):
         for n in os.listdir(OUTPUT_DIR):
-            if n.endswith(".html") or n.endswith(".xml") or n == "feed.xml":
+            if n.endswith((".html", ".xml")):
                 os.remove(os.path.join(OUTPUT_DIR, n))
-    for fn in (PROCESSED_FILE, META_FILE, VISITS_FILE):
-        if os.path.exists(fn): os.remove(fn)
 
 __all__ = [
     'refresh_visits',

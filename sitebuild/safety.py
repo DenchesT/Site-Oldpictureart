@@ -1,12 +1,9 @@
-"""Безопасная атомарная запись JSON и автоматическая публикация без локальных тестов."""
+"""Безопасная атомарная запись JSON и отбор путей перед отправкой."""
 
-from datetime import datetime
 import json
-import logging
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 
 
@@ -44,16 +41,10 @@ def atomic_json(path, data, backup=True):
                 item.unlink(missing_ok=True)
 
 
-GENERATED_FILES = frozenset({
-    "posts_meta.json", "visits_meta.json", "processed_ids.json",
-    "medium_dictionary.json", "image_sizes.json", "artist_info.json",
-    "museum_coordinates.json", "afisha_places.json",
-})
-
 # Отсекаем типовые приватные конфиги, ключи и бинарные базы. Это именно
 # дополнительная страховка: секреты не следует хранить даже в рабочей копии Git.
 _BLOCKED_DIRS = frozenset({
-    ".git", "node_modules", "__pycache__", ".venv", "venv", ".conda",
+    ".git", ".opa-cache", "node_modules", "__pycache__", ".venv", "venv", ".conda",
     ".idea", ".vscode", "hires", "output", ".aws", ".ssh", ".secrets",
     ".terraform", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", "__macosx",
 })
@@ -63,7 +54,7 @@ _BLOCKED_NAMES = frozenset({
     "service-account.json", "service_account.json", "secrets.json", "token.json",
 })
 _BLOCKED_ENDINGS = (
-    ".session", ".session-journal", ".key", ".pem", ".secret",
+    ".session", ".session-journal", ".session-wal", ".session-shm", ".key", ".pem", ".secret",
     ".bak", ".tmp", ".pyc", ".pyo", ".orig", ".rej", ".zip", "~",
     ".p12", ".pfx", ".jks", ".keystore", ".sqlite", ".sqlite3", ".db",
     ".log",
@@ -94,63 +85,4 @@ def publishable(path):
     return True
 
 
-def git(*args, data=None):
-    """Выполнить git, передавая имена путей безопасно через stdin."""
-    try:
-        result = subprocess.run(["git", *args], input=data, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, check=True)
-    except subprocess.CalledProcessError as exc:
-        detail = (exc.stderr or b"").decode("utf-8", errors="replace").strip()
-        raise RuntimeError(f"git {' '.join(args)}: {detail or 'command failed'}") from exc
-    return result.stdout
-
-
-def _paths(data):
-    return [os.fsdecode(path) for path in data.split(b"\0") if path]
-
-
-def publish_generated(root):
-    """Коммит разрешённых исходников и контента, затем push. Без запуска тестов."""
-    root = Path(root).resolve()
-    actual = Path(os.fsdecode(git("rev-parse", "--show-toplevel")).strip()).resolve()
-    if actual != root:
-        raise RuntimeError("Run publication from the repository root")
-    staged_before = _paths(git("diff", "--cached", "--name-only", "-z"))
-    blocked = [name for name in staged_before if not publishable(name)]
-    if blocked:
-        raise RuntimeError("Excluded files are already staged. Unstage them first: " + ", ".join(blocked))
-
-    changed = _paths(git("diff", "HEAD", "--name-only", "-z"))
-    untracked = _paths(git("ls-files", "--others", "--exclude-standard", "-z"))
-    candidates = sorted(set(changed + untracked))
-    paths = [name for name in candidates if publishable(name)]
-    omitted = [name for name in candidates if not publishable(name)]
-    if omitted:
-        logging.getLogger("build_site").warning(
-            "Не добавлены временные/закрытые файлы: %s", ", ".join(omitted))
-    if paths:
-        for name in paths:
-            target = root / name
-            if target.is_symlink() or not target.resolve().is_relative_to(root):
-                raise RuntimeError("Unsafe output path: " + name)
-        data = b"\0".join(os.fsencode(name) for name in paths) + b"\0"
-        git("--literal-pathspecs", "add", "-A", "--pathspec-from-file=-", "--pathspec-file-nul", data=data)
-    staged = _paths(git("diff", "--cached", "--name-only", "-z"))
-    if any(not publishable(name) for name in staged):
-        raise RuntimeError("Excluded file in Git index; commit cancelled")
-    # Файлы, уже находившиеся в индексе, проверяем на симлинки тоже.
-    for name in staged:
-        target = root / name
-        if target.is_symlink() or (target.exists() and not target.resolve().is_relative_to(root)):
-            raise RuntimeError("Unsafe staged path: " + name)
-    if staged:
-        git("commit", "-m", f"Авто-обновление: {datetime.now():%Y-%m-%d %H:%M}")
-        logging.getLogger("build_site").info("Создан коммит: %s файлов", len(staged))
-    else:
-        logging.getLogger("build_site").info("Новых изменений для коммита нет")
-    git("push")
-    logging.getLogger("build_site").info("GitHub: отправлено")
-    return staged or None
-
-
-__all__ = ["GENERATED_FILES", "atomic_json", "publishable", "git", "publish_generated"]
+__all__ = ["atomic_json", "publishable"]

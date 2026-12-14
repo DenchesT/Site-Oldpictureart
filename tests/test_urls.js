@@ -88,7 +88,7 @@ ok('прежних адресов работ ровно столько же, с�
 
 const dead = redirects.filter(r => {
   const m = read(r).match(/url=([^"]+)"/);
-  return !m || !files.has(decodeURIComponent(m[1]));
+  return !m || !files.has(decodeURIComponent(m[1].split('#')[0]));
 });
 ok('перенаправления ведут в существующие страницы', dead.length === 0, dead.slice(0, 3).join(', '));
 

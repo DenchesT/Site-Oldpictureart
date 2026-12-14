@@ -243,13 +243,14 @@
     "hint": ""
   },
   "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи, главное здание, Саранск": {
-    "lat": 54.18671,
-    "lon": 45.18383,
-    "display_name": "Саранск",
-    "source": "nominatim",
-    "precision": "approx",
-    "kind": "place=city",
+    "lat": 54.1852662,
+    "lon": 45.1797367,
+    "display_name": "Улица Коммунистическая, 61, Саранск",
+    "source": "manual",
+    "precision": "exact",
+    "kind": "museum",
     "query": "Мордовский республиканский музей изобразительных искусств имени С. Д. Эрьзи, главное здание, Саранск",
-    "hint": ""
+    "hint": "",
+    "coordinates_source": "https://www.openstreetmap.org/way/98459574"
   }
 }

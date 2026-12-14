@@ -1204,7 +1204,7 @@ def generate_tag_pages(all_posts):
     cat_width = max(3, len(str(len(all_posts))))
     c = 0
     for tag, posts in tp.items():
-        with open(os.path.join(OUTPUT_DIR, f"tag-{tag_slug(tag)}.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(OUTPUT_DIR, f"tag-{tag_slug(tag)}.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_tag_page(tag, posts, cat_no, cat_width))
         c += 1
 

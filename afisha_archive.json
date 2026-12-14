@@ -1,6 +1,6 @@
 {
   "_как": "Архив завершившихся выставок Old Picture Art. Записи сохраняются целиком и не публикуются в текущей афише.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-14",
   "exhibitions": [
     {
       "title": "Хрупкое искусство. Пастель из фондов графики XVIII — начала XX века",
@@ -498,6 +498,218 @@
       ],
       "artists": [],
       "query": "Санкт-Петербург, Инженерная ул., 4"
+    },
+    {
+      "title": "Михаил Нестеров",
+      "venue": "Башкирский художественный музей им. М. В. Нестерова",
+      "city": "Уфа",
+      "lat": 54.7244028,
+      "lon": 55.935986,
+      "country": "Россия",
+      "start": "2026-09-26",
+      "end": "2026-12-06",
+      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/mikhail-nesterov-2026/",
+      "note": "«Святая Русь»: Нестеров из собрания Русского музея — в родном городе художника, в музее его имени",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "source": "https://xn--80ayms.xn--p1ai/events/exhibitions",
+      "address": "Улица Гоголя, 27, Уфа",
+      "address_source": "https://museum-nesterov.ru/contact/",
+      "coordinates_source": "https://www.openstreetmap.org/way/95408994"
+    },
+    {
+      "title": "Западноевропейское искусство XVII–XIX веков из Тульского музейного объединения",
+      "venue": "Самарский областной художественный музей",
+      "city": "Самара",
+      "lat": 53.18947,
+      "lon": 50.08983,
+      "country": "Россия",
+      "start": "2026-10-23",
+      "end": "2026-12-13",
+      "url": "https://artmus.ru/exhibitions/id-1172.html",
+      "note": "52 вещи из Тулы: живопись Бассано, Джордано, Фетти, Снейдерса, Тенирса, Юбера Робера",
+      "tags": [
+        "old"
+      ],
+      "address": "Улица Куйбышева, 92, Самара",
+      "address_source": "https://artmus.ru/museum/information/"
+    },
+    {
+      "title": "Шедевры Ренессанса из Лувра",
+      "title_orig": "Masterpieces of the Renaissance from the Musée du Louvre",
+      "venue": "Национальный центр искусств",
+      "city": "Токио",
+      "lat": 35.6653369,
+      "lon": 139.7264411,
+      "country": "Япония",
+      "start": "2026-09-09",
+      "end": "2026-12-13",
+      "url": "https://www.ntv.co.jp/louvre2026/",
+      "note": "Более 50 работ Возрождения из Лувра; впервые в Японии — «Прекрасная Ферроньера» Леонардо",
+      "tags": [
+        "old"
+      ],
+      "source": "https://www.nact.jp/english/artcommons/user/detail/80797",
+      "address": "7-22-2 Roppongi, Minato-ku, Tokyo",
+      "address_source": "https://www.nact.jp/english/",
+      "coordinates_source": "https://www.openstreetmap.org/way/103425086"
+    },
+    {
+      "title": "Альбер Марке: ретроспектива",
+      "title_orig": "Albert Marquet: A Retrospective",
+      "venue": "Музей искусств SOMPO",
+      "city": "Токио",
+      "lat": 35.69272,
+      "lon": 139.69611,
+      "country": "Япония",
+      "start": "2026-09-22",
+      "end": "2026-12-13",
+      "url": "https://www.sompo-museum.org/exhibitions/2025/albertmarquet/",
+      "note": "Около 90 работ: виды Сены, юга Франции и Алжира; первая крупная выставка Марке в Японии за 35 лет",
+      "tags": [
+        "modern"
+      ],
+      "source": "https://www.nact.jp/artcommons/user/detail/82558",
+      "address": "1-26-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+      "address_source": "https://www.sompo-museum.org/exhibitions/2025/albertmarquet/"
+    },
+    {
+      "title": "Классика французского искусства XVII–XX веков из собрания ГМИИ им. А. С. Пушкина",
+      "venue": "Челябинский музей изобразительных искусств",
+      "city": "Челябинск",
+      "lat": 55.1596385,
+      "lon": 61.4043789,
+      "country": "Россия",
+      "start": "2026-08-28",
+      "end": "2026-12-06",
+      "url": "https://www.chelmusart.ru/node/20146",
+      "note": "49 работ из ГМИИ: Вуэ, Пуссен, Грёз, Юбер Робер, Виже-Лебрен, Писсарро — живопись, гравюра, скульптура",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "address": "Площадь Революции, 1, Челябинск",
+      "address_source": "https://chelmusart.ru/node/18050?language=en",
+      "coordinates_source": "https://www.openstreetmap.org/node/513562776"
+    },
+    {
+      "title": "Алексей Арапов. Рассвет",
+      "venue": "Дом-музей Павла Кузнецова (филиал Радищевского музея)",
+      "city": "Саратов",
+      "country": "Россия",
+      "start": "2026-10-23",
+      "end": "2026-12-13",
+      "url": "https://radmuseumart.ru/news/announcements/54025/",
+      "note": "Ранние работы саратовца Алексея Арапова (1904–1948), ученика Юстицкого, — авангард 1920-х",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "lat": 51.5340243,
+      "lon": 46.0485581,
+      "museum": "Саратовский государственный художественный музей имени А.Н. Радищева",
+      "address": "Октябрьская улица, 56, Саратов",
+      "address_source": "https://radmuseumart.ru/news/announcements/54025/",
+      "coordinates_source": "https://www.openstreetmap.org/way/671057880"
+    },
+    {
+      "title": "Купеческий портрет",
+      "venue": "Астраханская картинная галерея им. П. М. Догадина",
+      "city": "Астрахань",
+      "country": "Россия",
+      "start": "2026-09-17",
+      "end": "2026-12-06",
+      "url": "https://dogadinka.ru/event/%d0%b2%d1%8b%d1%81%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%ba%d1%83%d0%bf%d0%b5%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d0%bf%d0%be%d1%80%d1%82%d1%80%d0%b5%d1%82/",
+      "note": "Купеческие портреты XIX века, портреты Сапожниковых после реставрации и предметы из Исторического музея",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "lat": 46.34921,
+      "lon": 48.05201,
+      "address": "Улица Свердлова, 81, Астрахань",
+      "address_source": "https://dogadinka.ru/event/%d0%b2%d1%8b%d1%81%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%ba%d1%83%d0%bf%d0%b5%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b9-%d0%bf%d0%be%d1%80%d1%82%d1%80%d0%b5%d1%82/"
+    },
+    {
+      "title": "Михаил Врубель. Метаморфозы",
+      "venue": "Омский музей изобразительных искусств им. М. А. Врубеля, центр «Эрмитаж-Сибирь»",
+      "city": "Омск",
+      "lat": 54.98507,
+      "lon": 73.3728,
+      "country": "Россия",
+      "start": "2026-08-28",
+      "end": "2026-11-29",
+      "url": "https://www.om1.ru/news/society/430344-gk_titan_podderzhala_vystavku_mikhail_vrubel__metamorfozy/",
+      "note": "Около 30 картин и рисунков к 170-летию Врубеля из Русского музея, Третьяковки и Омска: «Царевна-Лебедь», «Пан», «Шестикрылый серафим»",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "source": "https://xn--80ayms.xn--p1ai/events/exhibitions",
+      "address": "Музейная улица, 4, Омск",
+      "address_source": "https://vrubel.ru/museum/czentr-ermitazh-sibir/"
+    },
+    {
+      "title": "Эффект Оперы Зимина",
+      "venue": "Ярославский музей-заповедник",
+      "city": "Ярославль",
+      "lat": 57.621369323657,
+      "lon": 39.889376944458,
+      "country": "Россия",
+      "start": "2026-10-08",
+      "end": "2026-12-06",
+      "url": "https://www.bakhrushinmuseum.ru/2026/10/08/bahrushinskij-muzej-predstavil-vystavku-effekt-opery-zimina-k-150-letiyu-osnovatelya-chastnoj-opery/",
+      "note": "Выставка Бахрушинского музея: более 250 эскизов и документов — Поленов, Коровин, Малютин, Рерих, Билибин; «Принцесса Грёза» Врубеля",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address": "Богоявленская площадь, 25, зал «Классика», Ярославль",
+      "address_source": "https://yarkremlin.ru/events/temporary/effekt-opery-zimina/",
+      "coordinates_source": "https://yarkremlin.ru/events/temporary/effekt-opery-zimina/",
+      "source": "https://www.yarkremlin.ru/events/temporary/effekt-opery-zimina/"
+    },
+    {
+      "title": "Фараоны-новаторы. Три правителя золотого века Египта",
+      "title_orig": "Maverick Kings: Three Visionary Pharaohs of Egypt’s Golden Age",
+      "venue": "Музей изящных искусств Бостона",
+      "city": "Бостон",
+      "country": "США",
+      "start": "2026-09-06",
+      "end": "2026-12-06",
+      "url": "https://www.mfa.org/press-release/maverick-kings",
+      "note": "Около 100 памятников древнеегипетского искусства эпохи Хатшепсут, Аменхотепа III и Эхнатона.",
+      "tags": [
+        "old",
+        "east"
+      ],
+      "address": "465 Huntington Avenue, Boston, MA 02115",
+      "address_source": "https://www.mfa.org/visit",
+      "lat": 42.3394573,
+      "lon": -71.093897,
+      "coordinates_source": "https://www.openstreetmap.org/relation/63938"
+    },
+    {
+      "title": "Море не волнуется",
+      "venue": "Центральный выставочный зал Союза художников Республики Абхазия",
+      "city": "Сухум",
+      "country": "Абхазия",
+      "start": "2026-10-01",
+      "end": "2026-12-13",
+      "url": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "note": "35 работ из трёх музеев, включая полотна Ивана Айвазовского, Валентина Серова и Константина Богаевского.",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "address": "Сухум, ул. Лакоба, 31",
+      "address_source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "lat": 43.000539,
+      "lon": 41.024835,
+      "coordinates_source": "https://yandex.com/maps/org/tsentralny_vystavochny_zal_soyuza_khudozhnikov_respubliki_abkhaziya/1753494584/panorama/"
     }
   ]
 }

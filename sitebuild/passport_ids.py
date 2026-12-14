@@ -19,11 +19,18 @@ def _load():
     if _cache is None:
         try:
             raw = json.loads(PATH.read_text('utf-8'))
-            if not isinstance(raw, dict):
-                raw = {}
-        except (OSError, ValueError):
+        except FileNotFoundError:
             raw = {}
-        _cache = {kind: dict(raw.get(kind) or {}) for kind in ('artists', 'museums')}
+        # Ошибка чтения не должна приводить к перезаписи вручную назначенных ID.
+        kinds = ('artists', 'museums')
+        if not isinstance(raw, dict) or any(
+            not isinstance(raw.get(kind, {}), dict)
+            or any(not isinstance(value, str) or not value.strip()
+                   for value in raw.get(kind, {}).values())
+            for kind in kinds
+        ):
+            raise ValueError(f"Некорректный реестр арт-паспорта: {PATH}")
+        _cache = {kind: dict(raw.get(kind, {})) for kind in kinds}
     return _cache
 
 

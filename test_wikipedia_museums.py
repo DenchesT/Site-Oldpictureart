@@ -52,6 +52,8 @@ def test_installer():
         path.write_text(json.dumps(original,ensure_ascii=False),encoding='utf-8')
         command=[sys.executable,str(ROOT/'import_wikipedia_museums.py'),'--file',str(path)]
         pre=path.read_bytes()
+        conflict = subprocess.run(command + ['--check', '--apply'], capture_output=True)
+        assert conflict.returncode == 2 and path.read_bytes() == pre
         check=subprocess.run(command+['--check'],capture_output=True,text=True)
         assert check.returncode==0,check.stderr
         assert path.read_bytes()==pre
@@ -69,5 +71,26 @@ def test_installer():
         assert path.read_bytes()==after, 'Повторное применение изменило файл'
         print('OK: --check не пишет, --apply обновляет, бэкап, повторное применение безопасно')
 
+def test_archived_exhibitions():
+    reviewed = json.loads((ROOT / 'verified_exhibitions.json').read_text(encoding='utf-8'))
+    first = reviewed[0]
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / 'afisha.json'
+        path.write_text(json.dumps({'updated': '2026-12-01', 'sources': [], 'exhibitions': []}), encoding='utf-8')
+        archive = path.with_name('afisha_archive.json')
+        archive.write_text(json.dumps({'exhibitions': [dict(first, end='2027-02-01')]}), encoding='utf-8')
+        original = archive.read_bytes()
+        command = [sys.executable, str(ROOT / 'import_wikipedia_museums.py'), '--file', str(path)]
+        check = subprocess.run(command + ['--check'], text=True, capture_output=True, check=True)
+        assert first['title'] in json.loads(check.stdout)['skipped_duplicate_exhibitions']
+        subprocess.run(command + ['--apply'], capture_output=True, check=True)
+        data = json.loads(path.read_text(encoding='utf-8'))
+        assert data['updated'] == '2026-12-01'
+        assert data['exhibitions'] == reviewed[1:]
+        assert archive.read_bytes() == original
+        repeat = dict(first, start='2027-03-01', end='2027-04-01')
+        assert m.merge_exhibitions([], [repeat], [first])[0] == [repeat]
+
+
 if __name__=='__main__':
-    test_data();test_installer()
+    test_data();test_installer();test_archived_exhibitions()

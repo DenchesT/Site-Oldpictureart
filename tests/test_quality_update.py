@@ -7,15 +7,15 @@
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from sitebuild import indexnow, links, safety
-import apply_build_site_refactor as refactoring
-import apply_telegram_fix as telegram_fix
+from sitebuild import indexnow, links, safety, telegram
+from build_site import _image_comments
 
 
 class SafeLinksTests(unittest.TestCase):
@@ -91,7 +91,7 @@ class IndexNowTests(unittest.TestCase):
 
 class PublicationSafetyTests(unittest.TestCase):
     def test_private_files_blocked(self):
-        for name in ('.env', '.env.production', '.npmrc', '.pypirc', '.netrc',
+        for name in ('.env', '.env.production', 'telegram_proxies.secret', '.npmrc', '.pypirc', '.netrc',
                      '.ssh/id_rsa', '.aws/credentials', 'credentials.json',
                      'secrets.json', 'private.p12', 'auth.sqlite3',
                      'docs/image.jpg.zip', 'node_modules/a.js', 'output/x.html',
@@ -111,9 +111,21 @@ class PublicationSafetyTests(unittest.TestCase):
             p = Path(folder) / 'meta.json'
             target = Path(folder) / 'target.json'
             target.write_text('{"old": true}', encoding='utf-8')
-            p.symlink_to(target)
-            with self.assertRaises(ValueError):
-                safety.atomic_json(p, {"test": 1})
+            try:
+                p.symlink_to(target)
+            except OSError as exc:
+                if getattr(exc, 'winerror', None) != 1314:
+                    raise
+                # Windows can require an extra privilege to create a symlink.
+                # Simulate the filesystem response only in that case.
+                with patch.object(Path, 'is_symlink', return_value=True):
+                    with self.assertRaises(ValueError):
+                        safety.atomic_json(p, {"test": 1})
+                self.assertFalse(p.exists())
+            else:
+                with self.assertRaises(ValueError):
+                    safety.atomic_json(p, {"test": 1})
+                self.assertTrue(p.is_symlink())
             self.assertEqual(target.read_text(), '{"old": true}')
 
     def test_atomic_json_keeps_old_on_failed_replace(self):
@@ -133,42 +145,29 @@ class PublicationSafetyTests(unittest.TestCase):
             self.assertEqual(json.loads(p.read_text()), [1])
 
 
+class TelegramTests(unittest.IsolatedAsyncioTestCase):
+    async def test_missing_mime_does_not_crash(self):
+        group = [SimpleNamespace(document=SimpleNamespace(mime_type=None)), SimpleNamespace()]
+        with patch.object(telegram, 'download_with_retry') as download:
+            result = await telegram.download_images(None, group, [], 'test')
+            self.assertEqual(result, ([], [], []))
+            download.assert_not_called()
 
+    async def test_comment_reader_only_returns_images(self):
+        image = SimpleNamespace(document=SimpleNamespace(mime_type='image/jpeg'))
 
-class TelegramFixTests(unittest.TestCase):
-    def test_missing_mime_does_not_crash(self):
-        source = "def download_images(group):\n" + telegram_fix.OLD + "\n    return docs\n"
-        changed = telegram_fix.refactor(source)
-        ns = {}
-        exec(changed, ns)
-        class Document:
-            mime_type = None
-        class Message:
-            document = Document()
-        self.assertEqual(ns["download_images"]([Message()]), [])
-        self.assertEqual(telegram_fix.refactor(changed), changed)
+        class Client:
+            async def iter_messages(self, channel, reply_to):
+                yield SimpleNamespace()
+                yield SimpleNamespace(document=SimpleNamespace(mime_type=None))
+                yield SimpleNamespace(document=SimpleNamespace(mime_type='application/pdf'))
+                yield image
 
+        post = SimpleNamespace(id=42, replies=SimpleNamespace(replies=4))
+        self.assertEqual(await _image_comments(Client(), post), [image])
+        post.replies.replies = 0
+        self.assertEqual(await _image_comments(Client(), post), [])
 
-class MainRefactorTests(unittest.TestCase):
-    def test_refactoring_uses_single_comment_reader(self):
-        original = (
-            'async def main():\n'
-            '    try:\n'
-            '        if True:\n'
-            + refactoring._OLD_POST + '\n'
-            + refactoring._OLD_VISIT
-            + '        await visit_comments(vm)\n'
-            '    finally:\n'
-            '        pass\n'
-        )
-        changed = refactoring.refactor(original)
-        self.assertEqual(changed.count('async def _image_comments('), 1)
-        self.assertNotIn('async def visit_comments(', changed)
-        self.assertIn('await _image_comments(client, mm)', changed)
-        self.assertIn('await _image_comments(client, vm)', changed)
-        self.assertEqual(refactoring.refactor(changed), changed)
-        with self.assertRaises(ValueError):
-            refactoring.refactor('async def main():\n    pass\n')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

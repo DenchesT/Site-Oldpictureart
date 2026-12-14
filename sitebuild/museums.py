@@ -26,7 +26,7 @@ from .slugs import artist_slug, retire_pages, surname_key
 from .html import catalogue_numbers, jsonld_script, tidy, year_span
 from .places import (
     LEAFLET_CSS, LEAFLET_JS, been_phrase_ru, museum_directory, museum_info, place_jsonld,
-    prepare_museums, visit_map_names, visit_museum_names,
+    prepare_museums, visit_map_names, visit_museum_names, museum_href,
 )
 from .visits import RUN_STATUS_JS, visit_card, visit_sort_key
 from .posts import card_html
@@ -290,7 +290,10 @@ def generate_museum_pages(all_posts, visits):
                                   neighbours, away.get(name, ()), on_show.get(name, ()))
         with open(os.path.join(OUTPUT_DIR, fn), "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
-    moved, removed = retire_pages("museum-", set(seen), {})
+    # У ранее опубликованных собраний сохраняем вход со старого адреса.
+    legacy = {museum_page(name): museum_href(name) for name, info in directory[0].items()
+              if info.get("skip") and info.get("redirect_to_map") and name in by_museum}
+    moved, removed = retire_pages("museum-", set(seen) | set(legacy.values()), legacy)
     logger.info(f"Страниц музеев: {len(seen)}" + (f", убрано прежних: {removed}" if removed else ""))
     return seen
 

@@ -4,6 +4,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -11,6 +12,18 @@ spec=importlib.util.spec_from_file_location('passport_ids',ROOT/'sitebuild/passp
 ids=importlib.util.module_from_spec(spec);spec.loader.exec_module(ids)
 
 class RegistryTests(unittest.TestCase):
+ def test_damaged_registry_is_not_replaced(self):
+  with tempfile.TemporaryDirectory() as folder:
+   path = Path(folder) / "registry.json"
+   for raw in ('{', '[]', '{"artists":[]}', '{"museums":{"name":null}}'):
+    with self.subTest(raw=raw), patch.multiple(ids, PATH=path, _cache=None, _dirty=False):
+     path.write_text(raw, encoding="utf-8")
+     with self.assertRaises(ValueError):
+      ids.get_passport_id('artists', 'Test')
+     ids.save_passport_registry()
+     self.assertEqual(path.read_text(encoding="utf-8"), raw)
+
+
  def test_persistent_ids_and_manual_alias(self):
   oldpath,oldcache,olddirty=ids.PATH,ids._cache,ids._dirty
   try:
