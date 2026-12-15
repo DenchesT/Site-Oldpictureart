@@ -5791,5 +5791,45 @@
       "images/views/signac-sneg-bulvar-klishi-parizh-1886-1.jpg"
     ],
     "card": "images/cards/signac-sneg-bulvar-klishi-parizh-1886.jpg"
+  },
+  {
+    "id": 655,
+    "date": "2026-12-15",
+    "filename": "cheh-rozhdestvenskaya-elka-1903.html",
+    "images": [
+      "images/cheh-rozhdestvenskaya-elka-1903-1.jpg"
+    ],
+    "hires": [
+      "images/cheh-rozhdestvenskaya-elka-1903-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/cheh-rozhdestvenskaya-elka-1903.jpg"
+    ],
+    "links": [],
+    "artist": "Эмиль Чех",
+    "title": "A Christmas Tree (Рождественская ёлка), 1903",
+    "medium": "Холст, масло, 76,5 x 60,5 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "76,5 x 60,5 см",
+    "museum": "Частная коллекция",
+    "history": [],
+    "description": "",
+    "urls": [
+      "https://www.dorotheum.com/en/l/9277645/"
+    ],
+    "tags": [
+      "czech",
+      "pc",
+      "картина"
+    ],
+    "raw": "Эмиль Чех\n⸻\nA Christmas Tree (Рождественская ёлка), 1903\n⸻\nХолст, масло, 76,5 x 60,5 см\n⸻\nЧастная коллекция\n⸻\nhttps://www.dorotheum.com/en/l/9277645/\n⸻\n#czech@oldpictureart\n#pc@oldpictureart\n#картина@oldpictureart\n",
+    "creation_year": 1903,
+    "views": [
+      "images/views/cheh-rozhdestvenskaya-elka-1903-1.jpg"
+    ],
+    "card": "images/cards/cheh-rozhdestvenskaya-elka-1903.jpg"
   }
 ]
