@@ -5831,5 +5831,86 @@
       "images/views/cheh-rozhdestvenskaya-elka-1903-1.jpg"
     ],
     "card": "images/cards/cheh-rozhdestvenskaya-elka-1903.jpg"
+  },
+  {
+    "id": 656,
+    "date": "2026-12-16",
+    "filename": "orpen-greis-chitaet-v-zalive-hout-1908.html",
+    "images": [
+      "images/orpen-greis-chitaet-v-zalive-hout-1908-1.jpg"
+    ],
+    "hires": [
+      "images/orpen-greis-chitaet-v-zalive-hout-1908-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/orpen-greis-chitaet-v-zalive-hout-1908.jpg"
+    ],
+    "links": [],
+    "artist": "Уильям Невенхем Монтегю Орпен",
+    "title": "Grace reading at Howth Bay (Грейс читает в заливе Хоут), ок. 1908",
+    "medium": "Холст, масло, 45,8 x 50,8 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "45,8 x 50,8 см",
+    "museum": "Частная коллекция",
+    "history": [],
+    "description": "",
+    "urls": [],
+    "tags": [
+      "orpen",
+      "pc",
+      "картина"
+    ],
+    "raw": "Уильям Невенхем Монтегю Орпен\n⸻  \nGrace reading at Howth Bay (Грейс читает в заливе Хоут), ок. 1908\n⸻\nХолст, масло, 45,8 x 50,8 см\n⸻\nЧастная коллекция\n⸻\n#orpen@oldpictureart\n#pc@oldpictureart\n#картина@oldpictureart\n",
+    "creation_year": 1908,
+    "views": [
+      "images/views/orpen-greis-chitaet-v-zalive-hout-1908-1.jpg"
+    ],
+    "card": "images/cards/orpen-greis-chitaet-v-zalive-hout-1908.jpg"
+  },
+  {
+    "id": 657,
+    "date": "2026-12-17",
+    "filename": "stewart-v-masterskoi-hudozhnika-1875.html",
+    "images": [
+      "images/stewart-v-masterskoi-hudozhnika-1875-1.jpg"
+    ],
+    "hires": [
+      "images/stewart-v-masterskoi-hudozhnika-1875-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/stewart-v-masterskoi-hudozhnika-1875.jpg"
+    ],
+    "links": [],
+    "artist": "Юлиус Леблан Стюарт",
+    "title": "In the Artist's Studio (В мастерской художника), 1875",
+    "medium": "Холст, масло, 54,6 x 73 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "54,6 x 73 см",
+    "museum": "Частная коллекция",
+    "history": [
+      "1) Частная коллекция, Иллинойс, около 1972 г.",
+      "2) Перешла по наследству к нынешнему владельцу"
+    ],
+    "description": "",
+    "urls": [
+      "https://www.sothebys.com/en/auctions/ecatalogue/2011/american-paintings-drawings-sculpture/lot.66.html"
+    ],
+    "tags": [
+      "pc",
+      "stewart",
+      "картина"
+    ],
+    "raw": "Юлиус Леблан Стюарт \n⸻  \nIn the Artist's Studio (В мастерской художника), 1875\n⸻\nХолст, масло, 54,6 x 73 см\n⸻\nЧастная коллекция\n⸻\n1) Частная коллекция, Иллинойс, около 1972 г.\n2) Перешла по наследству к нынешнему владельцу\n⸻\nhttps://www.sothebys.com/en/auctions/ecatalogue/2011/american-paintings-drawings-sculpture/lot.66.html\n⸻\n#stewart@oldpictureart\n#pc@oldpictureart\n#картина@oldpictureart\n",
+    "creation_year": 1875,
+    "views": [
+      "images/views/stewart-v-masterskoi-hudozhnika-1875-1.jpg"
+    ],
+    "card": "images/cards/stewart-v-masterskoi-hudozhnika-1875.jpg"
   }
 ]
