@@ -1,6 +1,6 @@
 {
   "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "exhibitions": [
     {
       "title": "Айвазовский",
@@ -926,25 +926,6 @@
       "address": "1-2 Ueno Park, Taito-ku, Tokyo",
       "address_source": "https://www.ueno-mori.org/informations/",
       "coordinates_source": "https://www.openstreetmap.org/node/441655802"
-    },
-    {
-      "title": "Хиросигэ: новый взгляд на Японию эпохи Эдо",
-      "title_orig": "Hiroshige: New Perspectives on Edo Japan",
-      "venue": "Токийский национальный музей",
-      "city": "Токио",
-      "lat": 35.7189,
-      "lon": 139.7764,
-      "country": "Япония",
-      "start": "2026-09-29",
-      "end": "2026-12-20",
-      "url": "https://www.tnm.jp/modules/r_free_page/index.php?id=2759",
-      "note": "Около 300 гравюр: «53 станции Токайдо», «100 знаменитых видов Эдо»; три смены экспозиции",
-      "tags": [
-        "east"
-      ],
-      "source": "https://www.nact.jp/english/artcommons/user/detail/82560",
-      "address": "13-9 Ueno Park, Taito-ku, Tokyo",
-      "address_source": "https://www.tnm.jp/modules/r_free_page/index.php?id=2759"
     },
     {
       "title": "Эдо в фокусе: японские сокровища Британского музея",
@@ -1948,42 +1929,6 @@
       "coordinates_source": "https://www.openstreetmap.org/node/1079882777"
     },
     {
-      "title": "Светоносный штрих. Выставка Владимира Фаворского",
-      "venue": "Чувашский государственный художественный музей, Художественная галерея",
-      "city": "Чебоксары",
-      "country": "Россия",
-      "start": "2026-09-30",
-      "end": "2026-12-14",
-      "url": "https://www.artmuseum.ru/afisha/2026/09/30/Vystavka_Vladimira_Favorskogo_Svetonosnyy_shtrikh",
-      "note": "Ксилографии и книжная графика Фаворского 1920–1930-х (Данте, Гёте, Мериме), портреты, виды Москвы",
-      "tags": [
-        "russian",
-        "modern"
-      ],
-      "lat": 56.1522303,
-      "lon": 47.2487205,
-      "address": "Улица Константина Иванова, 4, Чебоксары",
-      "address_source": "https://www.artmuseum.ru/afisha/2026/09/30/Vystavka_Vladimira_Favorskogo_Svetonosnyy_shtrikh",
-      "coordinates_source": "https://www.openstreetmap.org/way/55497226"
-    },
-    {
-      "title": "Дом наш напоминал музей… Нидерландская живопись из собрания музея-заповедника «Архангельское»",
-      "venue": "Юсуповский дворец, выставочный зал (ул. Декабристов, 21)",
-      "city": "Санкт-Петербург",
-      "country": "Россия",
-      "start": "2026-08-27",
-      "end": "2026-12-21",
-      "url": "https://yusupov-palace.ru/ru/events/vistavka-dom-nash-napominal-muzey-niderlandskaya-zhivopis-iz-sobraniya-gosudarstvennogo-muzeyazapovednika-arhangelskoe?id=849",
-      "note": "Голландская и фламандская живопись XVII–XIX веков из Архангельского — Вауверман, мастерская ван Дейка — в бывших залах Юсуповых",
-      "tags": [
-        "old"
-      ],
-      "lat": 59.9295,
-      "lon": 30.2987,
-      "address": "Улица Декабристов, 21, Санкт-Петербург",
-      "address_source": "https://yusupov-palace.ru/ru/events/vistavka-dom-nash-napominal-muzey-niderlandskaya-zhivopis-iz-sobraniya-gosudarstvennogo-muzeyazapovednika-arhangelskoe?id=849"
-    },
-    {
       "title": "Малевич. Простые фигуры",
       "venue": "Звенигородский музей-заповедник, Звенигородский манеж",
       "city": "Звенигород",
@@ -2185,25 +2130,6 @@
       "address": "Ленинский проспект, 24, Йошкар-Ола",
       "address_source": "https://www.openstreetmap.org/way/158008782",
       "coordinates_source": "https://www.openstreetmap.org/way/158008782"
-    },
-    {
-      "title": "Русский авангард начала XX века",
-      "venue": "Тульский музей изобразительных искусств",
-      "city": "Тула",
-      "lat": 54.1777774,
-      "lon": 37.5950514,
-      "country": "Россия",
-      "start": "2026-10-16",
-      "end": "2026-12-15",
-      "url": "https://tulapressa.ru/2026/10/v-tule-16-oktyabrya-otkroetsya-vystavka-russkogo-avangarda/",
-      "note": "31 картина из Самарского художественного музея: Кончаловский, Лентулов, Розанова, Бурлюк, В. Рождественский, Самохвалов",
-      "tags": [
-        "modern",
-        "russian"
-      ],
-      "address": "Улица Фридриха Энгельса, 64, Тула",
-      "address_source": "https://museum-tula.ru/muzei/tmii/",
-      "coordinates_source": "https://www.openstreetmap.org/way/112571371"
     },
     {
       "title": "Во весь голос! Шедевры агитационного искусства",
@@ -2568,26 +2494,6 @@
       "lat": 59.945331,
       "lon": 30.2940126,
       "coordinates_source": "https://www.openstreetmap.org/node/3517514902"
-    },
-    {
-      "title": "Из дворца. Живопись из собрания Барятинских",
-      "venue": "Курская картинная галерея им. А. А. Дейнеки, выставочный зал",
-      "city": "Курск",
-      "country": "Россия",
-      "start": "2026-11-03",
-      "end": "2026-12-20",
-      "url": "https://deinekagallery.ru/news/4794/",
-      "note": "Картины из усадебного собрания князей Барятинских: старые мастера и живопись XVIII–XIX веков, уточнённые атрибуции.",
-      "tags": [
-        "old",
-        "xix",
-        "russian"
-      ],
-      "address": "Улица Радищева, 85, Курск",
-      "address_source": "https://deinekagallery.ru/news/4794/",
-      "lat": 51.7460455,
-      "lon": 36.1907173,
-      "coordinates_source": "https://www.openstreetmap.org/way/62283925"
     },
     {
       "title": "Федоскино: где живёт душа",
@@ -3059,24 +2965,6 @@
       "coordinates_source": "https://www.openstreetmap.org/relation/2614477"
     },
     {
-      "title": "Тихая жизнь. Голландское искусство из собрания Курской картинной галереи",
-      "venue": "Курская картинная галерея им. А. А. Дейнеки, выставочный зал",
-      "city": "Курск",
-      "country": "Россия",
-      "start": "2026-11-03",
-      "end": "2026-12-20",
-      "url": "https://www.deinekagallery.ru/news/4799/",
-      "note": "Голландская живопись XVII века из музейной коллекции: натюрморты и камерные жанровые композиции.",
-      "tags": [
-        "old"
-      ],
-      "address": "Улица Радищева, 85, Курск",
-      "address_source": "https://www.deinekagallery.ru/news/4799/",
-      "lat": 51.7460455,
-      "lon": 36.1907173,
-      "coordinates_source": "https://www.openstreetmap.org/way/62283925"
-    },
-    {
       "title": "Вторая жизнь. Реставрация икон",
       "venue": "Новосибирский государственный художественный музей, главное здание",
       "city": "Новосибирск",
@@ -3171,6 +3059,42 @@
       "lat": 54.5086951,
       "lon": 36.2580025,
       "coordinates_source": "https://www.openstreetmap.org/way/131648920"
+    },
+    {
+      "title": "Золотой век русской аристократии в драгоценных подарках",
+      "venue": "Музей Фаберже, Шуваловский дворец",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-12",
+      "end": "2027-03-21",
+      "url": "https://fabergemuseum.ru/sobyitiya/vyistavki/zolotoy-vek-russkoy-aristokratii-v-dragotsennykh-podarkakh-2026-2027-sankt-peterburg",
+      "note": "Крупнейшее в мире собрание портсигаров Фаберже из коллекции Джона Трайна впервые в России, а также ювелирные и изобразительные произведения конца XVIII — начала XX века",
+      "tags": [
+        "russian"
+      ],
+      "address": "Набережная реки Фонтанки, 21, Санкт-Петербург",
+      "address_source": "https://fabergemuseum.ru/news/kontaktyi",
+      "lat": 59.9347199,
+      "lon": 30.3431283,
+      "coordinates_source": "https://www.openstreetmap.org/node/3702115194"
+    },
+    {
+      "title": "Римские каникулы: итальянская гравюра XIX века",
+      "venue": "Ростовский областной музей изобразительных искусств",
+      "city": "Ростов-на-Дону",
+      "country": "Россия",
+      "start": "2026-12-24",
+      "end": "2027-01-18",
+      "url": "https://romii.ru/exhibitions/vystavka_rimskie_kanikuly_italyanskaya_gravyura_xix_veka/",
+      "note": "23 офорта-ведуты из альбома «Nuova raccolta di 50 vedute principali di Roma» (Рим, 1840) мастеров Коттафави, Парбони, Босси и др. Сайт музея называет конец 18 января на странице и 19 января в тексте",
+      "tags": [
+        "xix"
+      ],
+      "address": "пр. Чехова, 60, Ростов-на-Дону",
+      "address_source": "https://romii.ru/exhibitions/vystavka_rimskie_kanikuly_italyanskaya_gravyura_xix_veka/",
+      "lat": 47.2254793,
+      "lon": 39.7234672,
+      "coordinates_source": "https://www.openstreetmap.org/node/12393073384"
     }
   ],
   "sources": [
