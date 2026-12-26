@@ -745,5 +745,14 @@
       "site": "https://www.rijksmuseum.nl/",
       "country": "Нидерланды"
     }
+  },
+  "Музей искусств Толидо, Толидо": {
+    "lat": 41.65277777777778,
+    "lon": -83.53777777777778,
+    "display_name": "Толидо",
+    "source": "wikidata:Q49239",
+    "precision": "approx",
+    "query": "Музей искусств Толидо, Толидо",
+    "hint": "\n"
   }
 }
