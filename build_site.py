@@ -1,6 +1,6 @@
 # OPA PERSONAL ART PASSPORT 2026-11-08
 # -*- coding: utf-8 -*-
-"""Локальная сборка Old Picture Art. Отправкой в Git управляет пользователь."""
+"""Сборка Old Picture Art и публикация в GitHub. --no-push оставляет изменения локально."""
 import asyncio
 import os
 import sys
@@ -9,6 +9,7 @@ import logging
 import logging.handlers
 from pathlib import Path
 
+from sitebuild.safety import write_generated
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[logging.handlers.RotatingFileHandler('parser.log', maxBytes=2_000_000,
         backupCount=2, encoding='utf-8'), logging.StreamHandler()])
@@ -84,8 +85,7 @@ async def main():
         raise ValueError("--refresh: ни один пост не подошёл, сборка не начата")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(IMAGES_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, ".nojekyll"), "w"):
-        pass
+    write_generated(os.path.join(OUTPUT_DIR, ".nojekyll"), "")
     if not PIL_AVAILABLE: logger.warning("Pillow не установлен")
     logger.info("Подключение к Telegram...")
     api_id, api_hash, phone = require_credentials()
@@ -186,8 +186,7 @@ async def main():
     prepare_museums(all_posts, all_visits)
     save_json(VISITS_FILE, all_visits)
     for post in all_posts:
-        with open(os.path.join(OUTPUT_DIR, post["filename"]), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render_post_page(post, all_posts))
+        write_generated(os.path.join(OUTPUT_DIR, post["filename"]), render_post_page(post, all_posts))
     save_json(META_FILE, all_posts)
     save_json(PROCESSED_FILE, sorted(processed_ids))
     generate_visit_pages(all_visits, all_posts)
@@ -208,14 +207,10 @@ async def main():
     logger.info("Квиз сгенерирован")
     subprocess.run([sys.executable, "generate_timeline.py"], check=True)
     logger.info("Хронология сгенерирована")
-    with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_index(all_posts))
-    with open(os.path.join(OUTPUT_DIR, "404.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_404())
-    with open(os.path.join(OUTPUT_DIR, "privacy.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_privacy())
-    with open(os.path.join(OUTPUT_DIR, "auth.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_auth_page())
+    write_generated(os.path.join(OUTPUT_DIR, "index.html"), render_index(all_posts))
+    write_generated(os.path.join(OUTPUT_DIR, "404.html"), render_404())
+    write_generated(os.path.join(OUTPUT_DIR, "privacy.html"), render_privacy())
+    write_generated(os.path.join(OUTPUT_DIR, "auth.html"), render_auth_page())
     save_image_sizes()
     logger.info(f"Новых постов: {len(accepted)}. Всего: {len(all_posts)}")
     map_reminder(all_posts, all_visits)
@@ -228,15 +223,27 @@ def indexnow_command():
     notify_commits(int(n))
 
 
+def build_and_publish():
+    """Запуск из VS Code, update.bat или refresh.bat."""
+    from preflight import check, publish
+
+    if "--no-update" not in sys.argv:
+        auto_update_modules()
+    asyncio.run(main())
+    if "--no-push" in sys.argv:
+        if not check():
+            raise SystemExit(1)
+        logger.info("Проверка пройдена. Отправка отключена (--no-push).")
+    else:
+        publish()
+
+
 if __name__ == "__main__":
     try:
         if "--indexnow" in sys.argv:
             indexnow_command()
         else:
-            if "--no-update" not in sys.argv: auto_update_modules()
-            asyncio.run(main())
-            from preflight import publish
-            publish()
+            build_and_publish()
     except KeyboardInterrupt:
         logger.info("Прервано")
         sys.exit(130)

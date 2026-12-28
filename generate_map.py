@@ -18,6 +18,7 @@ from collections import defaultdict
 from html import escape as h
 import logging
 
+from sitebuild.safety import write_generated
 from site_common import (head_common, theme_button, scroll_top_button, site_footer,
                          COMMON_JS, SCROLL_TOP_JS, BASE_URL, VISITS_FILE, visit_places, visit_organizers,
                          museum_page, visit_kind_label, MAP_LAYERS_JS, typo_ru, script_json)
@@ -1943,8 +1944,7 @@ def generate_museums_page(retry_failed=False, offline=False):
         if loc['city'] and not loc['country']:
             loc['country'] = by_city.get(loc['city'], '')
 
-    with open(CACHE_FILE, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(cache, f, ensure_ascii=False, indent=2)
+    write_generated(CACHE_FILE, json.dumps(cache, ensure_ascii=False, indent=2))
 
     lookups = geo_stats.get('lookup', 0) + geo_stats.get('details', 0)
     from_cache = geo_stats.get('cache', 0) + geo_stats.get('cache_empty', 0) + geo_stats.get('override', 0)
@@ -2121,8 +2121,7 @@ def generate_museums_page(retry_failed=False, offline=False):
     config_path = os.path.join(OUTPUT_DIR, "map-config.js")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     if not os.path.exists(config_path):
-        with open(config_path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(MAP_CONFIG_TEMPLATE)
+        write_generated(config_path, MAP_CONFIG_TEMPLATE)
         logger.info(f"Создан {config_path} — впишите туда ключ Яндекс.Карт")
 
     page_head = head_common(
@@ -2206,8 +2205,7 @@ const MUSEUMS = {script_json(map_data, ensure_ascii=False)};
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_path = os.path.join(OUTPUT_DIR, "museums.html")
-    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+    write_generated(output_path, html)
     
     logger.info(f"✅ Карта собраний сохранена: {output_path}")
     logger.info(f"   Всего мест: {len(museums_dict)}")

@@ -13,6 +13,7 @@ from email.utils import format_datetime
 import urllib.parse
 from urllib.parse import quote
 from html import escape as h
+from .safety import write_generated
 from site_common import (
     head_common, theme_button, site_footer, mark_svg, TELEGRAM_NAME, SITE_DOMAIN, COMMON_JS,
     CLOUD_JS, BASE_URL, METRIKA_ID, SITE_OWNER, PRIVACY_CONTACT, PRIVACY_CONTACT_TEXT,
@@ -37,8 +38,7 @@ def generate_cname():
     """
     if not SITE_DOMAIN:
         return
-    with open(os.path.join(OUTPUT_DIR, "CNAME"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(SITE_DOMAIN + "\n")
+    write_generated(os.path.join(OUTPUT_DIR, "CNAME"), SITE_DOMAIN + "\n")
     logger.info(f"CNAME → {SITE_DOMAIN}")
 
 
@@ -51,8 +51,7 @@ def generate_robots():
             "Allow: /\n"
             "\n"
             f"Sitemap: {BASE_URL}/sitemap.xml\n")
-    with open(os.path.join(OUTPUT_DIR, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(body)
+    write_generated(os.path.join(OUTPUT_DIR, "robots.txt"), body)
     logger.info("robots.txt")
 
 @tidy
@@ -369,8 +368,7 @@ def generate_sitemap(all_posts, visits=None):
     # Страницы музеев: «картины из Прадо» ищут не реже, чем художника.
     for name in museum_names(all_posts, visits):
         urls.append(f"  <url><loc>{bu}/{u(museum_page(name))}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>")
-    with open(os.path.join(OUTPUT_DIR, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + '\n</urlset>')
+    write_generated(os.path.join(OUTPUT_DIR, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + '\n</urlset>')
     logger.info(f"Sitemap ({len(urls)} URL)")
 
 def _draw_mark(size, inset=0.0):
@@ -402,8 +400,7 @@ def generate_icons():
     в репозитории не было, а фавикон был отдельной картинкой, ничем
     не связанной с оформлением."""
     # svg пишем всегда: он не требует PIL и именно его берут современные браузеры
-    with open(os.path.join(OUTPUT_DIR, "favicon.svg"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(mark_svg())
+    write_generated(os.path.join(OUTPUT_DIR, "favicon.svg"), mark_svg())
 
     if not PIL_AVAILABLE:
         logger.warning("PIL не установлен — png и ico значки не обновлены")
@@ -444,8 +441,7 @@ def generate_manifest():
         "theme_color": "#eceef1",
         "icons": icons,
     }
-    with open(os.path.join(OUTPUT_DIR, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    write_generated(os.path.join(OUTPUT_DIR, "manifest.json"), json.dumps(data, ensure_ascii=False, indent=2))
     logger.info(f"manifest.json ({len(icons)} иконок)")
 
 def rfc822(date_str):
@@ -485,8 +481,7 @@ def generate_rss(all_posts):
 {''.join(items)}
 </channel>
 </rss>"""
-    with open(os.path.join(OUTPUT_DIR, "feed.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(rss)
+    write_generated(os.path.join(OUTPUT_DIR, "feed.xml"), rss)
     logger.info("RSS сгенерирован")
 
 __all__ = [

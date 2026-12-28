@@ -557,5 +557,16 @@
     "address_source": "https://www.muzejpancevo.rs/kontakt/",
     "coordinates_source": "https://www.openstreetmap.org/way/900563226",
     "checked": "2026-12-02"
+  },
+  "Музей искусств Толидо, Толидо": {
+    "lat": 41.6583333,
+    "lon": -83.5594444,
+    "city": "Толидо",
+    "country": "США",
+    "site": "https://toledomuseum.org/",
+    "address": "2445 Monroe Street, Toledo, OH 43620",
+    "address_source": "https://infiniteimages.toledomuseum.org/visit",
+    "coordinates_source": "https://www.wikidata.org/wiki/Q1743116",
+    "checked": "2026-12-28"
   }
 }

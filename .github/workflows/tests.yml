@@ -22,6 +22,8 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -31,13 +33,30 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Модули питона
-        run: python -m pip install -r requirements-dev.txt
-      - name: Playwright и Chromium
+      - name: Проверить отправленные файлы
+        run: python preflight.py
+      - name: Установить зависимости
         run: |
+          python -m pip install -r requirements-dev.txt
           npm ci
           npx playwright install --with-deps chromium
-      - name: Пересборка страниц без сети
-        run: python rebuild_pages.py --offline
+      - name: Пересобрать и проверить страницы
+        run: |
+          python rebuild_pages.py --offline
+          python preflight.py
       - name: Все проверки сайта
         run: node tests/run.js
+      - name: Подготовить проверенный сайт
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/
+
+  deploy:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/afisha_publish.yml

@@ -1,10 +1,54 @@
-"""Безопасная атомарная запись JSON и отбор путей перед отправкой."""
+"""Атомарная запись данных и страниц, отбор путей перед отправкой."""
 
+import errno
 import json
+import logging
 import os
 from pathlib import Path
 import shutil
 import tempfile
+import time
+
+
+def write_generated(path, text):
+    """Сохранить готовую страницу в UTF-8. До замены прежний файл остаётся целым."""
+    target = Path(path)
+    payload = text.encode("utf-8")
+    delays = (0.1, 0.25, 0.5, 1.0, 2.0)
+    for attempt in range(len(delays) + 1):
+        try:
+            if target.is_symlink():
+                raise ValueError(f"Отказ от записи через символьную ссылку: {target}")
+            try:
+                if target.read_bytes() == payload:
+                    return
+            except FileNotFoundError:
+                pass
+
+            # Короткое имя в той же папке. В Windows перед заменой файл нужно закрыть.
+            tmp = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".opa-",
+                                                 suffix=".tmp", delete=False) as stream:
+                    tmp = Path(stream.name)
+                    stream.write(payload)
+                if target.exists():
+                    shutil.copymode(target, tmp)
+                os.replace(tmp, target)
+                tmp = None
+                return
+            finally:
+                if tmp is not None:
+                    tmp.unlink(missing_ok=True)
+        except OSError as exc:
+            # При повторной сборке Windows иногда возвращает EINVAL или блокирует файл.
+            transient = (exc.errno in {errno.EACCES, errno.EBUSY, errno.EINVAL, errno.EPERM}
+                         or getattr(exc, "winerror", None) in {5, 32, 33})
+            if not transient or attempt == len(delays):
+                raise OSError(exc.errno, f"Не удалось сохранить {target}: {exc}", str(target)) from exc
+            logging.getLogger("build_site").warning(
+                "Не удалось записать %s (%s). Повтор через %s с", target, exc, delays[attempt])
+            time.sleep(delays[attempt])
 
 
 def atomic_json(path, data, backup=True):
@@ -85,4 +129,4 @@ def publishable(path):
     return True
 
 
-__all__ = ["atomic_json", "publishable"]
+__all__ = ["write_generated", "atomic_json", "publishable"]

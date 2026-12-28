@@ -10,6 +10,7 @@ import difflib
 import unicodedata
 import urllib.parse
 from html import escape as h
+from .safety import write_generated
 from site_common import (BASE_URL, work_year, latin_slug, script_json)
 import logging
 from .config import OUTPUT_DIR
@@ -307,8 +308,7 @@ def write_redirect(old_name, new_name):
     такие адреса и всплыли — в разделе «запрещено тегом noindex».
     """
     target = urllib.parse.quote(new_name, safe="#")
-    with open(os.path.join(OUTPUT_DIR, old_name), "w", encoding="utf-8", newline="\n") as f:
-        f.write(f"""<!DOCTYPE html><html lang="ru"><head>
+    write_generated(os.path.join(OUTPUT_DIR, old_name), f"""<!DOCTYPE html><html lang="ru"><head>
 <meta charset="UTF-8">
 <link rel="canonical" href="{BASE_URL}/{target}">
 <meta http-equiv="refresh" content="0; url={target}">

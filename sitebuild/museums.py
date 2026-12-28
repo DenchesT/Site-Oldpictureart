@@ -15,6 +15,7 @@ import urllib.parse
 from urllib.parse import quote
 from collections import defaultdict
 from html import escape as h
+from .safety import write_generated
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
     BASE_URL, visit_organizers, museum_page, MAP_LAYERS_JS,
@@ -288,8 +289,7 @@ def generate_museum_pages(all_posts, visits):
         html = render_museum_page(name, by_museum.get(name, []), by_place.get(name, []),
                                   museum_info(name, directory), all_posts, cat_no, cat_width,
                                   neighbours, away.get(name, ()), on_show.get(name, ()))
-        with open(os.path.join(OUTPUT_DIR, fn), "w", encoding="utf-8", newline="\n") as f:
-            f.write(html)
+        write_generated(os.path.join(OUTPUT_DIR, fn), html)
     # У ранее опубликованных собраний сохраняем вход со старого адреса.
     legacy = {museum_page(name): museum_href(name) for name, info in directory[0].items()
               if info.get("skip") and info.get("redirect_to_map") and name in by_museum}

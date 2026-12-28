@@ -22,6 +22,7 @@ import subprocess
 
 os.environ.setdefault("OPA_OFFLINE_RENDER", "1")
 
+from sitebuild.safety import write_generated
 import build_site as bs
 
 
@@ -66,8 +67,7 @@ def main():
 
     os.makedirs(bs.OUTPUT_DIR, exist_ok=True)
     os.makedirs(bs.IMAGES_DIR, exist_ok=True)
-    with open(os.path.join(bs.OUTPUT_DIR, ".nojekyll"), "w"):
-        pass
+    write_generated(os.path.join(bs.OUTPUT_DIR, ".nojekyll"), "")
 
     print(f"Постов в базе: {len(meta)}" + (f", посещений: {len(visits)}" if visits else ""))
 
@@ -84,8 +84,7 @@ def main():
             bs.save_json(bs.VISITS_FILE, visits)
 
     for post in meta:
-        with open(os.path.join(bs.OUTPUT_DIR, post["filename"]), "w", encoding="utf-8", newline="\n") as f:
-            f.write(bs.render_post_page(post, meta))
+        write_generated(os.path.join(bs.OUTPUT_DIR, post["filename"]), bs.render_post_page(post, meta))
     print(f"✓ Страницы картин: {len(meta)}")
 
     if visits:
@@ -105,22 +104,18 @@ def main():
     bs.generate_manifest()
     bs.generate_rss(meta)
 
-    with open(os.path.join(bs.OUTPUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(bs.render_index(meta))
+    write_generated(os.path.join(bs.OUTPUT_DIR, "index.html"), bs.render_index(meta))
     print("✓ index.html")
     bs.generate_passport(meta, visits)
     print("✓ passport.html")
 
-    with open(os.path.join(bs.OUTPUT_DIR, "404.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(bs.render_404())
+    write_generated(os.path.join(bs.OUTPUT_DIR, "404.html"), bs.render_404())
     print("✓ 404.html")
 
-    with open(os.path.join(bs.OUTPUT_DIR, "privacy.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(bs.render_privacy())
+    write_generated(os.path.join(bs.OUTPUT_DIR, "privacy.html"), bs.render_privacy())
     print("✓ privacy.html")
 
-    with open(os.path.join(bs.OUTPUT_DIR, "auth.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(bs.render_auth_page())
+    write_generated(os.path.join(bs.OUTPUT_DIR, "auth.html"), bs.render_auth_page())
     print("✓ auth.html")
 
     for script, flag in (("generate_quiz.py", None), ("generate_timeline.py", None), ("generate_map.py", "--no-map")):

@@ -10,10 +10,11 @@ import os
 import re
 from collections import defaultdict
 from html import escape as h
+from .safety import write_generated
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, TELEGRAM_URL, TELEGRAM_NAME,
     hires_url, COMMON_JS, SCROLL_TOP_JS, LUPA_JS, TOAST_JS, SHARE_JS, AUTH_JS, CLOUD_JS,
-    BASE_URL, has_visits, script_json,
+    BASE_URL, has_visits,
 )
 import logging
 from .config import OUTPUT_DIR
@@ -23,8 +24,7 @@ from .links import clean_links, source_block, source_items
 from .html import artwork_jsonld, download_name, page_title, site_og_image, telegram_post_link, tidy
 from .images import size_attrs
 from .places import museum_href
-from .visits import NOW_ON_JS
-from .afisha import AFISHA_JS, load_afisha, _afisha_favorites_script
+from .afisha import load_afisha_catalog, _afisha_favorites_script
 
 logger = logging.getLogger("build_site")
 
@@ -476,7 +476,7 @@ def render_index(all_posts, visits=None):
         museum_html = (f'<div class="card-museum"><a href="{h(museum_href(p.get("museum", "")))}"'
                        f' title="Все картины этого собрания">{museum_name}</a></div>') if museum_name else ''
 
-        cards.append(f"""<article class="card" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr}>
+        cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr}>
     <span class="card-no" title="Номер работы в каталоге">{cat_no[id(p)]:0{cat_width}d}</span>
     <a class="card-img" href="{h(p['filename'])}" aria-label="Открыть картину: {artist_name} — {title_name}"><img src="{cv}" alt="{artist_name} — {title_name}"{size_attrs(cv)} loading="lazy" decoding="async"></a>
     <div class="card-body">
@@ -547,15 +547,6 @@ def render_index(all_posts, visits=None):
         for mn in ms_list: arh += f'<li><a href="#" class="filter-link" data-type="month" data-year="{y}" data-val="{mn}">{MONTHS.get(mn,mn)}</a></li>'
         arh += '</ul></li>'
     
-    af = script_json([p["filename"] for p in ps])
-    post_map_data = {
-        str(p.get("id", "")): {"file": p["filename"], "title": p.get("title", f"Картина #{p.get('id', '')}"),
-                               "artist": p.get("artist", ""),
-                               "thumb": (p.get("thumbs") or p.get("images") or [""])[0]}
-        for p in ps if p.get("id")
-    }
-    pm_js = script_json(post_map_data, ensure_ascii=False)
-    
     # Разделы сайдбара. Заголовки-«аккордеоны» теперь настоящие <button>:
     # раньше это были <div onclick>, недоступные с клавиатуры и для скринридеров.
     empty_fav = ('<li class="fav-empty">Нажмите <span class="icon-heart" aria-hidden="true"></span>'
@@ -591,12 +582,8 @@ def render_index(all_posts, visits=None):
     # посты #выставка или #галерея — пустой раздел никому не нужен.
     visits_link_html = ('<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-visits no-arrow" '
                         'href="visits.html">Посещения</a></div>') if has_visits() else ''
-    # OPA MOBILE & EXHIBITION FAVORITES 2026-10-31
-    # OPA AFISHA UI 2026-10-31
-    # В меню одна ссылка на афишу, без анонсов в боковой колонке.
-    # Афиша — крупные выставки в России и в мире (sitebuild/afisha.py):
-    # раздел в панели под фильтрами — ссылка и ближайшие к закрытию.
-    afisha_items = load_afisha()[0]
+    # Архивные выставки остаются в избранном после переноса в архив.
+    afisha_items = load_afisha_catalog()[0]
     afisha_html = ('<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-afisha no-arrow" '
                    'href="afisha.html">Выставки</a></div>')
     index_link_html = ('<div class="sidebar-section"><a class="sidebar-title sidebar-icon icon-artists no-arrow" '
@@ -697,11 +684,20 @@ def render_index(all_posts, visits=None):
 {site_footer()}
 {SCROLL_TOP_JS}
 {COMMON_JS}
-{NOW_ON_JS}
-{AFISHA_JS}
 <script>
-const ALL_POSTS = {af};
-const POSTS_DATA = {pm_js};
+// Одна копия данных картины в HTML. Сохраняем исходный порядок до сортировки.
+const ORDER = Array.from(document.querySelectorAll('#cards .card'));
+const POSTS_DATA = Object.create(null);
+const ALL_POSTS = ORDER.map(card => {{
+    const file = card.querySelector('.card-link').getAttribute('href');
+    if (card.dataset.postId) POSTS_DATA[card.dataset.postId] = {{
+        file,
+        title: card.querySelector('.card-title a').textContent,
+        artist: card.querySelector('.card-artist a').textContent,
+        thumb: card.querySelector('.card-img img').getAttribute('src')
+    }};
+    return file;
+}});
 
 try {{ localStorage.setItem('allPosts', JSON.stringify(ALL_POSTS)); }} catch (e) {{}}
 
@@ -878,26 +874,21 @@ function setYearRange(from, to) {{
 function sortCards(mode) {{
     const grid = document.getElementById('cards');
     if (!grid) return;
-    const cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    const cards = ORDER.slice();
     const byText = (a, b, key) => (a.dataset[key] || '').localeCompare(b.dataset[key] || '', 'ru');
     const year = el => parseInt(el.dataset.cyear, 10) || 0;
-    cards.sort((a, b) => {{
+    if (mode !== 'new') cards.sort((a, b) => {{
         if (mode === 'cyear') return year(a) - year(b) || byText(a, b, 'artist');
         if (mode === 'cyear-desc') return year(b) - year(a) || byText(a, b, 'artist');
         if (mode === 'artist') return byText(a, b, 'artist') || year(a) - year(b);
         if (mode === 'title') return byText(a, b, 'title');
-        return (+b.dataset.no) - (+a.dataset.no) === 0 ? 0 : 0;  // «сначала новые» — исходный порядок
+        return 0;
     }});
-    if (mode === 'new') {{
-        cards.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-    }}
     const frag = document.createDocumentFragment();
     cards.forEach(c => frag.appendChild(c));
     grid.appendChild(frag);
     try {{ localStorage.setItem('cardSort', mode); }} catch (e) {{}}
 }}
-
-let ORDER = [];
 
 function applyFilters() {{
     const cards = document.querySelectorAll('.card');
@@ -953,9 +944,6 @@ function plural(n, one, few, many) {{
 document.addEventListener('DOMContentLoaded', function() {{
     updateFavList();
     updateAfishaFavList();
-
-    // Исходный порядок запоминаем один раз — к нему возвращает «сначала новые»
-    ORDER = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
 
     const sortSel = document.getElementById('sort');
     if (sortSel) {{
@@ -1204,8 +1192,7 @@ def generate_tag_pages(all_posts):
     cat_width = max(3, len(str(len(all_posts))))
     c = 0
     for tag, posts in tp.items():
-        with open(os.path.join(OUTPUT_DIR, f"tag-{tag_slug(tag)}.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render_tag_page(tag, posts, cat_no, cat_width))
+        write_generated(os.path.join(OUTPUT_DIR, f"tag-{tag_slug(tag)}.html"), render_tag_page(tag, posts, cat_no, cat_width))
         c += 1
 
     # Страницы тегов, которых в собрании больше нет, надо убирать.

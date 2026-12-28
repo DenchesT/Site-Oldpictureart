@@ -8,7 +8,7 @@
 
   • страницу afisha.html — вкладки «Россия» и «Мир», в каждой «Идут
     сейчас» (кто закрывается раньше — выше) и «Скоро откроются»;
-  • блок на главной — по три ближайших к закрытию в России и в мире.
+  • избранные выставки на главной, включая перенесённые в архив.
 
 Что закончилось, решает браузер по сегодняшней дате (как и «Идёт до…»):
 собранная страница не знает, в какой день её откроют, и закончившаяся
@@ -27,9 +27,10 @@ import re
 from datetime import date
 from html import escape as h
 
+from .safety import write_generated
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, SCROLL_TOP_JS,
-    BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS,
+    BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS, script_json,
 )
 from .config import OUTPUT_DIR
 from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for
@@ -139,7 +140,7 @@ def _afisha_favorites_script(items):
         for it in items
     }
     # Safe even when a museum sends a title containing HTML or </script>.
-    payload = json.dumps(catalog, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e")
+    payload = script_json(catalog, ensure_ascii=False, separators=(",", ":"))
     return '<script>window.OPA_AFISHA_CATALOG=' + payload + ';</script>'
 
 
@@ -494,13 +495,9 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
     attrs = f' data-country="{h(item["country"])}"'
     if item.get("tags"):
         attrs += f' data-tags="{h(" ".join(item["tags"]))}"'
-    # Use text already present in afisha.json; a separately populated artists list
-    # takes precedence, while the free-text field can find names in the title/note.
-    search = " ".join(str(x) for x in (
-        item.get("title", ""), item.get("title_orig", ""), item.get("venue", ""),
-        item.get("city", ""), item.get("country", ""), item.get("museum", ""),
-        item.get("note", ""), " ".join(str(x) for x in (item.get("artists") or []))))
-    attrs += f' data-search="{h(search.casefold())}"'
+    # Остальной текст для поиска уже есть в карточке. Ключ стабилен для облачного избранного.
+    attrs += f' data-search="{h(item.get("museum") or "")}"'
+    attrs += f' data-city="{h(item["city"])}" data-fav-key="{_afisha_favorite_key(item["id"])}"'
     attrs += f' data-artists="{h(" ".join(str(x) for x in (item.get("artists") or [])).casefold())}"'
     if coords:
         attrs += f' data-lat="{coords[0]:.5f}" data-lon="{coords[1]:.5f}"' + (" data-approx" if coords[2] else "")
@@ -744,9 +741,19 @@ AFISHA_JS = """<script>
                archiveYear: 'all', status: 'current', closing: 'all', opening: 'all', sort: 'default',
                query: '', artist: '', favoritesOnly: false, near: null};
   var favorites = readAfishaFavorites();
+  var searchIndex = new WeakMap();
   items.forEach(function (li) {
-    li.setAttribute('data-title-sort', (li.querySelector('.afisha-title') || {}).textContent.trim().toLocaleLowerCase('ru'));
-    li.setAttribute('data-venue', li.querySelector('.afisha-place').textContent.split(' · ')[0]);
+    var event = window.OPA_AFISHA_CATALOG[li.id];
+    var note = (li.querySelector('.afisha-note') || {}).textContent || '';
+    var original = (li.querySelector('.afisha-orig') || {}).textContent || '';
+    var artists = li.dataset.artists;
+    searchIndex.set(li, {
+      text: norm([event.title, original, event.venue, event.city, li.dataset.country,
+                  li.dataset.search, note, artists].filter(Boolean).join(' ')),
+      artist: norm([artists, event.title, note].join(' '))
+    });
+    li.setAttribute('data-title-sort', event.title.trim().toLocaleLowerCase('ru'));
+    li.setAttribute('data-venue', event.venue);
     li.setAttribute('data-venue-sort', (li.querySelector('.afisha-place') || {}).textContent.trim().toLocaleLowerCase('ru'));
   });
   function norm(s) { return String(s || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim(); }
@@ -809,10 +816,8 @@ AFISHA_JS = """<script>
     if (s.closing !== 'all' && (day(li.getAttribute('data-end')) - today) / 864e5 > +s.closing) return false;
     if (s.opening !== 'all' && phase !== 'soon') return false;
     if (s.opening !== 'all' && (day(li.getAttribute('data-start')) - today) / 864e5 > +s.opening) return false;
-    if (s.query && norm(li.getAttribute('data-search')).indexOf(norm(s.query)) < 0) return false;
-    if (s.artist && norm(li.getAttribute('data-artists') + ' ' +
-      li.querySelector('.afisha-title').textContent + ' ' +
-      ((li.querySelector('.afisha-note') || {}).textContent || '')).indexOf(norm(s.artist)) < 0) return false;
+    if (s.query && !searchIndex.get(li).text.includes(norm(s.query))) return false;
+    if (s.artist && !searchIndex.get(li).artist.includes(norm(s.artist))) return false;
     if (s.favoritesOnly && !favorites[favoriteId(li)]) return false;
     return true;
   }
@@ -1095,7 +1100,7 @@ AFISHA_JS = """<script>
         state.status = 'current'; state.closing = state.opening = 'all';
         var t = best.querySelector('.afisha-title a').textContent;
         say('Ближайшая — ' + distText(+best.getAttribute('data-dist')) + ': <a href="#' + best.id + '">' + esc(t) +
-            '</a>, ' + esc(best.querySelector('.afisha-place').textContent.split(' · ')[0]));
+            '</a>, ' + esc(best.dataset.venue));
       } else say('');
       show();
       page.dispatchEvent(new CustomEvent('afisha:near', {detail: {lat: state.near[0], lon: state.near[1]}}));
@@ -1455,7 +1460,17 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
 {site_footer()}
 {SCROLL_TOP_JS}
 {COMMON_JS}
-{_afisha_favorites_script(all_items)}
+<script>
+window.OPA_AFISHA_CATALOG=Object.create(null);
+document.querySelectorAll('#afisha .afisha-item').forEach(function (li) {{
+  var place = li.querySelector('.afisha-place').textContent;
+  window.OPA_AFISHA_CATALOG[li.id] = {{
+    key: li.dataset.favKey, title: li.querySelector('.afisha-title a').textContent,
+    venue: place.slice(0, place.lastIndexOf(' · ')),
+    city: li.dataset.city, end: li.dataset.end
+  }};
+}});
+</script>
 {AUTH_JS}
 {AFISHA_JS}
 {map_js}
@@ -1557,8 +1572,7 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
     visited = match_visits(items, visits)  # include historical visits in archive
     html = render_afisha_page(items, updated, known, today, coords, index, visited)
     html = html.replace("</head>", stamp_for(path) + "\n</head>", 1)
-    with open(target, "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+    write_generated(target, html)
     afisha_report(load_afisha(path)[0], errors, updated, today)
     if "--check-links" in sys.argv:
         check_afisha_links(live_items, today, offline, links)

@@ -136,7 +136,7 @@ def place_parts(place, known=()):
             "organizers": [parts[i] for i in museums]}
 
 
-def visit_places(visits, museum_names):
+def visit_places(visits, museum_names, *, overrides=None):
     """Сводит места из постов о походах к названиям карточек на карте.
 
     Возвращает {место, как написано в посте: название на карте}. Карточка —
@@ -149,7 +149,8 @@ def visit_places(visits, museum_names):
     Поправить вручную — "same_as" в museum_overrides.json: и для всей
     строки места, и для одного места проведения.
     """
-    overrides = load_overrides()
+    if overrides is None:
+        overrides = load_overrides()
     known = list(museum_names)
     out = {}
     for v in sorted(visits, key=lambda x: len(x.get("place") or ""), reverse=True):

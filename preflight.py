@@ -10,11 +10,15 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from generate_map import map_warnings, place_address, place_site
+from generate_quiz import SCHOOL_NAMES, school_of
+from site_common import visit_places
 from sitebuild.catalog import afisha_id, catalog_stamp, problems
 from sitebuild.safety import publishable
 
 ROOT = Path(__file__).resolve().parent
-REQUIRED = {'preflight.py', 'sitebuild/catalog.py', 'sitebuild/venues.py', 'sitebuild/safety.py',
+REQUIRED = {'artist_info.json', 'artist_schools.json', 'generate_map.py', 'generate_quiz.py',
+            'preflight.py', 'sitebuild/catalog.py', 'sitebuild/venues.py', 'sitebuild/safety.py',
             'museum_review.py', '.githooks/pre-push', 'afisha.json', 'afisha_archive.json', 'docs/afisha.html', 'docs/passport.html',
             'docs/index.html', 'docs/style.css', 'docs/sitemap.xml', 'posts_meta.json',
             'visits_meta.json', 'processed_ids.json', 'museum_overrides.json', 'museum_coordinates.json'}
@@ -124,6 +128,59 @@ class LocalLinks(HTMLParser):
             self.files.add(posixpath.normpath('docs/' + target))
 
 
+def collection_errors(db):
+    """Проверяем содержимое переданного снимка, включая данные из коммита pre-push."""
+    errors = []
+    posts, visits = db['posts_meta.json'], db['visits_meta.json']
+    if isinstance(posts, dict):
+        posts = list(posts.values())
+    if isinstance(visits, dict):
+        visits = list(visits.values())
+    if not isinstance(posts, list) or not posts or not isinstance(visits, list):
+        return ['Проверьте списки картин и посещений']
+    info, schools = db['artist_info.json'], db['artist_schools.json']
+    overrides, coords = db['museum_overrides.json'], db['museum_coordinates.json']
+    if not all(isinstance(d, dict) for d in (info, schools, overrides, coords)):
+        return ['Справочники художников и музеев должны быть объектами JSON']
+    artists, quiz, collections = set(), set(), set()
+    for post in posts:
+        name = (post.get('artist') or '').strip()
+        if not name:
+            errors.append(f"posts_meta.json — нет автора у {post.get('filename')}")
+        else:
+            artists.add(name)
+            if post.get('images') and ',' not in name:
+                quiz.add(name)
+        if post.get('museum'):
+            collections.add(post['museum'].strip())
+    for name in sorted(artists):
+        entry = info.get(name) or {}
+        born, died = entry.get('born'), entry.get('died')
+        if not entry.get('collective') and not (
+                type(born) is int and type(died) is int and 0 < born <= died):
+            errors.append(f'artist_info.json — проверьте годы жизни: {name}')
+        school = (schools.get(name) or {}).get('school') or school_of(name)
+        if name in quiz and school not in SCHOOL_NAMES:
+            errors.append(f'artist_schools.json — не указана школа для квиза: {name}')
+
+    venues = visit_places(visits, sorted(collections), overrides=overrides)
+    museums = {n for n in collections.union(venues.values()) if n and not (overrides.get(n) or {}).get('skip')}
+    located = set()
+    for name in sorted(museums):
+        manual, loc = overrides.get(name) or {}, coords.get(name) or {}
+        if not place_address(manual, loc) or not valid_url(place_site(manual, loc)):
+            errors.append(f'museum_overrides.json — проверьте адрес и сайт: {name}')
+        lat, lon = manual.get('lat', loc.get('lat')), manual.get('lon', loc.get('lon'))
+        if not (type(lat) in (float, int) and type(lon) in (float, int)
+                and -90 <= lat <= 90 and -180 <= lon <= 180):
+            errors.append(f'museum_coordinates.json — проверьте координаты: {name}')
+        else:
+            located.add(name)
+    errors.extend(f'museum_coordinates.json — {name}: {reason}'
+                  for name, reason in map_warnings(located, coords, overrides))
+    return errors
+
+
 def validate(names, data):
     errors = ['Отсутствует ' + n for n in sorted(REQUIRED - names)]
     errors.extend('Приватный или временный файл ' + n for n in sorted(names) if not publishable(n))
@@ -138,6 +195,7 @@ def validate(names, data):
             errors.append(f'{name} — {exc}')
     if errors:
         return errors
+    errors.extend(collection_errors(db))
     main, archive = db['afisha.json'], db['afisha_archive.json']
     seen = {}
     for name, obj in [('afisha.json', main), ('afisha_archive.json', archive)]:
@@ -152,6 +210,9 @@ def validate(names, data):
             if issues:
                 errors.append(where + ' — ' + ', '.join(issues))
                 continue
+            note = item.get('note', '')
+            if not isinstance(note, str) or len(note) > 140:
+                errors.append(f"{where} — {item['title']}: заметка должна быть строкой до 140 символов")
             if not valid_url(item['url']):
                 errors.append(where + ' — ошибка в URL')
             key = afisha_id(item)

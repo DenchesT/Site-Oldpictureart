@@ -2,6 +2,7 @@
 setlocal
 chcp 65001 >nul
 cd /d "%~dp0" || exit /b 1
+if exist ".venv\Scripts\python.exe" set "PATH=%CD%\.venv\Scripts;%PATH%"
 set "PYTHONUTF8=1"
 rem Притянуть на сайт правку старого поста из канала.
 rem Можно ввести номер поста, ссылку https://t.me/oldpictureart/1234,

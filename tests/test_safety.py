@@ -1,5 +1,5 @@
-"""CI regression tests for manual Git publication and atomic writes."""
-import ast
+"""CI regression tests for automatic Git publication and atomic writes."""
+import errno
 import importlib.util
 import json
 import sys
@@ -92,8 +92,43 @@ class PreflightTests(unittest.TestCase):
             self.assertNotIn(".env", names)
             self.assertNotIn("build_site.py", names)
             self.assertIn("новый файл.txt", names)
-            preflight.publish()
+            with patch("builtins.print"):
+                preflight.publish()
             self.assertEqual(pushed, [["git", "push", "origin", tip + ":refs/heads/main"]])
+
+    def test_pre_push_validates_snapshot_without_changing_git(self):
+        old = self.git("rev-parse", "HEAD").decode().strip()
+        (self.root / "docs/index.html").write_text("new")
+        tip = self.commit_all()
+        (self.root / "docs/index.html").write_text("unstaged")
+        status = self.git("status", "--porcelain")
+        with patch.object(preflight, "validate", return_value=[]) as validate:
+            self.assertTrue(preflight.check(tip, old))
+            self.assertEqual(validate.call_args.args[1]["docs/index.html"], b"new")
+        self.assertEqual(self.git("status", "--porcelain"), status)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip().decode(), tip)
+
+    def test_catalog_guards_use_snapshot_data(self):
+        files, data = preflight.working()
+        self.assertEqual(preflight.validate(files, data), [])
+        def changed(filename, edit):
+            payload = json.loads(data[filename])
+            edit(payload)
+            return json.dumps(payload).encode()
+
+        name = 'Музей искусств Толидо, Толидо'
+        broken = dict(data)
+        broken['artist_info.json'] = changed('artist_info.json', lambda d: d.pop('Эмиль Чех'))
+        broken['artist_schools.json'] = changed('artist_schools.json', lambda d: d.pop('Эмиль Чех'))
+        broken['museum_overrides.json'] = changed('museum_overrides.json', lambda d: d.pop(name))
+        broken['museum_coordinates.json'] = changed('museum_coordinates.json',
+            lambda d: d.update({name: dict(precision='approx', lat=41.65, lon=-83.53)}))
+        broken['afisha.json'] = changed('afisha.json', lambda d: d['exhibitions'][0].update(note='я' * 141))
+        errors = preflight.validate(files, broken)
+        for msg in ('годы жизни: Эмиль Чех', 'школа для квиза: Эмиль Чех', 'адрес и сайт: ' + name,
+                    'метка приблизительная', '140 символов'):
+            self.assertTrue(any(msg in e for e in errors), errors)
+        self.assertEqual(preflight.validate(files, data), [])
 
     def test_deletion_and_multiple_refs(self):
         zero, tip = "0"*40, "a"*40
@@ -181,26 +216,78 @@ class StorageAndBuildTests(unittest.TestCase):
         for text in ("tests/run.js", "tests/test_safety.py", "npm ci", "playwright install"):
             self.assertNotIn(text, source)
 
-    def test_publication_after_default_build(self):
-        code = (ROOT / "build_site.py").read_text(encoding="utf-8")
-        self.assertIn("asyncio.run(main())\n            from preflight import publish\n            publish()", code)
-        self.assertNotIn("--publish", code)
-        for file in ("build_site.py", "update.bat", ".github/workflows/afisha_publish.yml"):
+    def test_default_build_publishes_only_after_success(self):
+        import build_site
+        with patch.object(sys, "argv", ["build_site.py", "--no-update"]), \
+                patch.object(build_site, "main") as build, \
+                patch.object(preflight, "publish") as publish, \
+                patch.object(preflight, "check", return_value=True) as check:
+            build.side_effect = OSError("failed render")
+            with self.assertRaises(OSError):
+                build_site.build_and_publish()
+            publish.assert_not_called()
+            build.side_effect = None
+            build_site.build_and_publish()
+            publish.assert_called_once_with()
+            sys.argv.append("--no-push")
+            build_site.build_and_publish()
+            check.assert_called_once_with()
+            publish.assert_called_once_with()
+        for file in ("rebuild_pages.py", "rebuild.bat"):
             source = (ROOT / file).read_text(encoding="utf-8")
-            for text in ("git add", "git commit", "git push", "git pull", "git reset", "contents: write",
-                         "publish_generated", "push_to_github"):
-                self.assertNotIn(text, source, file)
+            self.assertNotIn("publish()", source)
+            self.assertNotIn("git push", source)
+
+    def test_generated_unchanged_skips_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder, "kuindzhi-berezovaya-roscha-1879.html")
+            body = "Берёзовая роща\n"
+            safety.write_generated(page, body)
+            self.assertEqual(page.read_bytes(), body.encode("utf-8"))
+            with patch.object(safety.tempfile, "NamedTemporaryFile") as create:
+                safety.write_generated(page, body)
+                create.assert_not_called()
+
+    def test_generated_retries_invalid_argument_and_locked_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder, "картина.html")
+            page.write_bytes(b"old")
+            real_replace = os.replace
+            attempts = []
+
+            def replace(src, dest):
+                self.assertEqual(page.read_bytes(), b"old")
+                self.assertEqual(Path(src).read_bytes(), b"new")
+                attempts.append(dest)
+                if len(attempts) == 1:
+                    raise OSError(errno.EINVAL, "Invalid argument")
+                if len(attempts) == 2:
+                    raise PermissionError(errno.EACCES, "file locked")
+                real_replace(src, dest)
+
+            with patch.object(safety.os, "replace", side_effect=replace), \
+                    patch.object(safety.time, "sleep") as pause:
+                safety.write_generated(page, "new")
+            self.assertEqual(pause.call_count, 2)
+            self.assertEqual(page.read_bytes(), b"new")
+            self.assertEqual(list(page.parent.iterdir()), [page])
+
+    def test_generated_persistent_failure_keeps_original(self):
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder, "картина.html")
+            page.write_bytes(b"old")
+            for code in (errno.EINVAL, errno.ENOSPC):
+                with patch.object(safety.os, "replace", side_effect=OSError(code, "failed")), \
+                        patch.object(safety.time, "sleep") as pause:
+                    with self.assertRaisesRegex(OSError, "картина.html"):
+                        safety.write_generated(page, "new")
+                    self.assertEqual(pause.call_count, 5 if code == errno.EINVAL else 0)
+                    self.assertEqual(page.read_bytes(), b"old")
+                    self.assertEqual(list(page.parent.iterdir()), [page])
 
     def test_safety_exports(self):
-        for name in ("atomic_json", "publishable"):
+        for name in ("atomic_json", "publishable", "write_generated"):
             self.assertIn(name, safety.__all__)
-
-    def test_newline_arguments(self):
-        tree = ast.parse((ROOT / "build_site.py").read_text(encoding="utf-8"))
-        values = [k.value.value for node in ast.walk(tree) if isinstance(node, ast.Call)
-                  for k in node.keywords if k.arg == "newline" and isinstance(k.value, ast.Constant)]
-        self.assertTrue(values)
-        self.assertTrue(all(v == "\n" for v in values))
 
 
 if __name__ == "__main__":

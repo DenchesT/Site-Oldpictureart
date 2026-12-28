@@ -8,6 +8,7 @@ import json
 import os
 from collections import defaultdict
 
+from sitebuild.safety import write_generated
 from site_common import head_common, theme_button, site_footer, COMMON_JS, BASE_URL, script_json
 
 META_FILE = "posts_meta.json"
@@ -203,8 +204,7 @@ slider.addEventListener('input', function() {{
     
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_path = os.path.join(OUTPUT_DIR, "timeline.html")
-    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+    write_generated(output_path, html)
     
     print(f"Хронология сохранена: {output_path}")
 

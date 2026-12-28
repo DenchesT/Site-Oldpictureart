@@ -3,6 +3,7 @@
 import logging
 import os
 
+from .safety import write_generated
 from site_common import (AUTH_JS, BASE_URL, COMMON_JS, SCROLL_TOP_JS, TOAST_JS,
                          head_common, script_json, scroll_top_button, MAP_LAYERS_JS,
                          site_footer, theme_button, museum_page)
@@ -135,8 +136,7 @@ def render_passport_page(posts, visits, exhibitions=None):
 def generate_passport(posts, visits=None):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     target = os.path.join(OUTPUT_DIR, 'passport.html')
-    with open(target, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(render_passport_page(posts, visits or []))
+    write_generated(target, render_passport_page(posts, visits or []))
     logger.info('Арт-паспорт: %s', target)
     return target
 

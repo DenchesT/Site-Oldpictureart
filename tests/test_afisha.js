@@ -79,6 +79,8 @@ const state = page => page.evaluate(() => {
 
   // ---------- страница ----------
   let page = await openAt(ctx, 'afisha.html', DAY + 'T12:00:00');
+  const catalog = await page.evaluate(() => window.OPA_AFISHA_CATALOG);
+  ok('в избранном доступны все выставки из обоих файлов', Object.keys(catalog).length === data.length);
   let st = await state(page);
   ok('без ошибок скрипта', page.errors.length === 0, page.errors.join(' | '));
   ok('по умолчанию вкладка «Россия»', st.pressed === 'russia', st.pressed);
@@ -401,6 +403,27 @@ const state = page => page.evaluate(() => {
     upperPreview: !!document.querySelector('.opa-now-collapsible')
   }));
   ok('на главной только ссылка «Выставки»', nav.link && !nav.oldPreview && !nav.upperPreview, JSON.stringify(nav));
+  const sameCatalog = await page.evaluate(events => {
+    const home = window.OPA_AFISHA_CATALOG;
+    return Object.keys(home).length === Object.keys(events).length &&
+      Object.entries(events).every(([id, item]) => home[id] &&
+        ['key', 'title', 'venue', 'city', 'end'].every(k => home[id][k] === item[k]));
+  }, catalog);
+  ok('на главной все поля избранного совпадают с афишей, включая архив', sameCatalog);
+  const galleryPosts = JSON.parse(fs.readFileSync(path.join(ROOT, 'posts_meta.json'), 'utf8'));
+  const correct = await page.evaluate(posts => {
+    const original = [...ALL_POSTS];
+    sortCards('artist');
+    sortCards('new');
+    const order = Array.from(document.querySelectorAll('#cards .card-link'), a => a.getAttribute('href'));
+    return order.length === posts.length && order.every((file, i) => file === original[i]) &&
+      posts.every(p => {
+        const card = POSTS_DATA[p.id];
+        return card && card.file === p.filename && card.title === p.title &&
+          card.artist === p.artist && card.thumb === (p.thumbs?.[0] || p.images?.[0] || '');
+      });
+  }, galleryPosts);
+  ok('данные избранного и исходный порядок картин после сортировки сохранены', correct);
   ok('главная без ошибок скрипта', page.errors.length === 0, page.errors.join(' | '));
   await page.close();
   page = await openAt(ctx, 'index.html', LAST + 'T12:00:00');

@@ -44,12 +44,13 @@ class ScriptJsonTests(unittest.TestCase):
     def test_gallery_data_cannot_escape_script(self):
         posts = json.loads(Path('posts_meta.json').read_text('utf-8'))
         posts[0]['title'] = PAYLOAD
-        with patch('sitebuild.posts.load_afisha', return_value=([], [])):
+        with patch('sitebuild.posts.load_afisha_catalog', return_value=([], [], '')):
             markup = render_index(posts, visits=[])
         parsed = Scripts()
         parsed.feed(markup)
         self.assertFalse(any(s.get('id') == 'injected' for s in parsed.scripts))
-        self.assertIn('\\u003c/ScRiPt', markup)
+        self.assertIn('&lt;/ScRiPt&gt;&lt;script', markup)
+        self.assertNotIn(PAYLOAD, markup)
 
 
 if __name__ == '__main__':

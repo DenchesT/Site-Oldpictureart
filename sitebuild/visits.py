@@ -10,6 +10,7 @@ import re
 from datetime import datetime
 from urllib.parse import quote
 from html import escape as h
+from .safety import write_generated
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, hires_url, COMMON_JS,
     SCROLL_TOP_JS, LUPA_JS, TOAST_JS, SHARE_JS, BASE_URL, place_parts, visit_organizers,
@@ -808,10 +809,8 @@ def generate_visit_pages(visits, all_posts=None):
     wanted = set()
     for v in visits:
         wanted.add(v["filename"])
-        with open(os.path.join(OUTPUT_DIR, v["filename"]), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render_visit_page(v, visits, all_posts, map_names, in_afisha.get(v["filename"])))
-    with open(os.path.join(OUTPUT_DIR, "visits.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_visits_page(visits, all_posts))
+        write_generated(os.path.join(OUTPUT_DIR, v["filename"]), render_visit_page(v, visits, all_posts, map_names, in_afisha.get(v["filename"])))
+    write_generated(os.path.join(OUTPUT_DIR, "visits.html"), render_visits_page(visits, all_posts))
     drop_calendar()
     # Заголовок поста могли поправить — имя страницы тогда меняется,
     # а прежняя остаётся в docs/ навсегда и попадает в поиск.

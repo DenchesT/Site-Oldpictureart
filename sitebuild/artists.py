@@ -10,6 +10,7 @@
 import os
 from collections import defaultdict, Counter
 from html import escape as h
+from .safety import write_generated
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
     BASE_URL,
@@ -376,8 +377,7 @@ def generate_extra_pages(all_posts, offline=False):
         if p.get("artist"):
             by_artist[p["artist"].strip()].append(p)
     for artist, posts in by_artist.items():
-        with open(os.path.join(OUTPUT_DIR, artist_slug(artist)), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render_artist_page(artist, posts, all_posts, cat_no, cat_width, info.get(artist)))
+        write_generated(os.path.join(OUTPUT_DIR, artist_slug(artist)), render_artist_page(artist, posts, all_posts, cat_no, cat_width, info.get(artist)))
     logger.info(f"Сгенерировано {len(by_artist)} страниц художников")
 
     # Та же уборка, что и у тегов: художник ушёл из собрания или его
@@ -391,10 +391,8 @@ def generate_extra_pages(all_posts, offline=False):
     if removed:
         logger.info(f"Убрано прежних страниц художников: {removed}")
 
-    with open(os.path.join(OUTPUT_DIR, "ukazatel.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_ukazatel(all_posts, info))
-    with open(os.path.join(OUTPUT_DIR, "stats.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(render_stats(all_posts))
+    write_generated(os.path.join(OUTPUT_DIR, "ukazatel.html"), render_ukazatel(all_posts, info))
+    write_generated(os.path.join(OUTPUT_DIR, "stats.html"), render_stats(all_posts))
     logger.info("Указатель и статистика готовы")
     return by_artist
 
