@@ -434,16 +434,17 @@ def render_index(all_posts, visits=None):
         extra = {
             "thumb": cv, "w": width, "h": height,
             "tile-title": tile_title, "tile-artist": tile_artist,
-            "collection": museum_name,
-            "museum-url": museum_href(p.get("museum", "")) if museum_name else "",
             "material-name": lower_first(p.get("material", "")),
             "technique-name": ", ".join(p.get("techniques", [])),
             "size": p.get("size", ""), "published": pub_date,
         }
         details = " ".join(f'data-{k}="{h(str(v))}"' for k, v in extra.items() if v)
+        museum_link = (f'<a class="museum-link" href="{h(museum_href(p.get("museum", "")))}">'
+                       f'{h(museum_name)}</a>') if museum_name else ""
         cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr} {gallery_data} {details} data-pending>
     <span class="card-no" title="Номер работы в каталоге">{cat_no[id(p)]:0{cat_width}d}</span>
     <a class="card-link" href="{h(p['filename'])}"><span>{artist_name}</span> — <span>{title_name}</span></a>
+    {museum_link}
     </article>""")
 
     artist_count = defaultdict(int)

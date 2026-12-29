@@ -252,6 +252,7 @@ body:has(#art-preview[open]) { overflow: hidden; }
     overflow-wrap: anywhere;
   }
   #cards.list .card[data-pending] { min-height: 170px; }
+  #cards .card[data-pending] .museum-link { display: none; }
   #cards.list .card[data-pending] .card-link { grid-column: 2 / -1; overflow-wrap: anywhere; }
   #cards.list { display: block; }
   #cards .card[data-pending] {
@@ -265,6 +266,7 @@ body:has(#art-preview[open]) { overflow: hidden; }
   #cards:not(.list) .card[data-pending] { contain-intrinsic-block-size: calc(40vw + 76px); }
 }
 @media (scripting: none) {
+  #cards .card[data-pending] .museum-link { display: block; position: relative; }
   #cards:not(.list) .card[data-pending]::before { display: none; }
   #cards .card[data-pending] { content-visibility: visible; }
 }
@@ -356,6 +358,7 @@ body:has(#art-preview[open]) { overflow: hidden; }
 
 /* На телефоне та же панель выезжает поверх галереи. */
 @media (max-width: 900px) {
+  .index-page .main-content { width: 100%; }
   .index-page header {
     position: sticky;
     top: 0;

@@ -40,10 +40,10 @@ window.homeGallery = (() => {
     find('.tile-title').textContent = d.tileTitle || title;
     find('.tile-credit span').textContent = d.tileArtist || artist;
     if (d.workDate) find('.tile-credit').append(' · ' + d.workDate);
-    if (d.collection) {
-      const museum = find('.card-museum a');
-      museum.textContent = d.collection;
-      museum.setAttribute('href', d.museumUrl);
+    const museum = card.querySelector('.museum-link');
+    if (museum) {
+      museum.title = 'Все картины этого собрания';
+      find('.card-museum').append(museum);
     } else find('.card-museum').remove();
     find('.card-date').textContent = d.published || '';
     const facts = find('.card-facts');
@@ -170,7 +170,7 @@ window.homeGallery = (() => {
     const title = card.dataset.tileTitle || '';
     const artist = card.dataset.tileArtist || '';
     const href = card.querySelector('.card-link').getAttribute('href');
-    const museum = card.dataset.collection;
+    const museum = card.querySelector('.museum-link');
     const picture = daily.querySelector('img');
     daily.querySelector('.daily-title').textContent = title;
     daily.classList.toggle('long-title', title.length > 16 || title.split(' ').some(word => word.length > 9));
@@ -179,8 +179,8 @@ window.homeGallery = (() => {
     const place = daily.querySelector('.daily-details a');
     place.hidden = !museum;
     if (museum) {
-      place.textContent = museum;
-      place.href = card.dataset.museumUrl;
+      place.textContent = museum.textContent;
+      place.href = museum.getAttribute('href');
     }
     daily.querySelector('.daily-link').href = href;
     daily.querySelector('.daily-image').href = href;

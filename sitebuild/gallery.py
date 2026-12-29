@@ -81,7 +81,7 @@ def card_template():
         <div class="card-title"><a class="opa-card-title-link"></a></div>
         <a class="tile-link"><span class="tile-title"></span><span class="tile-credit"><span></span></span></a>
         {like_button()}
-        <div class="card-museum"><a title="Все картины этого собрания"></a></div>
+        <div class="card-museum"></div>
         <div class="card-date"></div>
       </div>
       <div class="card-facts"></div>
@@ -123,4 +123,4 @@ def feature():
     </section>"""
 
 
-__all__ = ["asset", "card_data", "feature", "icon", "like_button", "pager", "topics"]
+__all__ = ["asset", "card_data", "card_template", "feature", "icon", "like_button", "pager", "topics"]

@@ -69,6 +69,20 @@ async function checkMobileFilters(page) {
         if (count < 20) throw new Error(`Недостаточно выставок для теста: ${count}`);
         const star = rows.nth(Math.min(30, count - 2)).locator('.afisha-favorite');
         await star.scrollIntoViewIfNeeded();
+        // После большого прыжка content-visibility уточняет высоту строк.
+        // Замеряем действие звёздочки, когда прокрутка до неё уже закончилась.
+        await star.evaluate(async el => {
+          let previous, stable = 0;
+          for (let frame = 0; frame < 30; frame++) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            const rect = el.getBoundingClientRect();
+            const position = [window.scrollY, rect.top].join('/');
+            stable = position === previous ? stable + 1 : 0;
+            if (stable >= 2 && rect.top >= 0 && rect.bottom <= innerHeight) return;
+            previous = position;
+          }
+          throw new Error('Прокрутка не остановилась на выбранной выставке');
+        });
         const before = await star.evaluate(el => ({scroll:window.scrollY, top:el.getBoundingClientRect().top,
           pressed:el.getAttribute('aria-pressed')}));
         if (before.scroll < 100) throw new Error('Тест не удалось прокрутить до удалённой выставки');
