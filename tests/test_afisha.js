@@ -251,8 +251,11 @@ const state = page => page.evaluate(() => {
   });
   const mapMatchesList = s => s && s.markers === s.want
     && JSON.stringify(s.markerIds) === JSON.stringify(s.visibleIds);
-  let ms = await mapState();
   const hasCoords = /data-lat=/.test(fs.readFileSync(path.join(DOCS, 'afisha.html'), 'utf8'));
+  ok('свёрнутая карта не создаёт слои и метки', await mapState() === null &&
+    await page.locator('#afisha-map .leaflet-pane').count() === 0);
+  if (hasCoords) await page.click('#afisha-map-toggle');
+  const ms = await mapState();
   if (hasCoords) {
     ok('на странице — карта выставок', ms && ms.shown, JSON.stringify(ms));
     ok('…метки — ровно те выставки, что сейчас в списке', mapMatchesList(ms) && ms.want > 0, JSON.stringify(ms));
@@ -315,6 +318,11 @@ const state = page => page.evaluate(() => {
     ok('…вкладка — там, где ближайшая', near.tab === 'russia', near.tab);
     ok('…список — по расстоянию', near.dists.length > 1 && near.dists.every((d, i, a) => !i || a[i - 1] <= d), near.dists.slice(0, 5).join(' '));
     ok('…у выставок — расстояние («100 м», «2,1 км»)', /^\d[\d\s,]* (м|км)$/.test(near.label), near.label);
+    ok('геолокация не загружает свёрнутую карту', await mapState() === null);
+    await page.click('#afisha-map-toggle');
+    ok('при открытии карты учитываются расстояния', await page.evaluate(() =>
+      document.getElementById('afisha-map').afishaCluster.getLayers().some(marker =>
+        marker.getPopup().getContent().includes(document.querySelector('.afisha-item:not([hidden]) .afisha-dist').textContent))));
     await page.locator('#afisha-more-filters').evaluate(d => d.open = true);
     await page.click('#afisha-near-btn');
     const off = await page.evaluate(() => ({ pressed: document.getElementById('afisha-near-btn').getAttribute('aria-pressed'),

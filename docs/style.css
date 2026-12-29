@@ -433,23 +433,15 @@ time { color: var(--muted); font-family: var(--ff-data); font-size: var(--fs-sm)
 .sidebar a.sidebar-title,
 .sidebar button.sidebar-title { text-decoration: none; }
 
-/* У разделов-ссылок (Карта, Квиз, Таймлайн, Тема) нет счётчика, поэтому
-   space-between отбрасывал их подпись к правому краю. */
-.sidebar a.sidebar-title { justify-content: flex-start; gap: var(--s2); }
-
-.sidebar-content {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows .28s ease;
-  padding: var(--s2) 0;
-}
-.sidebar-content > * { overflow: hidden; }
-.sidebar-content.collapsed { grid-template-rows: 0fr; padding: 0; }
+/* Длинные списки открываются за один пересчёт высоты. */
+.sidebar-content { padding: var(--s2) 0; }
+.sidebar-content.collapsed { display: none; }
 
 .sidebar ul { list-style: none; padding: 0; margin: 0; }
 .sidebar li { margin: 0; }
 
-.sidebar a {
+/* У ссылок-заголовков та же геометрия, что и у кнопок разделов. */
+.sidebar a:where(:not(.sidebar-title)) {
   display: flex;
   justify-content: space-between;
   gap: var(--s2);
@@ -3399,6 +3391,14 @@ body .leaflet-container, body .leaflet-tooltip { font-family: var(--sans); }
 .afisha-page .opa-afisha-results-bar { align-items: center; padding: 0 0 14px; }
 .afisha-page .results-count { font: 18px/1.3 var(--display); text-transform: none; letter-spacing: normal; color: var(--text); }
 .afisha-page .afisha-item { position: relative; padding: 20px 52px 20px 12px; overflow-wrap: anywhere; }
+/* Дальние записи не требуют немедленной вёрстки. До первого показа
+   резервируем типичную высоту, затем браузер помнит реальную высоту. */
+@media screen {
+  .afisha-page .afisha-item {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto clamp(220px, 500px - 47vw, 360px);
+  }
+}
 .afisha-page .afisha-favorite { position: absolute; top: 14px; right: 0; margin: 0; width: 42px; height: 42px; border-radius: 50%; }
 .afisha-page .afisha-favorite[aria-pressed="true"] { background: var(--active); color: var(--on-active); }
 .afisha-item :is(.afisha-where, .afisha-address, .afisha-links, .afisha-range) { font: 15px/1.4 var(--sans); }

@@ -39,7 +39,7 @@
   margin-bottom: var(--gutter);
   border-width: 1px;
 }
-.index-page .head-text, .home-actions, .daily-actions, .page-arrows, .daily figcaption,
+.index-page .head-text, .home-actions, .daily-actions, .page-arrows,
 #art-preview form, #gallery-pages, .gallery-topics, .sort-box {
   display: flex;
   align-items: center;
@@ -70,11 +70,9 @@
 }
 .index-page .layout { gap: clamp(20px, 2.55vw, 36px); }
 .index-page .sidebar .opa-sidebar-heading { color: var(--active); }
-.index-page .sidebar-content.collapsed { visibility: hidden; }
-.index-page .sidebar-content.collapsed > * { min-height: 0; }
-.index-page .sidebar-content.collapsed .year-filter { padding: 0; }
-.index-page .sidebar a.sidebar-title { font-size: .79rem; padding-left: 0; }
-.index-page .sidebar .sidebar-title { gap: 12px; line-height: 1.35; }
+.index-page .sidebar .sidebar-title { gap: 12px; font-size: .79rem; line-height: 1.35; }
+.index-page .sidebar a.sidebar-title { color: var(--text-2); }
+.index-page .sidebar a.sidebar-title:hover { color: var(--text); }
 .index-page .search-box {
   font: 13px var(--sans);
   letter-spacing: 0;
@@ -103,7 +101,6 @@
   min-width: 0;
   gap: clamp(10px, 1.3vw, 19px);
   overflow-wrap: anywhere;
-  padding-bottom: min(1.3vw, 19px);
 }
 .daily p, .daily figure, .daily h2 { margin: 0; }
 .daily .daily-title {
@@ -165,14 +162,6 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-}
-.daily figcaption { justify-content: space-between; margin-top: 11px; }
-.daily-caption {
-  font: italic clamp(13px, 1.17vw, 17px)/1.35 var(--display);
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .page-arrows { gap: 8px; }
 .page-position, .page-range { font: 12px/1.4 var(--ff-data); white-space: nowrap; color: var(--muted); }
@@ -249,6 +238,36 @@ body:has(#art-preview[open]) { overflow: hidden; }
 .gallery-selection:has(> :not([hidden])) { margin-bottom: var(--s4); }
 #opa-reset-inline { margin-left: auto; font: 13px/1.35 var(--sans); }
 .index-page .active-filter-chips { min-width: 0; padding: 0; margin: 0; }
+
+/* На дальних позициях резервируем место под миниатюру и подпись.
+   Ссылка с полным названием доступна также без JavaScript. */
+@media screen {
+  #cards:not(.list) .card[data-pending]::before {
+    content: "";
+    aspect-ratio: 1.39;
+    width: 100%;
+  }
+  #cards:not(.list) .card[data-pending] .card-link {
+    min-height: 4.5rem;
+    overflow-wrap: anywhere;
+  }
+  #cards.list .card[data-pending] { min-height: 170px; }
+  #cards.list .card[data-pending] .card-link { grid-column: 2 / -1; overflow-wrap: anywhere; }
+  #cards.list { display: block; }
+  #cards .card[data-pending] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: 300px;
+  }
+  #cards.list .card[data-pending] { contain-intrinsic-block-size: 130px; }
+}
+@media screen and (max-width: 700px) {
+  #cards:not(.list) .card[data-pending]::before { aspect-ratio: 1.12; }
+  #cards:not(.list) .card[data-pending] { contain-intrinsic-block-size: calc(40vw + 76px); }
+}
+@media (scripting: none) {
+  #cards:not(.list) .card[data-pending]::before { display: none; }
+  #cards .card[data-pending] { content-visibility: visible; }
+}
 
 /* Карточки используют ту же разметку и порядок, что и подробная опись. */
 #cards .off-page, #cards.list .tile-link,
@@ -382,8 +401,7 @@ body:has(#art-preview[open]) { overflow: hidden; }
   .index-page .home-actions :is(.circle, .random-btn) { width: 38px; height: 38px; padding: 0; }
   .daily { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 20px; }
   .daily figure { grid-row: 1; }
-  .daily-caption span { display: none; }
-  .daily-info { gap: 10px; padding: 0; }
+  .daily-info { gap: 10px; }
   .daily .daily-title { font-size: 9.5vw; }
   .daily.long-title .daily-title { font-size: 7.3vw; }
   .daily .daily-artist { font-size: 20px; }

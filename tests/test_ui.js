@@ -14,6 +14,10 @@ const LAUNCH = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PA
     await p.addInitScript(t=>{try{localStorage.setItem('theme',t)}catch(e){}}, theme);
     await p.goto(f('index.html')); await p.waitForTimeout(800);
 
+    // У скрытых полей нет размеров. Измеряем их в открытом разделе.
+    const years = p.locator('#sidebar button.icon-decades');
+    await years.click();
+    await p.locator('#year-from').waitFor({state:'visible'});
     // селекты нарисованы нами, а не системой
     for (const id of ['sort','year-from','year-to']) {
       const st = await p.evaluate(i=>{const e=document.getElementById(i);const c=getComputedStyle(e);
@@ -30,15 +34,29 @@ const LAUNCH = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PA
     // единая высота элементов управления
     const hs = await p.evaluate(()=>['sort','year-from','year-to'].map(i=>Math.round(document.getElementById(i).getBoundingClientRect().height))
       .concat([Math.round(document.querySelector('.view-switch').getBoundingClientRect().height)]));
-    ok(`${theme}: элементы управления одной высоты`, new Set(hs).size===1, hs.join('/'));
+    ok(`${theme}: элементы управления одной высоты`, hs[0]>0 && new Set(hs).size===1, hs.join('/'));
+    await years.click();
 
     // подписи разделов сайдбара выровнены по левому краю
     // Скрытые разделы (например «Популярное», пока отметок нет) не в счёт:
     // у невидимого элемента координаты нулевые.
-    const lefts = await p.evaluate(()=>[...document.querySelectorAll('.sidebar-content')].length &&
-      [...document.querySelectorAll('.sidebar-title')].filter(t=>t.offsetParent !== null)
-        .map(t=>Math.round(t.getBoundingClientRect().left)));
-    ok(`${theme}: разделы сайдбара выровнены`, new Set(lefts).size===1, [...new Set(lefts)].join('/'));
+    const rows = await p.evaluate(()=>[...document.querySelectorAll('.sidebar-title')]
+      .filter(t=>t.offsetParent !== null).map(t=>{
+        const label=document.createRange();
+        label.selectNodeContents(t.firstChild);
+        return {left:Math.round(label.getBoundingClientRect().left), align:getComputedStyle(t).alignItems};
+      }));
+    ok(`${theme}: подписи разделов начинаются на одной линии`, new Set(rows.map(r=>r.left)).size===1);
+    ok(`${theme}: значки и подписи выровнены по центру`, rows.every(r=>r.align==='center'));
+    const instant = await p.evaluate(()=>{
+      const button=document.querySelector('#sidebar button.icon-artists');
+      const panel=button.nextElementSibling;
+      button.click();
+      const fits=panel.clientHeight>0 && panel.scrollHeight<=panel.clientHeight+1;
+      button.click();
+      return fits && !panel.getClientRects().length;
+    });
+    ok(`${theme}: длинный список раскрывается и закрывается сразу`, instant);
 
     // кольцо прогресса не пропадает при наведении
     await p.click('#view-list');

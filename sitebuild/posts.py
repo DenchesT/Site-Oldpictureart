@@ -24,7 +24,7 @@ from .text import lower_first, plural_ru, slugify, typo_ru
 from .slugs import artist_slug, retire_pages, surname_key, tag_slug
 from .links import clean_links, source_block, source_items
 from .html import artwork_jsonld, download_name, page_title, site_og_image, telegram_post_link, tidy
-from .images import size_attrs
+from .images import image_size, size_attrs
 from .places import museum_href
 from .afisha import load_afisha_catalog, _afisha_favorites_script
 
@@ -403,7 +403,7 @@ def render_index(all_posts, visits=None):
         cv = ""
         if p.get("thumbs"): cv = p["thumbs"][0]
         elif p.get("images"): cv = p["images"][0]
-        cv = h(cv)
+        width, height = image_size(cv) or (0, 0)
         y, m = "", ""
         if p.get("date") and "-" in p["date"]: y, m, _ = p["date"].split("-")
         decade_attr = ""
@@ -413,7 +413,7 @@ def render_index(all_posts, visits=None):
             decade_attr = f'data-decade="{d_start}–{d_start+9}"'
         artist_name = h(p['artist'])
         title_name = h(p['title'])
-        museum_name = h(typo_ru(p.get('museum', '')))
+        museum_name = typo_ru(p.get('museum', ''))
 
         # Дата публикации
         pub_date = p.get('date', '')[:10] if p.get('date') else ''
@@ -427,37 +427,25 @@ def render_index(all_posts, visits=None):
             " ".join(p.get('tags', [])), pub_date,
         ])).lower()
 
-        # Сведения о работе: в описи это столбец таблицы, в плитках —
-        # строчка через точку. Разметка одна, раскладку задаёт CSS.
-        facts = [("Год", str(creation_year) if creation_year else ""),
-                 ("Материал", lower_first(p.get('material', ''))),
-                 ("Техника", ", ".join(p.get('techniques', []))),
-                 ("Размер", p.get('size', ''))]
-        facts_html = "".join(
-            f'<div><span>{h(k)}</span><b>{h(v)}</b></div>' for k, v in facts if v)
-
-        # Карточка — <article>, а не <a>: внутри должна быть вторая ссылка,
-        # на музей, а ссылку в ссылку вкладывать нельзя. Вся карточка всё
-        # равно кликабельна — за счёт растянутой на неё .card-link.
+        # Все ссылки доступны без JavaScript. Полная разметка общая для всех
+        # записей, изображения не попадают в очередь загрузки до показа.
+        gallery_data, tile_title, tile_artist = gallery.card_data(p)
         museum_slug = slugify(p.get('museum', ''))
-        museum_html = (f'<div class="card-museum"><a href="{h(museum_href(p.get("museum", "")))}"'
-                       f' title="Все картины этого собрания">{museum_name}</a></div>') if museum_name else ''
-
-        gallery_data, summary = gallery.card_data(p)
-        cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr} {gallery_data}>
+        extra = {
+            "thumb": cv, "w": width, "h": height,
+            "tile-title": tile_title, "tile-artist": tile_artist,
+            "collection": museum_name,
+            "museum-url": museum_href(p.get("museum", "")) if museum_name else "",
+            "material-name": lower_first(p.get("material", "")),
+            "technique-name": ", ".join(p.get("techniques", [])),
+            "size": p.get("size", ""), "published": pub_date,
+        }
+        details = " ".join(f'data-{k}="{h(str(v))}"' for k, v in extra.items() if v)
+        cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr} {gallery_data} {details} data-pending>
     <span class="card-no" title="Номер работы в каталоге">{cat_no[id(p)]:0{cat_width}d}</span>
-    <a class="card-img" href="{h(p['filename'])}" aria-label="Открыть картину: {artist_name} — {title_name}"><img src="{cv}" alt="{artist_name} — {title_name}"{size_attrs(cv)} loading="lazy" decoding="async"></a>
-    <div class="card-body">
-        <div class="card-artist"><a class="card-link" href="{h(p['filename'])}">{artist_name}</a></div>
-        <div class="card-title"><a class="opa-card-title-link" href="{h(p['filename'])}" aria-label="Открыть картину: {artist_name} — {title_name}">{title_name}</a></div>
-        <a class="tile-link" href="{h(p['filename'])}">{summary}</a>
-        {gallery.like_button(p['id']) if p.get('id') else ''}
-        {museum_html}
-        <div class="card-date">{pub_date}</div>
-    </div>
-    <div class="card-facts">{facts_html}</div>
+    <a class="card-link" href="{h(p['filename'])}"><span>{artist_name}</span> — <span>{title_name}</span></a>
     </article>""")
-    
+
     artist_count = defaultdict(int)
     museum_count = defaultdict(int)
     material_count = defaultdict(int)
@@ -664,6 +652,7 @@ def render_index(all_posts, visits=None):
   <div class="active-filter-chips" id="opa-active-filters" aria-label="Выбранные фильтры" hidden></div>
   <button type="button" id="opa-reset-inline" class="opa-reset-inline" onclick="resetAllFilters()" hidden>Сбросить фильтры</button>
 </div>
+{gallery.card_template()}
 <div class="grid" id="cards">{''.join(cards)}</div>
 <p class="no-results" id="no-results" hidden>Ничего не найдено. Попробуйте изменить запрос или <button type="button" class="linklike" onclick="resetAllFilters()">сбросить фильтры</button>.</p>
 <div id="gallery-pages" hidden>
@@ -689,12 +678,11 @@ def render_index(all_posts, visits=None):
 const ORDER = Array.from(document.querySelectorAll('#cards .card'));
 const POSTS_DATA = Object.create(null);
 const ALL_POSTS = ORDER.map(card => {{
-    const file = card.querySelector('.card-link').getAttribute('href');
+    const link = card.querySelector('.card-link');
+    const file = link.getAttribute('href');
     if (card.dataset.postId) POSTS_DATA[card.dataset.postId] = {{
-        file,
-        title: card.querySelector('.card-title a').textContent,
-        artist: card.querySelector('.card-artist a').textContent,
-        thumb: card.querySelector('.card-img img').getAttribute('src')
+        file, title: link.lastElementChild.textContent,
+        artist: link.firstElementChild.textContent, thumb: card.dataset.thumb || ''
     }};
     return file;
 }});
@@ -837,8 +825,8 @@ function showGallery() {{
 
 let activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked: false }};
 
-function resetAllFilters() {{
-    activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked: false }};
+function resetAllFilters(liked = false) {{
+    activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked }};
     const searchBox = document.getElementById('search');
     if (searchBox) searchBox.value = '';
     const searchClear = document.getElementById('opa-clear-search');
@@ -884,13 +872,15 @@ function setYearRange(from, to) {{
 
 // Порядок записей. Каталожные номера при этом не пересчитываются:
 // номер закреплён за работой и показывает её место в хронологии собрания.
-function sortCards(mode) {{
-    const grid = document.getElementById('cards');
-    if (!grid) return;
+const cardOrders = new Map([['new', ORDER]]);
+let sortedCards = ORDER;
+function orderFor(mode) {{
+    if (cardOrders.has(mode)) return cardOrders.get(mode);
     const cards = ORDER.slice();
-    const byText = (a, b, key) => (a.dataset[key] || '').localeCompare(b.dataset[key] || '', 'ru');
+    const collator = new Intl.Collator('ru');
+    const byText = (a, b, key) => collator.compare(a.dataset[key] || '', b.dataset[key] || '');
     const year = el => parseInt(el.dataset.cyear, 10) || 0;
-    if (mode !== 'new') cards.sort((a, b) => {{
+    cards.sort((a, b) => {{
         if (mode === 'curated') return (+a.dataset.pick || 999) - (+b.dataset.pick || 999);
         if (mode === 'cyear') return year(a) - year(b) || byText(a, b, 'artist');
         if (mode === 'cyear-desc') return year(b) - year(a) || byText(a, b, 'artist');
@@ -898,27 +888,49 @@ function sortCards(mode) {{
         if (mode === 'title') return byText(a, b, 'title');
         return 0;
     }});
-    const frag = document.createDocumentFragment();
-    cards.forEach(c => frag.appendChild(c));
-    grid.appendChild(frag);
-    if (window.homeGallery) homeGallery.paginate(true);
+    cardOrders.set(mode, cards);
+    return cards;
+}}
+
+function sortCards(mode) {{
+    const grid = document.getElementById('cards');
+    if (!grid) return;
+    const cards = orderFor(mode);
+    if (cards !== sortedCards) {{
+        // Оставляем на месте совпадающие карточки, остальные вставляем группами.
+        let next = grid.firstElementChild;
+        const batch = document.createDocumentFragment();
+        for (const card of cards) {{
+            if (card === next) {{
+                if (batch.firstChild) grid.insertBefore(batch, next);
+                next = next.nextElementSibling;
+            }} else batch.appendChild(card);
+        }}
+        if (batch.firstChild) grid.appendChild(batch);
+        sortedCards = cards;
+    }}
+    if (window.homeGallery) homeGallery.paginate(true, cards.filter(card => !card.hidden));
     try {{ localStorage.setItem('cardSort', mode); }} catch (e) {{}}
 }}
 
+// Данные карточек статичны до следующей загрузки страницы.
+const searchText = new WeakMap();
 function applyFilters() {{
     if (location.hash.startsWith('#topic-') && location.hash !== '#topic-' + activeFilters.topic) {{
         // После перехода из карточки обновление страницы должно сохранять новый выбор.
         const target = activeFilters.topic ? '#topic-' + activeFilters.topic : location.href.split('#')[0];
         try {{ history.replaceState(history.state, '', target); }} catch (e) {{}}
     }}
-    const cards = ORDER;
+    const matches = [];
     const likes = activeFilters.liked ? readLocalLikes() : null;
-    let visible = 0;
-    cards.forEach(card => {{
+    sortedCards.forEach(card => {{
         let show = true;
         if (activeFilters.search) {{
-            const blob = card.dataset.search || card.textContent.toLowerCase();
-            if (!blob.replaceAll('ё', 'е').includes(activeFilters.search)) show = false;
+            if (!searchText.has(card)) {{
+                const blob = card.dataset.search || card.textContent.toLowerCase();
+                searchText.set(card, blob.replaceAll('ё', 'е'));
+            }}
+            show = searchText.get(card).includes(activeFilters.search);
         }}
         if (show && (activeFilters.from !== null || activeFilters.to !== null)) {{
             const cy = parseInt(card.dataset.cyear, 10);
@@ -938,9 +950,10 @@ function applyFilters() {{
         }}
         if (show && activeFilters.topic) show = (card.dataset.topics || '').split(' ').includes(activeFilters.topic);
         if (show && likes) show = !!likes[card.dataset.postId];
-        card.hidden = !show;
-        if (show) visible++;
+        if (card.hidden !== !show) card.hidden = !show;
+        if (show) matches.push(card);
     }});
+    const visible = matches.length;
 
     const hasActive = !!(activeFilters.topic || activeFilters.liked || activeFilters.search || activeFilters.type ||
                          activeFilters.from !== null || activeFilters.to !== null);
@@ -966,7 +979,7 @@ function applyFilters() {{
             ? 'В избранном пока нет картин. Можно '
             : 'Ничего не найдено. Попробуйте изменить запрос или ';
     }}
-    if (window.homeGallery) homeGallery.paginate(true);
+    if (window.homeGallery) homeGallery.paginate(true, matches);
     document.dispatchEvent(new CustomEvent('opa:filters-changed'));
 }}
 

@@ -69,10 +69,23 @@ def card_data(post):
     if pid in _FEATURES:
         attrs["feature"] = _FEATURES.index(pid) + 1
     data = " ".join(f'data-{k}="{escape(str(v))}"' for k, v in attrs.items() if v)
-    summary = (f'<span class="tile-title">{escape(title)}</span>'
-               f'<span class="tile-credit"><span>{escape(artist)}</span>'
-               f'{(" · " + escape(date)) if date else ""}</span>')
-    return data, summary
+    return data, title, artist
+
+
+def card_template():
+    """Общая разметка для всех картин. Данные вставляются через textContent."""
+    return f"""<template id="card-template">
+      <a class="card-img"><img loading="lazy" decoding="async" alt=""></a>
+      <div class="card-body">
+        <div class="card-artist"><a class="card-link"></a></div>
+        <div class="card-title"><a class="opa-card-title-link"></a></div>
+        <a class="tile-link"><span class="tile-title"></span><span class="tile-credit"><span></span></span></a>
+        {like_button()}
+        <div class="card-museum"><a title="Все картины этого собрания"></a></div>
+        <div class="card-date"></div>
+      </div>
+      <div class="card-facts"></div>
+    </template>"""
 
 
 def topics():
@@ -106,7 +119,6 @@ def feature():
         <a class="daily-image"><img alt="" fetchpriority="high" decoding="async">
           <span class="daily-expand">{icon('expand')}</span>
         </a>
-        <figcaption><span class="daily-caption"></span></figcaption>
       </figure>
     </section>"""
 

@@ -749,6 +749,8 @@ AFISHA_JS = """<script>
     var original = (li.querySelector('.afisha-orig') || {}).textContent || '';
     var artists = li.dataset.artists;
     searchIndex.set(li, {
+      daysToStart: (day(li.dataset.start) - today) / 864e5,
+      daysToEnd: (day(li.dataset.end) - today) / 864e5,
       text: norm([event.title, original, event.venue, event.city, li.dataset.country,
                   li.dataset.search, note, artists].filter(Boolean).join(' ')),
       artist: norm([artists, event.title, note].join(' '))
@@ -810,16 +812,16 @@ AFISHA_JS = """<script>
         li.getAttribute('data-phase') === 'archive' && li.getAttribute('data-end').slice(0, 4) !== s.archiveYear) return false;
     var phase = li.getAttribute('data-phase');
     if (s.status === 'current' && (phase === 'archive' ||
-        (phase === 'soon' && (day(li.getAttribute('data-start')) - today) / 864e5 > __SOON__))) return false;
+        (phase === 'soon' && searchIndex.get(li).daysToStart > __SOON__))) return false;
     if (s.status === 'date') {
       // ISO-даты сравниваются без смены часового пояса, обе границы включены.
       if (s.date < li.dataset.start || s.date > li.dataset.end) return false;
     } else if (s.status !== 'all' && s.status !== 'current' && s.status !== 'favorites' && phase !== s.status) return false;
     if (s.status === 'favorites' && !favorites[favoriteId(li)]) return false;
     if (s.closing !== 'all' && phase !== 'running') return false;
-    if (s.closing !== 'all' && (day(li.getAttribute('data-end')) - today) / 864e5 > +s.closing) return false;
+    if (s.closing !== 'all' && searchIndex.get(li).daysToEnd > +s.closing) return false;
     if (s.opening !== 'all' && phase !== 'soon') return false;
-    if (s.opening !== 'all' && (day(li.getAttribute('data-start')) - today) / 864e5 > +s.opening) return false;
+    if (s.opening !== 'all' && searchIndex.get(li).daysToStart > +s.opening) return false;
     if (s.query && !s.terms.every(function (term) { return searchIndex.get(li).text.includes(term); })) return false;
     if (s.artist && !searchIndex.get(li).artist.includes(norm(s.artist))) return false;
     if (s.favoritesOnly && !favorites[favoriteId(li)]) return false;
@@ -850,7 +852,9 @@ AFISHA_JS = """<script>
         var n = counts[o.value] || 0;
         var label = o.getAttribute('data-label') + ' (' + n + ')';
         if (o.textContent !== label) o.textContent = label;
-        o.hidden = o.disabled = !n && o.value !== 'all' && o.value !== state[k];
+        var unavailable = !n && o.value !== 'all' && o.value !== state[k];
+        if (o.hidden !== unavailable) o.hidden = unavailable;
+        if (o.disabled !== unavailable) o.disabled = unavailable;
       });
     });
   }
@@ -972,7 +976,7 @@ AFISHA_JS = """<script>
     var shown = {running: 0, soon: 0, archive: 0};
     items.forEach(function (li) {
       var ok = fits(li, state);
-      li.hidden = !ok;
+      if (li.hidden !== !ok) li.hidden = !ok;
       if (ok) shown[li.getAttribute('data-phase')]++;
     });
     document.getElementById('afisha-running-box').hidden = !shown.running;
@@ -1003,7 +1007,7 @@ AFISHA_JS = """<script>
         sort: state.sort, favoritesOnly: state.favoritesOnly}));
     } catch (e) {}
     // Карта слушает это событие и показывает те же выставки, что и список.
-    page.dispatchEvent(new CustomEvent('afisha:shown'));
+    page.dispatchEvent(new CustomEvent('afisha:shown', {detail: {near: state.near}}));
   }
   regionBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1113,7 +1117,7 @@ AFISHA_JS = """<script>
       var best = null;
       items.forEach(function (li) {
         var current = li.getAttribute('data-phase') === 'running' ||
-          (li.getAttribute('data-phase') === 'soon' && (day(li.getAttribute('data-start')) - today) / 864e5 <= __SOON__);
+          (li.getAttribute('data-phase') === 'soon' && searchIndex.get(li).daysToStart <= __SOON__);
         if (current && li.hasAttribute('data-lat') &&
             (!best || +li.getAttribute('data-dist') < +best.getAttribute('data-dist'))) best = li;
       });
@@ -1206,16 +1210,23 @@ AFISHA_MAP_JS = """
   var el = document.getElementById('afisha-map'), page = document.getElementById('afisha');
   var wrap = document.getElementById('afisha-map-wrap'), toggle = document.getElementById('afisha-map-toggle');
   if (!el || !page || !window.L) { if (wrap) wrap.hidden = true; return; }
-  var map = L.map(el, {scrollWheelZoom: true, worldCopyJump: true}).setView([55.75, 37.62], 4);
-  OPA_MAP.attach(map, el);
-  var cluster = L.markerClusterGroup ? L.markerClusterGroup({
-    maxClusterRadius: 36, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
-    iconCreateFunction: function (c) {
-      return L.divIcon({className: 'afisha-cluster', html: '<span>' + c.getChildCount() + '</span>', iconSize: [30, 30]});
-    }
-  }) : L.layerGroup();
-  cluster.addTo(map);
-  var byId = {}, me = null;
+  var located = Array.from(page.querySelectorAll('.afisha-item[data-lat]'));
+  var map, cluster, byId = {}, me = null, near = null;
+  var lastRows = [], lastNear = null;
+  function initMap() {
+    map = L.map(el, {scrollWheelZoom: true, worldCopyJump: true}).setView([55.75, 37.62], 4);
+    OPA_MAP.attach(map, el);
+    cluster = L.markerClusterGroup ? L.markerClusterGroup({
+      maxClusterRadius: 36, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
+      iconCreateFunction: function (c) {
+        return L.divIcon({className: 'afisha-cluster', html: '<span>' + c.getChildCount() + '</span>', iconSize: [30, 30]});
+      }
+    }) : L.layerGroup();
+    cluster.addTo(map);
+    map.on('resize', resizePopups);
+    el.afishaMap = map;
+    el.afishaCluster = cluster;
+  }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   // Подсказка над меткой не шире промежутка между кнопками в верхних
   // углах (слева «+ / −», справа подложки), и при открытии карта
@@ -1228,13 +1239,34 @@ AFISHA_MAP_JS = """
             autoPanPaddingTopLeft: L.point(LEFT, 10), autoPanPaddingBottomRight: L.point(RIGHT, 10),
             className: 'afisha-popup'};
   }
-  function opened() { return !wrap || !toggle || wrap.classList.contains('open') || getComputedStyle(toggle).display === 'none'; }
+  function opened() { return !wrap || !toggle || wrap.classList.contains('open'); }
   function refresh() {
+    // Свёрнутой карте нужен только счётчик. При открытии берём актуальную выборку.
+    var rows = located.filter(function (li) { return !li.hidden; });
+    if (wrap) wrap.hidden = !rows.length;
+    if (toggle) toggle.querySelector('.visit-count').textContent = rows.length;
+    if (!opened()) return;
+    // Сортировка списка не меняет набор точек. Сохраняем масштаб и открытую подсказку.
+    if (map && rows.length) map.invalidateSize();
+    if (near === lastNear && rows.length === lastRows.length &&
+        rows.every(function (li, i) { return li === lastRows[i]; })) return;
+    lastRows = rows;
+    lastNear = near;
+    if (!rows.length) {
+      if (cluster) cluster.clearLayers();
+      byId = {};
+      return;
+    }
+    if (!map) initMap();
+    if (me && !near) { map.removeLayer(me); me = null; }
+    if (near && !me) {
+      me = L.circleMarker(near, {radius: 8, weight: 3, color: '#fff', fillColor: '#2563eb', fillOpacity: 1})
+        .bindTooltip('Вы здесь').addTo(map);
+    } else if (near) me.setLatLng(near);
     cluster.clearLayers();
     byId = {};
     var pts = [], markers = [], opts = popupOptions();
-    Array.prototype.forEach.call(page.querySelectorAll('.afisha-item[data-lat]'), function (li) {
-      if (li.hidden) return;
+    rows.forEach(function (li) {
       var ll = [+li.getAttribute('data-lat'), +li.getAttribute('data-lon')];
       var cls = li.classList.contains('now-last') ? ' afisha-dot-last' : li.classList.contains('now-soon') ? ' afisha-dot-soon' : '';
       var a = li.querySelector('.afisha-title a'), dist = li.querySelector('.afisha-dist');
@@ -1253,16 +1285,12 @@ AFISHA_MAP_JS = """
     });
     if (cluster.addLayers) cluster.addLayers(markers);
     else markers.forEach(function (m) { cluster.addLayer(m); });
-    if (wrap) wrap.hidden = !pts.length;
-    if (toggle) toggle.querySelector('.visit-count').textContent = pts.length;
-    if (!pts.length || !opened()) return;
-    map.invalidateSize();
     // Без анимации: переключили вкладку — карта сразу на месте, и щелчок
     // «на карте» не попадает на середину чужого перелёта.
     if (me) {
       // «Рядом со мной»: вы и три ближайшие выставки.
-      var near = pts.slice().sort(function (p, q) { return me.getLatLng().distanceTo(p) - me.getLatLng().distanceTo(q); }).slice(0, 3);
-      map.fitBounds(L.latLngBounds(near.concat([me.getLatLng()])).pad(0.25), {maxZoom: 13, animate: false});
+      var closest = pts.slice().sort(function (p, q) { return me.getLatLng().distanceTo(p) - me.getLatLng().distanceTo(q); }).slice(0, 3);
+      map.fitBounds(L.latLngBounds(closest.concat([me.getLatLng()])).pad(0.25), {maxZoom: 13, animate: false});
     } else if (pts.length === 1) map.setView(pts[0], 12, {animate: false});
     else map.fitBounds(L.latLngBounds(pts).pad(0.12), {maxZoom: 11, animate: false});
   }
@@ -1274,16 +1302,11 @@ AFISHA_MAP_JS = """
     if (on) refresh();
   }
   if (toggle) toggle.addEventListener('click', function () { open(!wrap.classList.contains('open')); });
-  page.addEventListener('afisha:shown', refresh);
-  page.addEventListener('afisha:near', function (e) {
-    if (me) { map.removeLayer(me); me = null; }
-    if (e.detail) {
-      me = L.circleMarker([e.detail.lat, e.detail.lon], {radius: 8, weight: 3, color: '#fff', fillColor: '#2563eb', fillOpacity: 1})
-        .bindTooltip('Вы здесь').addTo(map);
-    }
+  page.addEventListener('afisha:shown', function (e) {
+    if (e.detail) near = e.detail.near;
     refresh();
   });
-  map.on('resize', function () {
+  function resizePopups() {
     var o = popupOptions();
     Object.keys(byId).forEach(function (id) {
       var p = byId[id].getPopup();
@@ -1292,7 +1315,7 @@ AFISHA_MAP_JS = """
       p.options.minWidth = o.minWidth;
       if (p.isOpen()) p.update();
     });
-  });
+  }
   page.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.afisha-pin');
     if (!b) return;
@@ -1317,8 +1340,6 @@ AFISHA_MAP_JS = """
     }, 1200);
   });
   refresh();
-  el.afishaMap = map;   // для проверок
-  el.afishaCluster = cluster;
 })();
 """
 
