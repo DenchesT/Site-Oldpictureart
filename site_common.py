@@ -708,8 +708,9 @@ def head_common(title, description="", og_image="", canonical="", og_type="websi
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="feed.xml">
-<link rel="preload" as="font" type="font/woff2" href="fonts/old-standard-tt-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/pt-serif-cyrillic-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/pt-sans-cyrillic-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=pt1">
 <link rel="stylesheet" href="style.css?v={style_version()}">{extra}
 {THEME_BOOT}"""
 

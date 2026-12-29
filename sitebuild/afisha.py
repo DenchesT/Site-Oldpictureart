@@ -735,11 +735,12 @@ AFISHA_JS = """<script>
   var box = {area: document.getElementById('afisha-area-box'), country: document.getElementById('afisha-country-box')};
   var statusBtns = Array.prototype.slice.call(document.querySelectorAll('.afisha-status-switch button'));
   var q = document.getElementById('afisha-query'), artist = document.getElementById('afisha-artist');
+  var visitDate = document.getElementById('afisha-date');
   var closing = document.getElementById('afisha-closing'), opening = document.getElementById('afisha-opening');
   var sorter = document.getElementById('afisha-sort'), favoritesOnly = document.getElementById('afisha-only-favorites');
   var state = {reg: 'russia', area: 'all', country: 'all', epoch: 'all', venue: 'all',
                archiveYear: 'all', status: 'current', closing: 'all', opening: 'all', sort: 'default',
-               query: '', artist: '', favoritesOnly: false, near: null};
+               query: '', terms: [], artist: '', favoritesOnly: false, near: null, date: ''};
   var favorites = readAfishaFavorites();
   var searchIndex = new WeakMap();
   items.forEach(function (li) {
@@ -810,13 +811,16 @@ AFISHA_JS = """<script>
     var phase = li.getAttribute('data-phase');
     if (s.status === 'current' && (phase === 'archive' ||
         (phase === 'soon' && (day(li.getAttribute('data-start')) - today) / 864e5 > __SOON__))) return false;
-    if (s.status !== 'all' && s.status !== 'current' && s.status !== 'favorites' && phase !== s.status) return false;
+    if (s.status === 'date') {
+      // ISO-даты сравниваются без смены часового пояса, обе границы включены.
+      if (s.date < li.dataset.start || s.date > li.dataset.end) return false;
+    } else if (s.status !== 'all' && s.status !== 'current' && s.status !== 'favorites' && phase !== s.status) return false;
     if (s.status === 'favorites' && !favorites[favoriteId(li)]) return false;
     if (s.closing !== 'all' && phase !== 'running') return false;
     if (s.closing !== 'all' && (day(li.getAttribute('data-end')) - today) / 864e5 > +s.closing) return false;
     if (s.opening !== 'all' && phase !== 'soon') return false;
     if (s.opening !== 'all' && (day(li.getAttribute('data-start')) - today) / 864e5 > +s.opening) return false;
-    if (s.query && !searchIndex.get(li).text.includes(norm(s.query))) return false;
+    if (s.query && !s.terms.every(function (term) { return searchIndex.get(li).text.includes(term); })) return false;
     if (s.artist && !searchIndex.get(li).artist.includes(norm(s.artist))) return false;
     if (s.favoritesOnly && !favorites[favoriteId(li)]) return false;
     return true;
@@ -865,11 +869,15 @@ AFISHA_JS = """<script>
       var when = document.createElement('span');
       when.className = 'now-when';
       when.textContent = li.querySelector('.now-when').textContent.replace('последние дни — ', '');
-      r.appendChild(link);
+      var city = document.createElement('span');
+      city.className = 'afisha-week-city';
+      city.textContent = li.dataset.city;
+      r.appendChild(city);
       r.appendChild(when);
+      r.appendChild(link);
       weekList.appendChild(r);
     });
-    week.hidden = !rows.length;
+    week.hidden = !rows.length || state.status === 'date';
     var more = document.getElementById('afisha-week-more');
     if (more) {
       more.hidden = expanded || rows.length <= 3;
@@ -880,11 +888,13 @@ AFISHA_JS = """<script>
   if (weekMore) weekMore.addEventListener('click', function () {
     updateWeek(true);
   });
-  // Count, active filters and quick removal above the exhibition list.
+  var pluralRules = new Intl.PluralRules('ru');
   function updateAfishaSummary(shown) {
     var n = shown.running + shown.soon + shown.archive;
-    var suffix = n % 100 >= 11 && n % 100 <= 14 ? 'выставок' : n % 10 === 1 ? 'выставка' : n % 10 >= 2 && n % 10 <= 4 ? 'выставки' : 'выставок';
-    document.getElementById('afisha-results-count').textContent = 'Найдено ' + n + ' ' + suffix;
+    var form = pluralRules.select(n);
+    document.getElementById('afisha-results-count').textContent =
+      form === 'one' ? 'Найдена ' + n + ' выставка' :
+      form === 'few' ? 'Найдены ' + n + ' выставки' : 'Найдено ' + n + ' выставок';
     var favTotal = document.getElementById('afisha-fav-total');
     if (favTotal) {
       var count = items.filter(function (li) { return favorites[favoriteId(li)]; }).length;
@@ -898,7 +908,10 @@ AFISHA_JS = """<script>
       b.title = 'Снять условие ' + text;
       b.addEventListener('click', clear); chips.appendChild(b);
     }
-    if (state.reg === 'world') chip('Мир', function () { state.reg = 'russia'; show(); });
+    if (state.reg === 'world') chip('Мир', function () {
+      state.reg = 'russia'; state.venue = state.area = state.country = 'all'; show();
+    });
+    if (state.status === 'date') chip(human(day(state.date), false), function () { state.status = 'current'; show(); });
     var statusLabels = {running:'Идут', soon:'Скоро', archive:'Архив', favorites:'Избранное', all:'Все периоды'};
     if (statusLabels[state.status]) chip(statusLabels[state.status], function () { state.status = 'current'; state.favoritesOnly = false; state.archiveYear = 'all'; show(); });
     ['area','country','epoch','venue','archiveYear'].forEach(function (k) {
@@ -953,6 +966,9 @@ AFISHA_JS = """<script>
   }
   // OPA SINGLE-LEVEL MOBILE AFISHA — END
   function show(skipSort) {
+    if (state.status !== 'date') state.date = '';
+    if (visitDate.value !== state.date) visitDate.value = state.date;
+    state.terms = norm(state.query).split(/\\s+/);
     var shown = {running: 0, soon: 0, archive: 0};
     items.forEach(function (li) {
       var ok = fits(li, state);
@@ -982,7 +998,7 @@ AFISHA_JS = """<script>
       localStorage.setItem('afishaArea', state.area);
       localStorage.setItem('afishaCountry', state.country);
       localStorage.setItem('afishaEpoch', state.epoch);
-      localStorage.setItem('afishaFilters', JSON.stringify({status: state.status, venue: state.venue,
+      localStorage.setItem('afishaFilters', JSON.stringify({status: state.status === 'date' ? 'current' : state.status, venue: state.venue,
         archiveYear: state.archiveYear, closing: state.closing, opening: state.opening,
         sort: state.sort, favoritesOnly: state.favoritesOnly}));
     } catch (e) {}
@@ -1011,6 +1027,14 @@ AFISHA_JS = """<script>
       if (state.status === 'soon') state.closing = 'all';
       show();
     });
+  });
+  visitDate.addEventListener('change', function () {
+    if (!visitDate.validity.valid) return;
+    state.date = visitDate.value;
+    state.status = state.date ? 'date' : 'current';
+    state.closing = state.opening = state.archiveYear = 'all';
+    state.favoritesOnly = false;
+    show();
   });
   [closing, opening, sorter].forEach(function (el) {
     el.addEventListener('change', function () {
@@ -1382,7 +1406,7 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
 <header class="artist-head">
   <p class="eyebrow">Афиша</p>
   <h1>Выставки</h1>
-  <p class="idx-lede afisha-lede">Актуальные и предстоящие выставки в музеях России и мира. Завершившиеся события сохраняются в архиве.</p>
+  <p class="idx-lede afisha-lede">Выберите дату, чтобы увидеть выставки, которые идут в этот день. Часы работы и выходные уточняйте в музее.</p>
   <div class="afisha-top-line">
     <div class="view-switch afisha-switch" role="group" aria-label="География выставок">
       <button type="button" data-region="russia" aria-pressed="true">Россия <span class="visit-count">{n_ru}</span></button>
@@ -1401,6 +1425,10 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
     <label class="afisha-select afisha-search-label opa-afisha-unified-search">
       <span>Поиск выставок</span>
       <input id="afisha-query" type="search" placeholder="Выставка, художник, музей, город…" autocomplete="off">
+    </label>
+    <label class="afisha-select afisha-date-label">
+      <span>Дата посещения</span>
+      <input id="afisha-date" type="date" min="1000-01-01" max="9999-12-31">
     </label>
     <button type="button" id="afisha-mobile-filter-toggle" class="opa-afisha-mobile-toggle" aria-expanded="false" aria-controls="afisha-primary-filters afisha-filter-actions">Фильтры</button>
     <div class="afisha-primary-filters" id="afisha-primary-filters">

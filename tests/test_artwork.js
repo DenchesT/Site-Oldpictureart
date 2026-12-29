@@ -36,6 +36,11 @@ const artwork = id => pathToFileURL(path.resolve(__dirname, '../docs',
     await page.focus('#work-height');
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.textContent('.scale-controls output'), '171 см');
+    await page.reload();
+    await page.click('[aria-controls="work-scale"]');
+    assert.equal(await page.inputValue('#work-height'), '171');
+    assert.equal(await page.textContent('.scale-controls output'), '171 см');
+    assert.match(await page.getAttribute('.work-scale svg', 'aria-label'), /171 см$/);
     await page.focus('[aria-controls="work-scale"]');
     await page.keyboard.press('End');
     assert.equal(page.url(), artwork(661));

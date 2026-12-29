@@ -113,6 +113,13 @@ const state = page => page.evaluate(() => {
   }
   await page.click('.afisha-status-switch [data-status="current"]');
 
+  const endDate = await page.locator('#afisha-running .afisha-item:not([hidden])').first().getAttribute('data-end');
+  await page.fill('#afisha-date', endDate);
+  const onDate = await page.$$eval('.afisha-item', (rows, date) => rows.every(li =>
+    !li.hidden === (li.dataset.region === 'russia' && li.dataset.start <= date && date <= li.dataset.end)), endDate);
+  ok('дата посещения включает последний день выставки', onDate);
+  await page.click('#afisha-reset');
+  ok('сброс очищает дату', (await page.inputValue('#afisha-date')) === '');
   const first = await page.$eval('#afisha-running .afisha-item:not([hidden])', li => ({
     id: li.id, title: li.querySelector('.afisha-title a').textContent.trim(),
     venue: li.querySelector('.afisha-place').textContent.split(' · ')[0]
@@ -132,6 +139,7 @@ const state = page => page.evaluate(() => {
   await page.click('.afisha-status-switch [data-status="favorites"]');
   const liked = await page.$$eval('.afisha-item:not([hidden])', xs => xs.map(x => x.id));
   ok('избранное оставляет отмеченную выставку', liked.length === 1 && liked[0] === first.id, liked.join(', '));
+  ok('счётчик согласуется с одной выставкой', await page.textContent('#afisha-results-count') === 'Найдена 1 выставка');
   await page.reload();
   await page.waitForTimeout(200);
   ok('избранное сохраняется после перезагрузки', await page.$eval('#' + first.id + ' .afisha-favorite', b => b.getAttribute('aria-pressed') === 'true'));

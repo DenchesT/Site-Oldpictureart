@@ -458,8 +458,10 @@ ok("в нём и Россия, и мир", any(af.region(x) == "russia" for x in
 ok("все ссылки — https", all(x["url"].startswith("https://") for x in items),
    ", ".join(x["title"] for x in items if not x["url"].startswith("https://")))
 ok("якоря не повторяются", len({x["id"] for x in items}) == len(items))
-ok("заметки короткие — в одну-две строки", all(len(x.get("note", "")) <= 140 for x in items),
-   ", ".join(x["title"] for x in items if len(x.get("note", "")) > 140))
+long_note = "Описание выставки. " * 100 + "Последняя строка."
+long_item = item("Выставка", note=long_note)
+long_item["id"] = af.afisha_id(long_item)
+ok("длинная заметка отображается целиком", long_note in af.afisha_item(long_item, ()))
 ok("выставки не длиннее двух лет (опечатка в годе?)",
    all((date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days < 730 for x in items),
    ", ".join(x["title"] for x in items if (date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days >= 730))

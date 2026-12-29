@@ -138,8 +138,15 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
       body: getComputedStyle(document.body).fontFamily,
       data: getComputedStyle(document.querySelector('.card-no')).fontFamily,
     }));
-    ok('текст набран Old Standard TT', /Old Standard TT/.test(ff.body), ff.body.slice(0, 40));
-    ok('данные набраны IBM Plex Mono', /IBM Plex Mono/.test(ff.data), ff.data.slice(0, 40));
+    ok('текст набран PT Serif', /PT Serif/.test(ff.body), ff.body.slice(0, 40));
+    ok('данные набраны PT Sans', /PT Sans/.test(ff.data), ff.data.slice(0, 40));
+    for (const family of ['PT Serif', 'PT Sans']) {
+      const loaded = await page.evaluate(async name => {
+        const faces = await document.fonts.load('16px "' + name + '"', 'Выставки');
+        return faces.length > 0 && faces.every(face => face.status === 'loaded');
+      }, family);
+      ok(family + ' загружается с кириллицей', loaded);
+    }
     await ctx.close();
   }
 

@@ -211,8 +211,8 @@ def validate(names, data):
                 errors.append(where + ' — ' + ', '.join(issues))
                 continue
             note = item.get('note', '')
-            if not isinstance(note, str) or len(note) > 140:
-                errors.append(f"{where} — {item['title']}: заметка должна быть строкой до 140 символов")
+            if not isinstance(note, str):
+                errors.append(f"{where} — {item['title']}: заметка должна быть строкой")
             if not valid_url(item['url']):
                 errors.append(where + ' — ошибка в URL')
             key = afisha_id(item)
@@ -324,7 +324,7 @@ def publish():
         if any(not publishable(p.decode()) for p in paths.split(b'\0') if p):
             raise RuntimeError('В изменениях есть приватные или временные файлы.')
         git('--literal-pathspecs', 'add', '-A', '--pathspec-from-file=-', '--pathspec-file-nul', data=paths)
-        subprocess.run(['git', 'diff', '--cached', '--check'], check=True)
+        subprocess.run(['git', '--no-pager', 'diff', '--cached', '--check'], check=True)
         tree = git('write-tree').decode().strip()
         errors = validate(*snapshot(tree))
         if errors:

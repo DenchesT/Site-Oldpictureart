@@ -108,6 +108,19 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), status)
         self.assertEqual(self.git("rev-parse", "HEAD").strip().decode(), tip)
 
+    def test_long_exhibition_notes_in_both_catalogs(self):
+        files, data = preflight.working()
+        names = ('afisha.json', 'afisha_archive.json')
+        catalogs = [json.loads(data[name]) for name in names]
+        old_stamp = preflight.catalog_stamp(*catalogs).encode()
+        for name, catalog in zip(names, catalogs):
+            catalog['exhibitions'][0]['note'] = 'Подробное описание выставки. ' * 100
+            data[name] = json.dumps(catalog).encode()
+        stamp = preflight.catalog_stamp(*catalogs).encode()
+        for page in ('docs/afisha.html', 'docs/passport.html'):
+            data[page] = data[page].replace(old_stamp, stamp)
+        self.assertEqual(preflight.validate(files, data), [])
+
     def test_catalog_guards_use_snapshot_data(self):
         files, data = preflight.working()
         self.assertEqual(preflight.validate(files, data), [])
@@ -123,10 +136,10 @@ class PreflightTests(unittest.TestCase):
         broken['museum_overrides.json'] = changed('museum_overrides.json', lambda d: d.pop(name))
         broken['museum_coordinates.json'] = changed('museum_coordinates.json',
             lambda d: d.update({name: dict(precision='approx', lat=41.65, lon=-83.53)}))
-        broken['afisha.json'] = changed('afisha.json', lambda d: d['exhibitions'][0].update(note='я' * 141))
+        broken['afisha.json'] = changed('afisha.json', lambda d: d['exhibitions'][0].update(note=123))
         errors = preflight.validate(files, broken)
         for msg in ('годы жизни: Эмиль Чех', 'школа для квиза: Эмиль Чех', 'адрес и сайт: ' + name,
-                    'метка приблизительная', '140 символов'):
+                    'метка приблизительная', 'заметка должна быть строкой'):
             self.assertTrue(any(msg in e for e in errors), errors)
         self.assertEqual(preflight.validate(files, data), [])
 

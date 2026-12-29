@@ -56,7 +56,8 @@
     const height = Number(scale.dataset.height);
     const artTop = Math.max(height, 145 + height / 2);
     const label = svg.getAttribute('aria-label');
-    range.addEventListener('input', () => {
+    const heightKey = 'opa.viewerHeightCm';
+    function renderHeight() {
       const cm = range.valueAsNumber;
       const top = Math.max(cm, artTop) + 10;
       human.setAttribute('transform', 'translate(43 0) scale(' + cm / 170 + ')');
@@ -65,6 +66,24 @@
       svg.setAttribute('aria-label', label.replace(/170 см$/, cm + ' см'));
       output.value = cm + ' см';
       range.setAttribute('aria-valuetext', output.value);
+    }
+    function restoreHeight() {
+      try {
+        const saved = Number(localStorage.getItem(heightKey));
+        if (Number.isInteger(saved) && saved >= +range.min && saved <= +range.max) {
+          range.valueAsNumber = saved;
+        }
+      } catch { /* Хранилище может быть отключено. */ }
+      renderHeight();
+    }
+    range.addEventListener('input', () => {
+      renderHeight();
+      try { localStorage.setItem(heightKey, range.value); } catch { /* Только на этой странице. */ }
+    });
+    restoreHeight();
+    window.addEventListener('pageshow', restoreHeight);
+    window.addEventListener('storage', event => {
+      if (event.key === heightKey) restoreHeight();
     });
   }
 

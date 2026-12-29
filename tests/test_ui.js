@@ -19,7 +19,7 @@ const LAUNCH = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PA
       const st = await p.evaluate(i=>{const e=document.getElementById(i);const c=getComputedStyle(e);
         return {ap:c.appearance, ff:c.fontFamily.split(',')[0], br:c.borderRadius, bi:c.backgroundImage.slice(0,20)};}, id);
       ok(`${theme}: #${id} не системный`, st.ap==='none', st.ap);
-      ok(`${theme}: #${id} моноширинный`, /IBM Plex Mono/.test(st.ff), st.ff);
+      ok(`${theme}: #${id} набран PT Sans`, /PT Sans/.test(st.ff), st.ff);
       ok(`${theme}: #${id} с прямыми углами`, st.br==='2px', st.br);
       ok(`${theme}: #${id} со своим шевроном`, st.bi.startsWith('url('), st.bi);
     }

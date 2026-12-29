@@ -106,7 +106,7 @@ def feature():
         <a class="daily-image"><img alt="" fetchpriority="high" decoding="async">
           <span class="daily-expand">{icon('expand')}</span>
         </a>
-        <figcaption><span class="daily-caption"></span>{pager('Листать картины')}</figcaption>
+        <figcaption><span class="daily-caption"></span></figcaption>
       </figure>
     </section>"""
 

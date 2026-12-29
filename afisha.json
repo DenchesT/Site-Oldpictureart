@@ -1,6 +1,6 @@
 {
   "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "exhibitions": [
     {
       "title": "Айвазовский",
@@ -1196,7 +1196,7 @@
       "city": "Санкт-Петербург",
       "country": "Россия",
       "start": "2026-10-14",
-      "end": "2026-12-27",
+      "end": "2027-12-27",
       "url": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026",
       "note": "Выставка одной картины: «Пейзаж с Полифемом» (1649), купленный для Эрмитажа в 1772 году, после реставрации",
       "tags": [
@@ -1289,7 +1289,7 @@
       "lon": 30.34226,
       "country": "Россия",
       "start": "2026-10-02",
-      "end": "2026-12-31",
+      "end": "2027-03-14",
       "url": "https://kgallery.ru/serov-korovin",
       "note": "Портреты, пейзажи и театральная графика Серова и Коровина и их учителей — из ГРМ, Музея театра, частных собраний",
       "tags": [
@@ -2875,7 +2875,7 @@
       "city": "Волгоград",
       "country": "Россия",
       "start": "2026-11-26",
-      "end": "2027-04-08",
+      "end": "2027-04-18",
       "url": "https://rusmuseum.ru/exhibitions/traveling-expo/priglashenie-k-obedu-2026/",
       "note": "44 работы из Русского музея и музея Машкова: натюрморты, жанровая живопись и скульптура XIX — первой трети XX века.",
       "tags": [
@@ -3095,6 +3095,564 @@
       "lat": 47.2254793,
       "lon": 39.7234672,
       "coordinates_source": "https://www.openstreetmap.org/node/12393073384"
+    },
+    {
+      "title": "Русский стиль",
+      "venue": "Третьяковская галерея, корпус на Кадашёвской набережной",
+      "city": "Москва",
+      "country": "Россия",
+      "start": "2026-12-15",
+      "end": "2027-06-27",
+      "url": "https://www.tretyakovgallery.ru/exhibitions/o/russkiy-stil/",
+      "note": "Более 200 произведений живописи, графики, скульптуры и декоративно-прикладного искусства конца XIX — начала XX века: Васнецов, Врубель, Рерих, Гончарова, Абрамцево и Талашкино",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "museum": "Государственная Третьяковская галерея, Москва",
+      "address": "Кадашёвская набережная, 12, Москва"
+    },
+    {
+      "venue": "Национальная галерея искусства, Западное здание",
+      "city": "Вашингтон",
+      "country": "США",
+      "title": "Лица славы. Рождение знаменитости в Европе, 1750–1800",
+      "title_orig": "Faces of Fame: Inventing Celebrity in Europe, 1750–1800",
+      "start": "2027-10-02",
+      "end": "2028-01-02",
+      "url": "https://www.nga.gov/exhibitions/faces-fame",
+      "note": "Портреты европейских знаменитостей XVIII века от Бенджамина Франклина до Марии-Антуанетты; проект Национальной галереи искусства и музея Гетти.",
+      "tags": [
+        "old"
+      ],
+      "address": "6th Street and Constitution Avenue NW, Washington, DC",
+      "address_source": "https://www.nga.gov/visit",
+      "lat": 38.8913116,
+      "lon": -77.0199045,
+      "coordinates_source": "https://www.openstreetmap.org/way/66418944"
+    },
+    {
+      "venue": "Национальная галерея искусства, Западное здание",
+      "city": "Вашингтон",
+      "country": "США",
+      "title": "Разбитое. Сила фрагмента в скульптуре",
+      "title_orig": "Broken: The Power of the Fragment in Sculpture",
+      "start": "2027-03-13",
+      "end": "2027-06-27",
+      "url": "https://www.nga.gov/exhibitions/broken",
+      "note": "Около 75 скульптур от 2500 г. до н. э. до наших дней из более чем 50 собраний; многие впервые показаны в США.",
+      "tags": [
+        "old"
+      ],
+      "address": "6th Street and Constitution Avenue NW, Washington, DC",
+      "address_source": "https://www.nga.gov/visit",
+      "lat": 38.8913116,
+      "lon": -77.0199045,
+      "coordinates_source": "https://www.openstreetmap.org/way/66418944"
+    },
+    {
+      "title": "Император Александр III. Державный покровитель наук и искусств",
+      "venue": "Русский музей, Михайловский замок",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-25",
+      "end": "2027-05-17",
+      "url": "https://rusmuseum.ru/exhibitions/coming/imperator-aleksandr-iii-derzhavnyy-pokrovitel-nauk-i-iskusstv/",
+      "note": "Около 1000 экспонатов из более 50 музеев, архивов и библиотек, среди них картины Крамского, Владимира Маковского, Поленова и Френца",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "museum": "Государственный Русский музей, Санкт-Петербург",
+      "address": "Садовая улица, 2, Санкт-Петербург",
+      "address_source": "https://rusmuseum.ru/exhibitions/coming/ivan-bilibin-k-150-letiyu-so-dnya-rozhdeniya-/",
+      "lat": 59.9403826,
+      "lon": 30.3385382,
+      "coordinates_source": "https://www.openstreetmap.org/relation/238571"
+    },
+    {
+      "title": "Николай Рерих. На пути к вечности",
+      "venue": "Вологодская областная картинная галерея, главное здание",
+      "city": "Вологда",
+      "country": "Россия",
+      "start": "2026-12-11",
+      "end": "2027-03-07",
+      "url": "https://vologda-gallery.ru/exhibition_cat/vystavka-nikolaj-rerih-iz-sobranija-gosudarstvennogo-russkogo-muzeja/",
+      "note": "44 произведения из Русского музея: русские города 1903–1904 годов, театральные эскизы, символические полотна 1910-х, Гималаи и работы военных лет",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address": "Улица Мира, 34, Вологда",
+      "address_source": "https://afisha.cultinfo.ru/1926-vystavka-nikolaj-rerih-na-puti-k-vecnosti-iz-sobrania-gosudarstvennogo-russkogo-muzea"
+    },
+    {
+      "title": "Дмитрий Цаплин. Триумф и забвение",
+      "venue": "Третьяковская галерея, корпус на Кадашёвской набережной",
+      "city": "Москва",
+      "country": "Россия",
+      "start": "2026-12-04",
+      "end": "2027-05-30",
+      "url": "https://www.tretyakovgallery.ru/exhibitions/o/dmitriy-tsaplin-triumf-i-zabvenie/",
+      "note": "Первая за столетие ретроспектива скульптора на родине: «Лев идущий», «Рыба», «Мать» и другие работы, главным образом 1920–1930-х годов",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "museum": "Государственная Третьяковская галерея, Москва",
+      "address": "Кадашёвская набережная, 12, Москва",
+      "address_source": "https://www.tretyakovgallery.ru/exhibitions/o/dmitriy-tsaplin-triumf-i-zabvenie/"
+    },
+    {
+      "title": "Вокруг Исаакиевской площади. Рисунки и акварели Николая Тырсы",
+      "venue": "Новая Третьяковка",
+      "city": "Москва",
+      "country": "Россия",
+      "start": "2026-11-18",
+      "end": "2027-03-28",
+      "url": "https://www.tretyakovgallery.ru/exhibitions/o/vokrug-isaakievskoy-ploshchadi-risunki-i-akvareli-nikolaya-tyrsy/",
+      "note": "Графика мастера ленинградской пейзажной школы 1920–1930-х годов: виды Мойки, Кобрино, портрет Анны Ахматовой",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "museum": "Государственная Третьяковская галерея, Москва",
+      "address": "Крымский Вал, 10, Москва",
+      "address_source": "https://www.tretyakovgallery.ru/exhibitions/o/vokrug-isaakievskoy-ploshchadi-risunki-i-akvareli-nikolaya-tyrsy/"
+    },
+    {
+      "title": "Эффект Оперы Зимина",
+      "venue": "Нижегородский государственный художественный музей, Пакгаузы",
+      "city": "Нижний Новгород",
+      "country": "Россия",
+      "start": "2026-12-18",
+      "end": "2027-02-14",
+      "url": "https://artmuseumnn.ru/vystavki/4972/",
+      "note": "Более 600 экспонатов, в основном из Бахрушинского музея: эскизы Поленова, Коровина, Рериха, Билибина, Судейкина, костюмы и эскиз «Принцессы Грёзы» Врубеля",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address": "Стрелка, 21, лит. И, Нижний Новгород",
+      "address_source": "https://artmuseumnn.ru/vystavki/4972/"
+    },
+    {
+      "title": "Позлачённый Ковчег. Религиозное искусство",
+      "venue": "Рязанский художественный музей имени И. П. Пожалостина",
+      "city": "Рязань",
+      "country": "Россия",
+      "start": "2026-11-12",
+      "end": "2027-01-17",
+      "url": "https://artmuseum62.ru/exhibitions/pozlacennyi-kovceg-religioznoe-iskusstvo",
+      "note": "Более двадцати произведений: иконы и драгоценные оклады XVIII–XIX веков, церковная утварь и графика; впервые показана «Богоматерь Тихвинская»",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ],
+      "address": "Улица Свободы, 57, Рязань",
+      "address_source": "https://artmuseum62.ru/exhibitions/pozlacennyi-kovceg-religioznoe-iskusstvo"
+    },
+    {
+      "title": "Левитан в гостях у Левитана. Из коллекции Ярославского художественного музея",
+      "venue": "Плёсский музей-заповедник, Музей пейзажа",
+      "city": "Плёс",
+      "country": "Россия",
+      "start": "2026-12-18",
+      "end": "2027-04-18",
+      "url": "https://ples-museum.ru/vystavki/proekt-levitan-v-gostyakh-u-levitana-iz-kollektsii-yaroslavskogo-khudozhestvennogo-muzeya/",
+      "note": "Три этюда Исаака Левитана: «Дорога в лесу. Осень», «Альпы. Монблан» и «Крымский пейзаж», 1880–1890-е годы",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Улица Луначарского, 20, Плёс",
+      "address_source": "https://ples-museum.ru/vystavki/proekt-levitan-v-gostyakh-u-levitana-iz-kollektsii-yaroslavskogo-khudozhestvennogo-muzeya/"
+    },
+    {
+      "title": "Выставка одной картины. Пётр Соколов. Тройка зимой",
+      "venue": "Калужский музей изобразительных искусств",
+      "city": "Калуга",
+      "country": "Россия",
+      "start": "2026-12-16",
+      "end": "2027-01-19",
+      "url": "https://kmii.ru/events/vystavka-odnoy-kartiny-petra-sokolova-troyka-zimoy",
+      "note": "Одна картина Петра Петровича Соколова (1821–1899), к 205-летию художника",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Улица Ленина, 104, Калуга",
+      "address_source": "https://kmii.ru/events/vystavka-odnoy-kartiny-petra-sokolova-troyka-zimoy"
+    },
+    {
+      "title": "Выставка одной картины. Фирс Журавлёв. У знахарки",
+      "venue": "Калужский музей изобразительных искусств",
+      "city": "Калуга",
+      "country": "Россия",
+      "start": "2026-12-30",
+      "end": "2027-02-02",
+      "url": "https://kmii.ru/events/vystavka-odnoy-kartiny-firsa-zhuravleva-u-znakharki",
+      "note": "Одна картина мастера жанровой живописи Фирса Журавлёва (1836–1901), к 190-летию художника",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Улица Ленина, 104, Калуга",
+      "address_source": "https://kmii.ru/events/vystavka-odnoy-kartiny-firsa-zhuravleva-u-znakharki"
+    },
+    {
+      "title": "Николай Хохряков: от графики к живописи",
+      "venue": "Дом-музей художника Н. Н. Хохрякова",
+      "city": "Киров",
+      "country": "Россия",
+      "start": "2026-11-14",
+      "end": "2027-02-27",
+      "url": "https://kirov-artmuzeum.ru/museum/afisha/vyistavki/",
+      "note": "Около 40 произведений Хохрякова, а также листы Аполлинария Васнецова и Ивана Шишкина",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Копанский переулок, 4, Киров",
+      "address_source": "https://kirov-artmuzeum.ru/museum/afisha/vyistavki/"
+    },
+    {
+      "title": "Под знаком золотой лилии. Избранные произведения французского эстампа XVII–XVIII веков",
+      "venue": "Ирбитский государственный музей изобразительных искусств, Музей гравюры и рисунка",
+      "city": "Ирбит",
+      "country": "Россия",
+      "start": "2026-12-10",
+      "end": "2027-02-28",
+      "url": "https://irbitgmii.ru/golden_lily",
+      "note": "Французская гравюра XVII–XVIII веков: Жак Калло, Клод Лоррен, Израэль Сильвестр и другие мастера",
+      "tags": [
+        "old"
+      ],
+      "address": "Улица Карла Маркса, 47, Ирбит",
+      "address_source": "https://irbitgmii.ru/golden_lily"
+    },
+    {
+      "title": "Нико Пиросмани",
+      "venue": "Костромской музей-заповедник, Художественный музей",
+      "city": "Кострома",
+      "country": "Россия",
+      "start": "2026-12-02",
+      "end": "2027-01-31",
+      "url": "https://kosmuseum.ru/locations/kostroma/khudozhestvenny-musey/niko-pirosmani",
+      "note": "19 живописных работ грузинского художника-самоучки",
+      "tags": [
+        "modern"
+      ],
+      "address": "Проспект Мира, 5, Кострома",
+      "address_source": "https://kosmuseum.ru/locations/kostroma/khudozhestvenny-musey/niko-pirosmani"
+    },
+    {
+      "title": "На чужих берегах. Художники русского зарубежья",
+      "venue": "Воронежский областной художественный музей имени И. Н. Крамского",
+      "city": "Воронеж",
+      "country": "Россия",
+      "start": "2026-10-06",
+      "end": "2027-03-08",
+      "url": "https://mkram.ru/ru/2026/10/16/na-chuzhih-beregah-hudozhniki-russkogo-zarubezhya-0/",
+      "note": "12 произведений 11 художников-эмигрантов, среди них Малявин, Тархов, Исупов и Маревна",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address": "Проспект Революции, 18, Воронеж",
+      "address_source": "https://mkram.ru/ru/2026/10/16/na-chuzhih-beregah-hudozhniki-russkogo-zarubezhya-0/"
+    },
+    {
+      "title": "Художественная коллекция рода Паренаго",
+      "venue": "Воронежский областной художественный музей имени И. Н. Крамского",
+      "city": "Воронеж",
+      "country": "Россия",
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "url": "https://mkram.ru/ru/2026/11/26/iz-serii-otkryvaya-fondy-hudozhestvennaya-kollektsiya-roda-parenago-0/",
+      "note": "Предметы из художественной и книжной коллекции воронежского дворянского рода конца XIX – начала XX века",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Проспект Революции, 18, Воронеж",
+      "address_source": "https://mkram.ru/ru/2026/11/26/iz-serii-otkryvaya-fondy-hudozhestvennaya-kollektsiya-roda-parenago-0/"
+    },
+    {
+      "title": "Музей и антиквар",
+      "venue": "Государственный художественный музей Алтайского края",
+      "city": "Барнаул",
+      "country": "Россия",
+      "start": "2026-02-19",
+      "end": "2027-01-10",
+      "url": "https://ghmak.ru/exhibitions/4565-annotatsiya-vystavki-pravoslavnogo-iskusstva-muzej-i-antikvar-pamyati-barnaulskogo-antikvara-sergeya-moskvina-19-fevralya-2026-goda-10-yanvarya-2027-goda",
+      "note": "11 предметов православного искусства: невьянские и медные иконы, Евангелие XVI века",
+      "tags": [
+        "russian",
+        "old",
+        "xix"
+      ],
+      "address": "Улица Максима Горького, 16, Барнаул",
+      "address_source": "https://ghmak.ru/o-muzee"
+    },
+    {
+      "title": "Азбука шедевра 2.0. География искусства большой страны",
+      "venue": "Музей «Новый Иерусалим»",
+      "city": "Истра",
+      "country": "Россия",
+      "start": "2026-12-17",
+      "end": "2027-05-30",
+      "url": "https://njerusalem.ru/vystavki-i-ekspozicii/exhibit/azbuka-shedevra-2-0-geografiya-iskusstva-bolshoy-strany/",
+      "note": "Около 200 экспонатов из 38 музеев, среди авторов Айвазовский, Куинджи, Серов и Кандинский",
+      "tags": [
+        "russian",
+        "xix",
+        "modern"
+      ],
+      "address": "Улица Ново-Иерусалимская набережная, 1, Истра",
+      "address_source": "https://njerusalem.ru/vystavki-i-ekspozicii/exhibit/fedoskino-gde-zhivet-dusha/"
+    },
+    {
+      "title": "Народы России в фарфоре",
+      "venue": "Рыбинский музей-заповедник, Мучной гостиный двор",
+      "city": "Рыбинск",
+      "country": "Россия",
+      "start": "2026-10-30",
+      "end": "2027-03-31",
+      "url": "https://rybmuseum.ru/vystavka-narody-rossii-v-farfore.html",
+      "note": "Более 50 фарфоровых фигур завода Гарднера; музей указывает окончание «до конца марта»",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Волжская набережная, 77–93, Рыбинск",
+      "address_source": "https://rybmuseum.ru/vystavka-narody-rossii-v-farfore.html"
+    },
+    {
+      "title": "Искусство Востока",
+      "venue": "Белгородский государственный художественный музей",
+      "city": "Белгород",
+      "country": "Россия",
+      "start": "2026-11-13",
+      "end": "2027-01-20",
+      "url": "https://belghm.ru/vystavki-i-sobytiya/vystavki/vystavka-iskusstvo-vostoka-iz-sobr/",
+      "note": "Около 40 экспонатов XVIII–XX веков: гравюры Хиросигэ, Тоёкуни и Хокусая, свитки и кимоно",
+      "tags": [
+        "east"
+      ],
+      "address": "Улица Победы, 77, Белгород",
+      "address_source": "https://belghm.ru/vystavki-i-sobytiya/vystavki/vystavka-iskusstvo-vostoka-iz-sobr/"
+    },
+    {
+      "title": "История Карамзина. Времена и люди",
+      "venue": "Ульяновский областной художественный музей",
+      "city": "Ульяновск",
+      "country": "Россия",
+      "start": "2026-12-12",
+      "end": "2027-02-07",
+      "url": "https://uohm.art/2026/12/03/%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d1%8f-%d0%ba%d0%b0%d1%80%d0%b0%d0%bc%d0%b7%d0%b8%d0%bd%d0%b0-%d0%b2%d1%80%d0%b5%d0%bc%d0%b5%d0%bd%d0%b0-%d0%b8-%d0%bb%d1%8e%d0%b4%d0%b8/",
+      "note": "Портреты и исторические картины XVIII–XIX веков, частично работы XX века",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Бульвар Новый Венец, 3/4, Ульяновск",
+      "address_source": "https://uohm.art/2026/12/03/%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d1%8f-%d0%ba%d0%b0%d1%80%d0%b0%d0%bc%d0%b7%d0%b8%d0%bd%d0%b0-%d0%b2%d1%80%d0%b5%d0%bc%d0%b5%d0%bd%d0%b0-%d0%b8-%d0%bb%d1%8e%d0%b4%d0%b8/"
+    },
+    {
+      "title": "«Не весь умру…» К 240-летию со дня рождения Огюста Монферрана",
+      "venue": "Музей Академии художеств",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-12-12",
+      "end": "2027-03-28",
+      "url": "https://artsacademymuseum.org/exhibition/ne-ves-umru-k-240-letiiu-so-dnya-rozhdeni/",
+      "note": "292 экспоната: живопись, графика, скульптура, прикладное искусство и архитектурные модели",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Университетская набережная, 17, Санкт-Петербург",
+      "address_source": "https://artsacademymuseum.org/posetitelyam/contacts/"
+    },
+    {
+      "title": "Если выпало в Империи родиться…",
+      "venue": "Тульский музей изобразительных искусств",
+      "city": "Тула",
+      "country": "Россия",
+      "start": "2026-12-11",
+      "end": "2027-02-21",
+      "url": "https://museum-tula.ru/muzei/tmii/afisha/",
+      "note": "Живопись XVIII–XIX веков из Тверской картинной галереи: Рокотов, Боровиковский, Григорий Сорока",
+      "tags": [
+        "russian",
+        "old",
+        "xix"
+      ],
+      "address": "Улица Фридриха Энгельса, 64, Тула",
+      "address_source": "https://museum-tula.ru/muzei/tmii/"
+    },
+    {
+      "title": "Пармиджанино. Новый Рафаэль",
+      "venue": "Альбертина",
+      "city": "Вена",
+      "country": "Австрия",
+      "start": "2027-03-12",
+      "end": "2027-06-20",
+      "url": "https://albertina.at/en/exhibitions/parmigianino/",
+      "note": "Около 140 работ, посвящённых мастеру итальянского маньеризма",
+      "tags": [
+        "old"
+      ],
+      "address": "Albertinaplatz 1, Wien",
+      "address_source": "https://www.albertina.at/en/visit/"
+    },
+    {
+      "title": "Эгон Шиле. Ранние годы",
+      "venue": "Альбертина",
+      "city": "Вена",
+      "country": "Австрия",
+      "start": "2027-10-22",
+      "end": "2028-02-06",
+      "url": "https://albertina.at/en/exhibitions/egon-schiele-2027/",
+      "note": "Ранний период творчества Эгона Шиле",
+      "tags": [
+        "modern"
+      ],
+      "address": "Albertinaplatz 1, Wien",
+      "address_source": "https://www.albertina.at/en/visit/"
+    },
+    {
+      "title": "Мэри Кассат. Я независима",
+      "venue": "Музей изящных искусств Бостона",
+      "city": "Бостон",
+      "country": "США",
+      "start": "2027-07-17",
+      "end": "2027-11-28",
+      "url": "https://www.mfa.org/exhibition/mary-cassatt-i-am-independent",
+      "note": "60 работ американской импрессионистки",
+      "tags": [
+        "impr",
+        "xix"
+      ],
+      "title_orig": "Mary Cassatt: I Am Independent",
+      "address": "465 Huntington Avenue, Boston, MA 02115",
+      "address_source": "https://www.mfa.org/visit"
+    },
+    {
+      "title": "Magna Collectio",
+      "venue": "Музей Мимара",
+      "city": "Загреб",
+      "country": "Хорватия",
+      "start": "2026-12-16",
+      "end": "2027-03-28",
+      "url": "https://www.mimara.hr/izlozbe/nmmu-u-gostima-magna-collectio-u-muzeju-mimara",
+      "note": "Избранное из Национального музея современного искусства: Буковац, Карас, Рачич, Медович; есть и послевоенные работы",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "NMMU u gostima: Magna Collectio u Muzeju Mimara",
+      "address": "Rooseveltov trg 5, Zagreb",
+      "address_source": "https://www.mimara.hr/kontakt"
+    },
+    {
+      "title": "Константин Бранкузи. 150 лет со дня рождения",
+      "venue": "Национальный художественный музей Молдовы",
+      "city": "Кишинёв",
+      "country": "Молдавия",
+      "start": "2026-11-28",
+      "end": "2027-01-10",
+      "url": "https://mnam.md/en/posts/temporary-exhibitions/anniversary-exhibition-constantin-brancusi-150-years-since-his-birth",
+      "note": "Скульптура из серии «Supplice» («Страдание») 1907 года и архивные фотографии 1937 года",
+      "tags": [
+        "modern"
+      ],
+      "source": "https://www.bnm.md/ro/content/bnm-prezentat-moneda-comemorativa-constantin-brancusi-150-de-ani-de-la-nastere-la",
+      "address": "Strada 31 August 1989, 115, Chișinău",
+      "address_source": "https://mnam.md/en/posts/temporary-exhibitions/anniversary-exhibition-constantin-brancusi-150-years-since-his-birth"
+    },
+    {
+      "title": "Пряности и чудеса. Плавания по Индийскому океану",
+      "venue": "Лувр Абу-Даби",
+      "city": "Абу-Даби",
+      "country": "ОАЭ",
+      "start": "2026-10-14",
+      "end": "2027-02-14",
+      "url": "https://www.louvreabudhabi.ae/en/exhibitions/spices-and-wonders-exhibition",
+      "note": "История морских путей Африки и Азии; совместный проект с парижским Музеем Гиме",
+      "tags": [
+        "old",
+        "east"
+      ],
+      "title_orig": "Spices and Wonders: Sailing the Indian Ocean",
+      "address": "Saadiyat Cultural District, Abu Dhabi",
+      "address_source": "https://www.louvreabudhabi.ae/en/about-us/contact-us"
+    },
+    {
+      "title": "Наш авангард плюс",
+      "venue": "Удмуртский республиканский музей изобразительных искусств",
+      "city": "Ижевск",
+      "country": "Россия",
+      "start": "2026-09-18",
+      "end": "2027-03-08",
+      "url": "https://urmii.ru/index.php/96-uncategorised/vystavki-v-muzee-segodnya",
+      "note": "Более 110 подлинных произведений художников русского зарубежья: «Мир искусства», эскизы «Русских сезонов», Бенуа, Гончарова, Добужинский, Шагал; есть и поздние работы",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address": "Улица Кирова, 128, Ижевск",
+      "address_source": "https://urmii.ru/index.php/kontakty"
+    },
+    {
+      "title": "Предмет № 18: Казанская во облацех",
+      "venue": "Курская картинная галерея имени А. А. Дейнеки, выставочный зал",
+      "city": "Курск",
+      "country": "Россия",
+      "start": "2026-11-24",
+      "end": "2027-08-22",
+      "url": "https://www.deinekagallery.ru/news/4849/",
+      "note": "Одна икона, впервые показанная после реставрации; её датировку сдвинули с XIX века на столетие раньше",
+      "tags": [
+        "russian",
+        "old"
+      ],
+      "address": "Улица Радищева, 85, Курск",
+      "address_source": "https://www.deinekagallery.ru/news/4849/"
+    },
+    {
+      "title": "Гойя. Бедствия войны",
+      "venue": "Fragmentos, Espacio de Arte y Memoria",
+      "city": "Богота",
+      "country": "Колумбия",
+      "start": "2026-09-05",
+      "end": "2027-01-17",
+      "url": "https://patrimoniocultural.bogota.unal.edu.co/desastres-de-la-guerra/",
+      "note": "Серия из 80 гравюр Франсиско Гойи, созданная в 1810–1820 годах",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Los desastres de la guerra de Francisco de Goya",
+      "address": "Carrera 7 # 6B-30, Bogotá",
+      "address_source": "https://patrimoniocultural.bogota.unal.edu.co/desastres-de-la-guerra/"
+    },
+    {
+      "title": "Бескрайний Север",
+      "venue": "Ивановский областной художественный музей",
+      "city": "Иваново",
+      "country": "Россия",
+      "start": "2026-12-30",
+      "end": "2027-02-28",
+      "url": "http://ivartmuseum.ru/about.php",
+      "note": "Более 50 произведений из фондов музея: образ Севера в отечественном искусстве от экспедиций XIX века до советского времени. Премьерный показ прошёл 4 ноября в «Ночь искусств»",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "address": "Проспект Ленина, 33, Иваново",
+      "address_source": "http://ivartmuseum.ru/about.php"
     }
   ],
   "sources": [

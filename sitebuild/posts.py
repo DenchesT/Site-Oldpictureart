@@ -953,7 +953,8 @@ function applyFilters() {{
         btn.setAttribute('aria-pressed', String(btn.dataset.topic === activeFilters.topic));
     }});
     const counter = document.getElementById('results-count');
-    if (counter) counter.textContent = 'Найдено ' + visible + ' ' + plural(visible, 'картина', 'картины', 'картин');
+    if (counter) counter.textContent = plural(visible,
+        'Найдена ' + visible + ' картина', 'Найдены ' + visible + ' картины', 'Найдено ' + visible + ' картин');
     document.getElementById('sidebar-show').textContent = 'Показать галерею (' + visible + ')';
     const resetInline = document.getElementById('opa-reset-inline');
     if (resetInline) resetInline.hidden = !hasActive;

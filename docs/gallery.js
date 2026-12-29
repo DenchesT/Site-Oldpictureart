@@ -42,6 +42,15 @@ window.homeGallery = (() => {
     if (!button) return;
     if (button.classList.contains('page-toggle')) {
       showAll = !showAll;
+      if (showAll) {
+        // На второй и следующих страницах новые строки появятся и выше текущей.
+        const anchor = grid.querySelector('.card:not([hidden]):not(.off-page)');
+        const top = anchor?.getBoundingClientRect().top;
+        page = 0;
+        paginate();
+        if (anchor) window.scrollBy({top: anchor.getBoundingClientRect().top - top, behavior: 'instant'});
+        return;
+      }
       page = 0;
     } else {
       page += +button.dataset.step;
@@ -64,7 +73,7 @@ window.homeGallery = (() => {
     showGallery();
   });
 
-  // Пять изображений в ленте, начало сдвигается на одно в местную полночь.
+  // Одна работа на календарный день. Фильтры и сортировка на неё не влияют.
   // По возможности выбираем горизонтальные работы, как в макете.
   const paintings = ORDER.filter(card => card.dataset.image);
   const pool = paintings.filter(card => {
@@ -75,13 +84,11 @@ window.homeGallery = (() => {
   if (!pool.length) pool.push(...paintings);
   pool.sort((a, b) => (+a.dataset.feature || 99) - (+b.dataset.feature || 99)
     || (+a.dataset.postId || 0) - (+b.dataset.postId || 0));
-  const size = Math.min(5, pool.length);
-  let slide = 0;
   let day;
 
   function drawDaily() {
-    if (!size) return;
-    const card = pool[((day + slide) % pool.length + pool.length) % pool.length];
+    if (!pool.length) return;
+    const card = pool[((day % pool.length) + pool.length) % pool.length];
     const title = card.querySelector('.tile-title').textContent;
     const artist = card.querySelector('.tile-credit span').textContent;
     const href = card.querySelector('.card-link').getAttribute('href');
@@ -108,8 +115,6 @@ window.homeGallery = (() => {
     const captionTitle = document.createElement('span');
     captionTitle.textContent = ' · ' + title;
     caption.replaceChildren(artist, captionTitle);
-    daily.querySelector('.page-position').textContent = pad(slide + 1) + ' / ' + pad(size);
-    daily.querySelector('.page-arrows').hidden = size < 2;
     const button = daily.querySelector('.gallery-like');
     button.dataset.like = card.dataset.postId;
     button.hidden = !card.dataset.postId;
@@ -122,17 +127,10 @@ window.homeGallery = (() => {
     const today = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 28)) / 86400000;
     if (day !== today) {
       day = today;
-      slide = 0;
       drawDaily();
     }
   }
 
-  daily.querySelectorAll('[data-step]').forEach(button => {
-    button.addEventListener('click', () => {
-      slide = (slide + +button.dataset.step + size) % size;
-      drawDaily();
-    });
-  });
   daily.querySelector('.daily-image').addEventListener('click', event => {
     if (!preview.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
@@ -201,7 +199,7 @@ window.homeGallery = (() => {
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDate(); });
   checkDate();
-  if (size > 1) setInterval(checkDate, 60000);
+  if (pool.length > 1) setInterval(checkDate, 60000);
 
   return {paginate, refreshLikes};
 })();

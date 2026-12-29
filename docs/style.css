@@ -1,9 +1,7 @@
 /* ==========================================================================
    OLD PICTURE ART — оформление «Каталог»
    Собрание подано как научная опись: записи пронумерованы по хронологии
-   создания, сведения о работе выровнены в таблицу моноширинным шрифтом.
-   Шрифты подключены в <head> (см. site_common.py): Old Standard TT
-   для текста, IBM Plex Mono для данных. Оба с кириллицей.
+   создания. Локальные шрифты подключены в site_common.py.
    ========================================================================== */
 
 :root {
@@ -13,11 +11,11 @@
   color-scheme: light;
 
   /* --- шрифты --- */
-  --display: Georgia, "Times New Roman", serif;
-  --sans: Arial, sans-serif;
+  --display: "PT Serif", Georgia, serif;
+  --sans: "PT Sans", Arial, sans-serif;
   --gutter: clamp(14px, 2vw, 29px);
-  --ff-text: "Old Standard TT", Georgia, "Times New Roman", serif;
-  --ff-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ff-text: var(--display);
+  --ff-data: var(--sans);
 
   /* --- размер шрифта --- */
   --fs-xs: .6875rem;
@@ -1525,7 +1523,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
   height: 1.6rem;
   border-radius: 50%;
   color: #fff;
-  font-family: Arial, sans-serif;
+  font-family: var(--sans);
   font-weight: 700;
   font-size: .85rem;
   flex: none;
@@ -2312,7 +2310,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .opa-ya-logo img { display: block; height: 28px; width: auto; }
 .leaflet-bottom.leaflet-left .opa-ya-text {
   margin: 0 0 6px 8px; line-height: 1.2; padding: 2px 6px; border-radius: 3px;
-  background: rgba(255, 255, 255, .85); color: #000; font: 600 12px/1.3 Arial, sans-serif;
+  background: rgba(255, 255, 255, .85); color: #000; font: 600 12px/1.3 var(--sans);
   text-decoration: none;
 }
 .opa-ya-text:hover, .opa-ya-text:focus-visible { text-decoration: underline; }
@@ -2581,29 +2579,28 @@ h1, h2, h3 { overflow-wrap: break-word; }
   .afisha-near-btn { flex: 1 1 100%; }
 }
 
-/* «Успеть на этой неделе» — выставки в последние дни, одной строкой каждая. */
+/* Выставки, которые закроются в ближайшую неделю. */
 .afisha-week {
   margin: 0 0 var(--s4); padding: var(--s3) var(--s4);
   border: 1px solid var(--border); border-left: 3px solid var(--warning); background: var(--card-bg);
 }
 .afisha-week[hidden] { display: none; }
-.afisha-week-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
-.afisha-week-list li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); }
-.afisha-week-list a { color: var(--link); text-decoration: none; }
+.afisha-week-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.afisha-week-list li { display: flex; flex-wrap: wrap; align-content: start; gap: 5px 12px; min-width: 0; }
+.afisha-week-city { font: 14px/1.35 var(--sans); color: var(--muted); }
+.afisha-week-list a { flex-basis: 100%; color: var(--link); text-decoration: none; font: 18px/1.3 var(--display); overflow-wrap: anywhere; }
 .afisha-week-list a:hover { text-decoration: underline; }
 .afisha-week-list .now-when { color: var(--warning); }
 
-/* Карта на телефоне свёрнута за кнопкой — список виден сразу. */
+/* Открываем карту по запросу или по кнопке у конкретной выставки. */
 .afisha-map-wrap[hidden] { display: none; }
 .afisha-map-toggle {
-  display: none; width: 100%; margin: 0 0 var(--s3); padding: var(--s2) var(--s3);
-  font-family: var(--ff-data); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center; gap: var(--s2);
+  width: 100%; min-height: 44px; margin: 0 0 var(--s3); padding: var(--s2) var(--s3);
+  font: 15px var(--sans);
   background: var(--card-bg); color: var(--link); border: 1px solid var(--border); border-radius: 2px; cursor: pointer;
 }
-@media (max-width: 600px) {
-  .afisha-map-toggle { display: flex; justify-content: center; gap: var(--s2); }
-  .afisha-map-wrap:not(.open) .afisha-map { display: none; }
-}
+.afisha-map-wrap:not(.open) .afisha-map { display: none; }
 
 /* «На сайте: …» — работы этих художников в собрании, миниатюрами. */
 .afisha-works { margin: var(--s2) 0 0; }
@@ -2729,7 +2726,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .museums-page .museums-hero h1, .timeline-container .timeline-h1,
 .quiz-page .quiz-container h1, .error-page .error-box h1, .post-page .post-head h1 {
   font: normal clamp(30px, 4vw, 54px)/1.08 var(--display);
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
   color: var(--text);
 }
 .tag-page > h1, .timeline-container .timeline-h1 { border-bottom: 1px solid var(--border); }
@@ -3382,3 +3379,47 @@ body .opa-passport-actionbar :is(a, button):hover { border-color: var(--active);
   }
 }
 /* OPA SINGLE-LEVEL MOBILE AFISHA — CSS END */
+
+:where(button, input, select, textarea) { font-family: var(--sans); }
+body .leaflet-container, body .leaflet-tooltip { font-family: var(--sans); }
+
+/* Выставки. Поиск и календарь доступны и при свёрнутых фильтрах. */
+.afisha-page .afisha { max-width: none; }
+.afisha-page .afisha-filter-panel { grid-template-columns: minmax(0, 1fr) minmax(12rem, 24%); }
+.afisha-filter-panel > :is(.afisha-primary-filters, .afisha-filter-actions, .opa-afisha-mobile-toggle) { grid-column: 1 / -1; }
+.afisha-page .afisha-select { min-width: 0; gap: 5px; }
+.afisha-page .afisha-select > span { font-size: 12px; letter-spacing: .055em; }
+.afisha-page .afisha-select :is(input, select) {
+  box-sizing: border-box; min-width: 0; width: 100%; min-height: 42px; padding: 8px 10px;
+  font-size: 15px; line-height: 1.25;
+}
+.afisha-page :is(.opa-afisha-more > summary, .afisha-reset, .opa-afisha-week-more, .afisha-pin) {
+  font: 14px/1.4 var(--sans);
+}
+.afisha-page .opa-afisha-results-bar { align-items: center; padding: 0 0 14px; }
+.afisha-page .results-count { font: 18px/1.3 var(--display); text-transform: none; letter-spacing: normal; color: var(--text); }
+.afisha-page .afisha-item { position: relative; padding: 20px 52px 20px 12px; overflow-wrap: anywhere; }
+.afisha-page .afisha-favorite { position: absolute; top: 14px; right: 0; margin: 0; width: 42px; height: 42px; border-radius: 50%; }
+.afisha-page .afisha-favorite[aria-pressed="true"] { background: var(--active); color: var(--on-active); }
+.afisha-item :is(.afisha-where, .afisha-address, .afisha-links, .afisha-range) { font: 15px/1.4 var(--sans); }
+.afisha-item .afisha-address { color: var(--muted); }
+.afisha-item .afisha-note { max-width: 76ch; }
+.afisha-item.now-last .afisha-when { color: var(--warning); }
+@media (min-width: 840px) {
+  .afisha-page .artist-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .afisha-page .artist-head > * { grid-column: 1 / -1; }
+  .afisha-page .artist-head h1 { grid-area: 2 / 1; }
+  .afisha-page .afisha-top-line { grid-area: 2 / 2; }
+  .afisha-page .afisha-lede { max-width: none; }
+  .afisha-week-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+  .afisha-week-list li:not(:nth-child(3n+1)) { border-left: 1px solid var(--border); padding-left: 20px; }
+  .afisha-page .opa-afisha-sort { flex: 0 1 19rem; flex-direction: row; align-items: center; gap: 12px; }
+}
+@media (max-width: 700px) {
+  .afisha-page .afisha-filter-panel { grid-template-columns: minmax(0, 1fr); }
+  .afisha-page .afisha-select :is(input, select) { min-height: 44px; font-size: 16px; }
+  .afisha-page .afisha-item { padding: 16px 0; }
+  .afisha-page .afisha-title { padding-right: 50px; min-height: 42px; }
+  .afisha-page .afisha-favorite { width: 44px; height: 44px; }
+  .afisha-week-list a { font-size: 16px; }
+}

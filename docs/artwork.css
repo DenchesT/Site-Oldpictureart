@@ -34,7 +34,7 @@
 .post-page .post-head .eyebrow { margin-bottom: 14px; }
 .post-page .post-aside .post-head h1 {
   font: normal clamp(32px, 4vw, 56px)/1.03 var(--display);
-  letter-spacing: -.044em; text-wrap: balance; overflow-wrap: anywhere;
+  letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere;
 }
 .post-page .post-aside .post-head.work-medium h1 { font-size: clamp(29px, 3vw, 40px); }
 .post-page .post-aside .post-head.work-long h1 { font-size: clamp(25px, 2.45vw, 34px); line-height: 1.12; }
