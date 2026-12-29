@@ -83,6 +83,7 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
     await page.goto(f('index.html'));
     await page.waitForTimeout(600);
     ok('в начале страницы кнопка скрыта', !(await page.locator('.scroll-top').isVisible()));
+    await page.click('#view-list');
     await page.evaluate(() => window.scrollTo(0, 2000));
     await page.waitForTimeout(500);
     ok('после прокрутки кнопка появляется', await page.locator('.scroll-top').isVisible());
@@ -124,11 +125,12 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
     ok('строки десятилетий построены', await page.locator('.dec-row').count() > 3, await page.locator('.dec-row').count() + ' строк');
     ok('подпись про все годы', (await page.locator('#year-caption').textContent()).includes('Все годы'));
 
-    // клик по самому высокому столбику
+    await page.click('#sidebar .icon-decades');
+    // Клик по самому длинному делению гистограммы
     const idx = await page.evaluate(() => {
       const bars = [...document.querySelectorAll('.dec-row')];
       let best = 0, bestH = -1;
-      bars.forEach((b, i) => { const hh = parseFloat(b.style.getPropertyValue('--h')); if (hh > bestH) { bestH = hh; best = i; } });
+      bars.forEach((b, i) => { const hh = parseFloat(b.style.getPropertyValue('--w')); if (hh > bestH) { bestH = hh; best = i; } });
       return best;
     });
     await page.locator('.dec-row').nth(idx).click();
@@ -165,6 +167,7 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
 
     // порядок записей
     const firstOf = () => page.locator('.card .card-artist').first().textContent();
+    await page.selectOption('#sort', 'new');
     const a0 = (await firstOf()).trim();
     await page.selectOption('#sort', 'cyear');
     await page.waitForTimeout(400);
@@ -211,6 +214,7 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
 
     // карточка всё ещё открывает картину
     const cardHref = await page.locator('.card .card-link').first().getAttribute('href');
+    await page.click('#view-list');
     await page.locator('.card').first().click({ position: { x: 400, y: 20 } });
     await page.waitForTimeout(700);
     ok('клик по карточке открывает картину', decodeURIComponent(page.url()).includes(decodeURIComponent(cardHref)),

@@ -38,7 +38,7 @@ const PAGES = ['index.html', 'museums.html', 'stats.html', 'ukazatel.html', 'qui
   const mf = JSON.parse(fs.readFileSync(path.join(DOCS, 'manifest.json'), 'utf8'));
   ok('в манифесте четыре значка', mf.icons.length === 4, `${mf.icons.length}`);
   ok('есть значок для маски Android', mf.icons.some(i => i.purpose === 'maskable'));
-  ok('цвет манифеста совпадает с сайтом', mf.theme_color === '#eceef1', mf.theme_color);
+  ok('цвет манифеста совпадает с сайтом', mf.theme_color === '#faf8f2' && mf.background_color === mf.theme_color, mf.theme_color);
 
   const browser = await chromium.launch(LAUNCH);
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });

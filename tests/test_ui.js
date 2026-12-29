@@ -41,6 +41,7 @@ const LAUNCH = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PA
     ok(`${theme}: разделы сайдбара выровнены`, new Set(lefts).size===1, [...new Set(lefts)].join('/'));
 
     // кольцо прогресса не пропадает при наведении
+    await p.click('#view-list');
     await p.evaluate(()=>window.scrollTo(0, document.documentElement.scrollHeight*0.5));
     await p.waitForTimeout(600);
     const before = await p.evaluate(()=>getComputedStyle(document.querySelector('.scroll-top')).backgroundImage);

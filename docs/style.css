@@ -13,6 +13,9 @@
   color-scheme: light;
 
   /* --- шрифты --- */
+  --display: Georgia, "Times New Roman", serif;
+  --sans: Arial, sans-serif;
+  --gutter: clamp(14px, 2vw, 29px);
   --ff-text: "Old Standard TT", Georgia, "Times New Roman", serif;
   --ff-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
@@ -31,28 +34,29 @@
   --s5: 1.5rem; --s6: 2rem;   --s7: 3rem;   --s8: 4.5rem;
 
   /* --- бумага и чернила (светлая тема) --- */
-  --bg: #eceef1;
-  --card-bg: #ffffff;
-  --panel: #f5f7f9;
-  --text: #0f1418;
-  --text-2: #35404c;
-  --muted: #5b6675;
-  --border: #ccd2da;
-  --rule-soft: #e2e6ec;
-  --link: #1f3a6b;
-  --active: #1f3a6b;
+  --gold: #8a5425;
+  --bg: #faf8f2;
+  --card-bg: #fffefa;
+  --panel: #eeece5;
+  --text: #22251f;
+  --text-2: #44483e;
+  --muted: #61625a;
+  --border: #d7d4ca;
+  --rule-soft: #e4e1d8;
+  --link: #223b5a;
+  --active: #223b5a;
   --on-active: #ffffff;
-  --accent-soft: #e7ecf5;
-  --sidebar-bg: #ffffff;
-  --input-border: #b9c1cc;
-  --tag-bg: #e7ecf5;
-  --tag-text: #1f3a6b;
+  --accent-soft: #e5ebee;
+  --sidebar-bg: #fffefa;
+  --input-border: #cfccc2;
+  --tag-bg: var(--panel);
+  --tag-text: var(--link);
   --history-bg: #f6f4ee;
   --history-border: #b9a874;
   --reset-bg: #f7e9ea;
   --reset-text: #8f2533;
   --like-color: #9b2c3b;
-  --icon-color: #5b6675;
+  --icon-color: #61625a;
   --success: #1f6b46;
   --warning: #8a6212;
   --error: #8f2533;
@@ -62,6 +66,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --gold: #e3b584;
   --bg: #14181c;
   --card-bg: #1a1f24;
   --panel: #20262c;
@@ -529,20 +534,42 @@ time { color: var(--muted); font-family: var(--ff-data); font-size: var(--fs-sm)
   font-variant-numeric: tabular-nums;
 }
 
-.view-switch { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
-.view-switch button {
-  background: var(--card-bg);
+/* Одинаковые переключатели подборок, разделов паспорта, афиши и дневника. */
+.view-switch { display: flex; }
+body:not(.index-page) .view-switch,
+body.passport-page .passport-tabs {
+  flex-wrap: wrap;
+  gap: var(--s2);
   border: none;
-  padding: var(--s1) var(--s3);
-  font-family: var(--ff-data);
-  font-size: var(--fs-xs);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  overflow: visible;
+}
+.gallery-topics [data-topic],
+body:not(.index-page) .view-switch button,
+body.passport-page .passport-tabs button {
+  font: 13px/1.2 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  background: var(--panel);
+  color: var(--text);
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 2rem;
   cursor: pointer;
 }
-.view-switch button + button { border-left: 1px solid var(--border); }
-.view-switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+:is(.gallery-topics, .view-switch, .passport-tabs) button[aria-pressed]:hover {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.gallery-topics [aria-pressed="true"],
+body:not(.index-page) .view-switch button[aria-pressed="true"],
+body.passport-page .passport-tabs button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--on-active);
+}
+@media (max-width: 640px) {
+  body:not(.index-page) .view-switch button,
+  body.passport-page .passport-tabs button { padding: 8px 11px; min-height: 42px; }
+}
+
 
 /* ==========================================================================
    ЗАПИСЬ КАТАЛОГА
@@ -1364,7 +1391,12 @@ h1, h2, h3 { overflow-wrap: break-word; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='currentColor' stroke='none'/%3E%3Ccircle cx='16' cy='8' r='1.5' fill='currentColor' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='currentColor' stroke='none'/%3E%3Ccircle cx='8' cy='16' r='1.5' fill='currentColor' stroke='none'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='currentColor' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .icon-views { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
-.icon-map-header, .icon-map-inline { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230366d6' stroke-width='2'%3E%3Cpath d='M1 6v16l7-5 8 5 7-5V2l-7 5-8-5-7 5z'/%3E%3C/svg%3E"); }
+.icon-map-header, .icon-map-inline { --map-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230366d6' stroke-width='2'%3E%3Cpath d='M1 6v16l7-5 8 5 7-5V2l-7 5-8-5-7 5z'/%3E%3C/svg%3E"); }
+.icon-map-header, .icon-map-inline {
+  background-color: currentColor;
+  -webkit-mask: var(--map-icon) center / contain no-repeat;
+  mask: var(--map-icon) center / contain no-repeat;
+}
 .icon-theme-toggle {
   background-image: none;
   background-color: currentColor;
@@ -1560,7 +1592,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
   border-bottom: 2px solid var(--text);
 }
 
-/* ---------- углы: в каталоге всё прямое ---------- */
+/* ---------- рамки изображений и карт ---------- */
 .quiz-btn, .quiz-next, .quiz-reset-btn, .quiz-painting,
 .timeline-card, .timeline-slider, .museum-card, .museum-thumb,
 .map-shell, .show-more-btn, .museum-badge, .map-expand {
@@ -1802,7 +1834,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
   color: var(--muted);
 }
 
-.view-switch button { padding: var(--s2) var(--s3); line-height: 1.4; }
 
 /* Почтовый адрес музея в карточке */
 .museum-address {
@@ -1834,14 +1865,17 @@ h1, h2, h3 { overflow-wrap: break-word; }
   line-height: 1.1;
   text-align: left;
 }
-.eyebrow {
-  font-family: var(--ff-data);
-  font-size: var(--fs-xs);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--muted);
+.daily-kicker, .artist-head .eyebrow, .post-head .eyebrow, .passport-page .passport-header .eyebrow {
   margin: 0 0 var(--s2);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-transform: uppercase;
+  font: 600 clamp(11px, .92vw, 13px)/1.25 var(--sans);
+  letter-spacing: .18em;
+  color: var(--gold);
 }
+:is(.daily-kicker, .artist-head .eyebrow, .post-head .eyebrow, .passport-header .eyebrow)::before { content: ""; height: 1px; width: 25px; background: currentColor; }
 .artist-facts { max-width: 34rem; }
 
 .artist-layout {
@@ -2173,8 +2207,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
    отдельную строку. */
 .visit-count {
   font-variant-numeric: tabular-nums;
-  opacity: .6;
-  margin-left: .4em;
+  opacity: .85;
+  margin-left: .5em;
 }
 /* Скрытая карточка обязана исчезнуть и в описи, и в плитках: у .card
    раскладка задана через display, а он бьёт [hidden] по умолчанию. */
@@ -2661,6 +2695,135 @@ h1, h2, h3 { overflow-wrap: break-word; }
   .grid.list .visit-card { grid-template-columns: 66px minmax(0, 1fr); }
 }
 
+/* На внутренних страницах сохраняем размеры колонок, таблиц и карты. */
+:is(.tag-topbar, .post-topbar, .map-topbar, .timeline-topbar, .quiz-topbar) {
+  border-color: var(--text);
+  flex-wrap: wrap;
+}
+.back, .topbar-back, .topbar-btn, .theme-toggle-inline {
+  font: 14px/1.35 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.back:hover, .topbar-back:hover { border: 0; text-decoration: underline; }
+.topbar-btn, .theme-toggle-inline {
+  padding-block: 6px;
+  justify-content: center;
+  border-radius: 2rem;
+  background: transparent;
+  min-height: 36px;
+  min-width: 36px;
+}
+.topbar-btn:not(#auth-btn), .theme-toggle-inline { padding-inline: var(--s2); }
+@media (max-width: 640px) {
+  .theme-toggle-inline, .topbar-btn { min-height: 42px; min-width: 42px; }
+  .tag-topbar { gap: var(--s2); }
+  .visits-page .tag-topbar { display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--s4); }
+  .visits-page .tag-topbar .theme-toggle-inline { grid-area: 1 / 3; }
+  .visits-page .tag-topbar .back:nth-of-type(2) { grid-row: 2; }
+  .visits-page .tag-topbar .back:nth-of-type(3) { grid-area: 2 / 2 / 3 / 4; }
+  .back, .topbar-back, .topbar-btn { font-size: 13px; }
+}
+
+.tag-page > h1, .tag-page .artist-head h1, .passport-page .passport-header h1,
+.museums-page .museums-hero h1, .timeline-container .timeline-h1,
+.quiz-page .quiz-container h1, .error-page .error-box h1, .post-page .post-head h1 {
+  font: normal clamp(30px, 4vw, 54px)/1.08 var(--display);
+  letter-spacing: -.04em;
+  color: var(--text);
+}
+.tag-page > h1, .timeline-container .timeline-h1 { border-bottom: 1px solid var(--border); }
+.passport-page .passport-header h1 { padding-bottom: 0; border: 0; }
+.tag-page .tag-count, .idx-col .idx-total, .error-page .error-code { color: var(--gold); }
+.post-page .post-head h1 { font-size: clamp(29px, 3.25vw, 46px); }
+.post-page .post-head h1 a { color: inherit; text-decoration: none; }
+.post-page .post-head h1 a:hover { color: var(--link); text-decoration: underline; }
+.post-page .post-head h2 {
+  font: italic clamp(19px, 1.8vw, 26px)/1.28 var(--display);
+  margin-top: .55rem;
+  letter-spacing: -.015em;
+}
+.artist-head .idx-lede, .passport-header .passport-intro, .museums-hero .museums-stats,
+.error-page .error-text {
+  font: clamp(14px, 1.2vw, 17px)/1.55 var(--sans);
+  color: var(--muted);
+}
+.artist-head .idx-lede { max-width: 76ch; }
+.idx-col h2, .stat-block h2, .doc-block h2, .passport-page .passport-section-title {
+  color: var(--text);
+  font: normal clamp(23px, 2.2vw, 32px)/1.2 var(--display);
+  letter-spacing: -.025em;
+}
+.passport-page .passport-stat-number { font-family: var(--display); font-weight: normal; }
+body .opa-passport-actionbar :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2rem;
+  font: 13px/1.35 var(--sans);
+}
+body .opa-passport-actionbar button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--on-active);
+}
+body .opa-passport-actionbar :is(a, button):hover { border-color: var(--active); }
+
+.museums-page .museums-hero {
+  text-align: left;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-top: var(--s6);
+}
+.museums-page .museums-hero h1 { justify-content: flex-start; }
+.museums-hero .icon-map-header { flex: none; color: var(--gold); }
+.museums-page .museums-toolbar :is(input, select), .afisha-page .afisha-select :is(input, select) {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+  border-radius: 2px;
+  font-family: var(--sans);
+}
+.museums-page .museum-card h3, .afisha-item .afisha-title {
+  font: normal clamp(19px, 1.65vw, 24px)/1.25 var(--display);
+  letter-spacing: -.015em;
+}
+.museums-page .museum-card.active .museum-badge { color: var(--on-active); }
+.quiz-page .quiz-container h1 { font-size: clamp(24px, 3vw, 40px); }
+@media (max-width: 768px) {
+  .quiz-page .quiz-wrapper { padding-top: var(--s4); }
+}
+.quiz-page .quiz-btn { border-width: 1px; font-family: var(--sans); }
+.quiz-page .quiz-buttons .random-btn, .quiz-page .quiz-reset-btn, .error-box .random-btn {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.timeline-page .timeline-current, .quiz-page .quiz-score {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.timeline-grid .timeline-card, .visits-page .grid:not(.list) .visit-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.timeline-card .timeline-card-body, .visits-page .grid:not(.list) .card-body { padding: .65rem 0 0; }
+.visits-page .grid:not(.list) .visit-card :is(.card-facts, .visit-shot-count, .run-status) {
+  padding-inline: 0;
+}
+.timeline-card .timeline-card-artist, .visits-page .grid:not(.list) .card-artist, .near-card .near-artist {
+  font: bold clamp(14px, 1.28vw, 18px)/1.28 var(--sans);
+  letter-spacing: -.015em;
+}
+.timeline-card .timeline-card-title, .visits-page .grid:not(.list) .card-title, .near-card .near-title {
+  font: normal clamp(13px, 1.1vw, 15px)/1.4 var(--sans);
+  color: var(--muted);
+}
+.timeline-card:hover .timeline-card-artist, .visit-card:hover .card-artist, .near-card:hover .near-artist {
+  color: var(--link);
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    ПЕЧАТЬ
    Каталог печатают: страницу работы — чтобы взять с собой в музей, опись —
@@ -2855,7 +3018,22 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .visit-page .shots .shot:focus-visible { outline:2px solid var(--active); outline-offset:3px; }
 .active-filter-chips { display:flex; flex-wrap:wrap; gap:var(--s2); margin:0 0 var(--s3); }
 .active-filter-chips[hidden] { display:none; }
-.opa-chip { background:var(--accent-soft); color:var(--link); border:1px solid var(--border); border-radius:2px; font:inherit; font-size:var(--fs-xs); padding:.4rem .6rem; cursor:pointer; }
+.opa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  max-width: 100%;
+  padding: .5rem .85rem;
+  border-radius: 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--active);
+  color: var(--active);
+  font: 13px/1.3 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.opa-chip span[aria-hidden] { flex: none; font-size: 18px; line-height: 1; }
 .opa-chip:hover, .opa-chip:focus-visible { outline:1px solid var(--active); }
 .opa-filter-status { font:var(--fs-xs) var(--ff-data); color:var(--muted); margin:.4rem 0; }
 .visit-page .shots { align-items:start; }
@@ -2881,7 +3059,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .afisha-reset { border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font: var(--fs-xs) var(--ff-data); padding: .5rem .7rem; cursor: pointer; }
 .afisha-favorite { float: right; border: 1px solid var(--border); background: var(--card-bg); color: var(--link); border-radius: 2px; font-size: 1.2rem; min-width: 38px; min-height: 38px; margin-left: var(--s2); cursor: pointer; }
 .afisha-favorite[aria-pressed="true"] { color: var(--active); background: var(--accent-soft); }
-.afisha-status-switch [aria-pressed="true"] { font-weight: bold; }
 @media (max-width: 620px) {
   .afisha-status-switch { width: 100%; }
   .afisha-status-switch button { flex: 1 1 43%; min-height: 42px; }
@@ -3148,16 +3325,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
     text-align: center;
     white-space: normal;
     overflow-wrap: normal;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    background: var(--card-bg);
-    color: var(--muted);
-  }
-  .afisha-page .afisha-status-switch button[aria-pressed="true"],
-  .afisha-page .afisha-status-switch button[aria-pressed="true"] + button[aria-pressed="true"] {
-    border-color: var(--text);
-    background: var(--text);
-    color: var(--bg);
   }
   .afisha-page .afisha-status-switch button:focus-visible {
     outline: 2px solid var(--active);

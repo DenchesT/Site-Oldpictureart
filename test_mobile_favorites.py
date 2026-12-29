@@ -15,7 +15,7 @@ class MobileFavoritesTests(unittest.TestCase):
         ui = (DOCS / 'opa-ui.js').read_text(encoding='utf-8')
         self.assertIn('Поиск по названию, художнику или музею', home)
         self.assertNotIn('· клавиша /', home)
-        self.assertIn('src="opa-ui.js"', home)
+        self.assertRegex(home, r'src="opa-ui\.js\?v=[0-9a-f]{10}"')
         self.assertNotIn('mobileControls.appendChild(toolbar)', ui)
         self.assertIn('index-page .card-link:focus-visible::after', css)
         self.assertIn('padding: var(--s4) var(--s2) var(--s5)', css)

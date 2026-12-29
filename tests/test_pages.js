@@ -103,10 +103,10 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
   await page.goto(f(POST));
   await page.waitForTimeout(700);
   const post = await page.evaluate(() => {
-    const h1a = document.querySelector('.post-head h1 a');
+    const artist = document.querySelector('.post-head .work-artist a');
     const near = document.querySelector('.near');
     return {
-      artistLink: h1a && h1a.getAttribute('href'),
+      artistLink: artist && artist.getAttribute('href'),
       nearCards: near ? near.querySelectorAll('.near-card').length : 0,
       whys: near ? [...near.querySelectorAll('.near-why')].map(x => x.textContent.trim()) : [],
       selfLinked: near ? [...near.querySelectorAll('.near-card')]

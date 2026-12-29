@@ -15,7 +15,7 @@ from urllib.parse import quote
 from html import escape as h
 from .safety import write_generated
 from site_common import (
-    head_common, theme_button, site_footer, mark_svg, TELEGRAM_NAME, SITE_DOMAIN, COMMON_JS,
+    THEME_LIGHT, head_common, theme_button, site_footer, mark_svg, TELEGRAM_NAME, SITE_DOMAIN, COMMON_JS,
     CLOUD_JS, BASE_URL, METRIKA_ID, SITE_OWNER, PRIVACY_CONTACT, PRIVACY_CONTACT_TEXT,
     PRIVACY_DATE, AUTH_API_URL, YANDEX_CLIENT_ID, VK_CLIENT_ID, museum_page, has_afisha,
 )
@@ -437,8 +437,8 @@ def generate_manifest():
         "scope": "./",
         "display": "standalone",
         "lang": "ru",
-        "background_color": "#eceef1",
-        "theme_color": "#eceef1",
+        "background_color": THEME_LIGHT,
+        "theme_color": THEME_LIGHT,
         "icons": icons,
     }
     write_generated(os.path.join(OUTPUT_DIR, "manifest.json"), json.dumps(data, ensure_ascii=False, indent=2))

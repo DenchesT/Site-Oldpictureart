@@ -11,6 +11,8 @@ import re
 from collections import defaultdict
 from html import escape as h
 from .safety import write_generated
+from . import artwork, gallery
+from .similarity import visual_matches
 from site_common import (
     head_common, scroll_top_button, theme_button, site_footer, TELEGRAM_URL, TELEGRAM_NAME,
     hires_url, COMMON_JS, SCROLL_TOP_JS, LUPA_JS, TOAST_JS, SHARE_JS, AUTH_JS, CLOUD_JS,
@@ -64,7 +66,7 @@ def render_post_page(post, all_posts=None):
             + (f'data-view="{h(vw)}" ' if vw else '')
             + f'title="Рассмотреть" data-title="{artist} — {title}" data-meta="{h(", ".join(meta_bits))}" '
             f'data-download="{h(download_name(post, lh))}">'
-            f'<img src="{h(src)}" alt="{artist} — {title}" class="painting"{size_attrs(src)} {loading}>'
+            f'<img src="{h(src)}" alt="{artist} — {title}" class="painting"{size_attrs(src)}{artwork.responsive_image(post, i)} {loading}>'
             f'<span class="painting-hint" aria-hidden="true">'
             f'<span class="icon-lupa" aria-hidden="true"></span> Рассмотреть</span></a>'
         )
@@ -73,10 +75,9 @@ def render_post_page(post, all_posts=None):
     # Сведения о работе — отдельной таблицей в правой колонке: в каталоге
     # это главный справочный блок, а не строчка под заголовком.
     spec_rows = [
-        ("Год", str(post.get("creation_year")) if post.get("creation_year") else ""),
         ("Материал", lower_first(post.get("material", ""))),
         ("Техника", ", ".join(post.get("techniques", []))),
-        ("Размер", post.get("size", "")),
+        ("Размер", re.sub(r"(?<=\d)\s*[xх×]\s*(?=\d)", " × ", post.get("size") or "")),
     ]
     spec_html = '<div class="spec-table">' + "".join(
         f'<div><span>{h(k)}</span><b>{h(v)}</b></div>' for k, v in spec_rows if v)
@@ -112,7 +113,8 @@ def render_post_page(post, all_posts=None):
 
     # Источники: ссылки, спрятанные под словами поста (с их подписью), и
     # голые адреса из текста. Раньше были видны только вторые.
-    src_block = source_block(source_items(clean_links(post.get("links")), urls))
+    sources = source_items(clean_links(post.get("links")), urls)
+    src_block = source_block(sources)
 
     # Prev/Next навигация
     prev_link = ""
@@ -144,6 +146,24 @@ def render_post_page(post, all_posts=None):
     artist_link = (f'<a href="{h(artist_slug(post["artist"]))}">{artist}</a>'
                    if post.get("artist") else artist)
 
+    publication = f"""<div class="work-publication">
+      <time>{h(post['date'])}</time><span class="views-count" id="views-count"></span>
+      {telegram_post_link(post)}
+      {tags_block}
+    </div>"""
+    details = artwork.tabs("work", "О работе", [
+        ("about", "О картине", desc_html),
+        ("history", "Происхождение", hist_html),
+        ("scale", "Масштаб", artwork.scale_panel(post)),
+        ("sources", "Источники" if len(sources) > 1 else "Источник", src_block),
+        ("post", "Публикация", publication),
+    ])
+    visual = visual_matches(post, all_posts) if all_posts else []
+    recommendations = artwork.tabs("related", "Другие картины", [
+        ("visual", "Похожие картины", _related_cards([(p, "") for p in visual], visual=True)),
+        ("collection", "Рядом в собрании", similar_block),
+    ])
+
     page_desc = (desc[:200] if desc else f"{post.get('artist','')} — {post.get('title','')}. {post.get('museum','')}").strip()
     head = head_common(
         title=h(page_title(post)),
@@ -157,10 +177,11 @@ def render_post_page(post, all_posts=None):
     return f"""<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
 <link rel="stylesheet" href="passport.css">
+<link rel="stylesheet" href="{gallery.asset('artwork.css')}">
 </head><body class="post-page">
 <a href="#main" class="skip-link">К содержанию</a>
 <div class="post-topbar">
-  <a href="./" class="topbar-back"><span class="icon-back" aria-hidden="true"></span> Галерея</a>
+  <a href="./" class="topbar-back"><span class="work-brand">Old Picture Art</span><span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span></a>
   <div class="post-topbar-right">
     <button type="button" onclick="goRandom()" class="topbar-btn" aria-label="Случайная картина" title="Случайная картина"><span class="icon-random" aria-hidden="true"></span></button>
     <button type="button" data-share-btn onclick="sharePage(this)" class="topbar-btn" aria-label="Поделиться" title="Поделиться" aria-haspopup="menu"><span class="icon-share" aria-hidden="true"></span></button>
@@ -173,32 +194,22 @@ def render_post_page(post, all_posts=None):
 {scroll_top_button()}
 <article id="main" class="post-layout">
   <div class="post-main">
-    <header class="post-head">
-      <h1>{artist_link}</h1>
-      <h2>{title}</h2>
-      <div class="opa-passport-actionbar">
-        <button type="button" data-opa-passport="originals" data-passport-key="{h(post_id)}" data-label-off="Отметить: видел оригинал" data-label-on="✓ Видел оригинал" aria-pressed="false">Отметить: видел оригинал</button>
-        <button type="button" data-passport-add-work="{h(post_id)}" data-work-title="{h(post.get('title') or '')}">В мою коллекцию</button>
-        <a href="passport.html">Арт-паспорт</a>
-      </div>
-    </header>
     {img_html}
-    <div class="color-palette" id="color-palette"></div>
-    {desc_html}
-    {hist_html}
+    {artwork.palette(post)}
   </div>
   <aside class="post-aside">
+    {artwork.heading(post, artist_link)}
     {spec_html}
-    {src_block}
-    {tags_block}
-    <div class="aside-block">
-      <h3>Запись</h3>
-      <time>{h(post['date'])}</time><span class="views-count" id="views-count"></span>
-      {telegram_post_link(post)}
+    <div class="opa-passport-actionbar">
+      <button type="button" data-passport-add-work="{h(post_id)}" data-work-title="{h(post.get('title') or '')}">В коллекцию</button>
+      <button type="button" data-opa-passport="originals" data-passport-key="{h(post_id)}" data-label-off="Видел оригинал" data-label-on="✓ Видел оригинал" aria-pressed="false">Видел оригинал</button>
     </div>
+    {artwork.topic_links(post)}
+    <a class="work-passport" href="passport.html">Мой арт-паспорт <span aria-hidden="true">→</span></a>
   </aside>
 </article>
-{similar_block}
+{details}
+{recommendations}
 {post_nav}
 {site_footer()}
 {SCROLL_TOP_JS}
@@ -206,52 +217,8 @@ def render_post_page(post, all_posts=None):
 {LUPA_JS}
 {TOAST_JS}
 {SHARE_JS}
-<script src="vendor/color-thief/color-thief.umd.js" defer></script>
+<script src="{gallery.asset('artwork.js')}" defer></script>
 <script>
-// ---------- Палитра цветов ----------
-// Раньше палитра вешалась только на событие load: если картинка бралась из
-// кэша, load уже прошёл и палитра не появлялась никогда. Теперь проверяем
-// img.complete, а сам скрипт ждём через window load (color-thief стоит defer).
-(function() {{
-    function buildPalette() {{
-        var img = document.querySelector('.painting');
-        var container = document.getElementById('color-palette');
-        if (!img || !container || !window.ColorThief) return;
-        try {{
-            var palette = new ColorThief().getPalette(img, 5);
-            if (!palette) return;
-            palette.forEach(function(color) {{
-                var hex = '#' + color.map(function(c) {{ return c.toString(16).padStart(2, '0'); }}).join('');
-                var swatch = document.createElement('button');
-                swatch.type = 'button';
-                swatch.className = 'palette-swatch';
-                swatch.style.background = hex;
-                swatch.title = hex + ' — скопировать';
-                swatch.setAttribute('aria-label', 'Скопировать цвет ' + hex);
-                swatch.addEventListener('click', function() {{
-                    var self = this;
-                    function flash() {{
-                        self.classList.add('copied');
-                        setTimeout(function() {{ self.classList.remove('copied'); }}, 700);
-                    }}
-                    if (navigator.clipboard && navigator.clipboard.writeText) {{
-                        navigator.clipboard.writeText(hex).then(flash).catch(function() {{ flash(); }});
-                    }} else {{ flash(); }}
-                }});
-                container.appendChild(swatch);
-            }});
-        }} catch (e) {{ /* картинка с другого домена или ещё не декодирована */ }}
-    }}
-    function start() {{
-        var img = document.querySelector('.painting');
-        if (!img) return;
-        if (img.complete && img.naturalWidth) buildPalette();
-        else img.addEventListener('load', buildPalette, {{once: true}});
-    }}
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start);
-}})();
-
 // ---------- Случайная картина ----------
 // Список страниц кладёт главная. Если человек пришёл сразу на карточку и
 // списка нет — раньше кнопка молча не работала, теперь уводим на главную.
@@ -294,7 +261,7 @@ function goRandom() {{
 
 // ---------- Горячие клавиши ----------
 document.addEventListener('keydown', function(e) {{
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     // не мешаем набору текста в полях (форма входа)
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -476,12 +443,15 @@ def render_index(all_posts, visits=None):
         museum_html = (f'<div class="card-museum"><a href="{h(museum_href(p.get("museum", "")))}"'
                        f' title="Все картины этого собрания">{museum_name}</a></div>') if museum_name else ''
 
-        cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr}>
+        gallery_data, summary = gallery.card_data(p)
+        cards.append(f"""<article class="card" data-post-id="{h(str(p.get('id', '')))}" data-artist="{h(p['artist'].lower())}" data-title="{h(p['title'].lower())}" data-year="{y}" data-month="{m}" data-cyear="{creation_year or ''}" data-museum="{h(museum_slug)}" data-material="{h(slugify(p.get('material','')))}" data-techniques="{h(' '.join(slugify(t) for t in p.get('techniques',[])))}" data-search="{h(search_blob)}" data-no="{cat_no[id(p)]}" {decade_attr} {gallery_data}>
     <span class="card-no" title="Номер работы в каталоге">{cat_no[id(p)]:0{cat_width}d}</span>
     <a class="card-img" href="{h(p['filename'])}" aria-label="Открыть картину: {artist_name} — {title_name}"><img src="{cv}" alt="{artist_name} — {title_name}"{size_attrs(cv)} loading="lazy" decoding="async"></a>
     <div class="card-body">
         <div class="card-artist"><a class="card-link" href="{h(p['filename'])}">{artist_name}</a></div>
         <div class="card-title"><a class="opa-card-title-link" href="{h(p['filename'])}" aria-label="Открыть картину: {artist_name} — {title_name}">{title_name}</a></div>
+        <a class="tile-link" href="{h(p['filename'])}">{summary}</a>
+        {gallery.like_button(p['id']) if p.get('id') else ''}
         {museum_html}
         <div class="card-date">{pub_date}</div>
     </div>
@@ -602,6 +572,7 @@ def render_index(all_posts, visits=None):
         description=(f"Галерея из {len(ps)} картин: {len(authors)} художников, {len(museums)} музеев. "
                      "Поиск по художникам, музеям, технике и десятилетиям."),
         canonical=f"{BASE_URL}/",
+        extra=f'\n<link rel="stylesheet" href="{gallery.asset("gallery.css")}">',
     )
 
     def section(icon, label, content):
@@ -612,26 +583,30 @@ def render_index(all_posts, visits=None):
     return f"""<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
 </head><body class="index-page">
-<a href="#cards" class="skip-link">К галерее</a>
-<button type="button" class="menu-toggle" id="menu-toggle" onclick="toggleMenu()" aria-expanded="false" aria-controls="sidebar"><span class="icon-menu" aria-hidden="true"></span> Меню</button>
+<a href="#gallery" class="skip-link">К галерее</a>
 <div class="overlay" id="overlay" onclick="toggleMenu()" aria-hidden="true" hidden></div>
 {scroll_top_button()}
 <header>
 <div class="head-text">
 <h1><span class="icon-logo" aria-hidden="true"></span> Old Picture Art</h1>
-<p class="site-lede">Собрание живописи из музеев мира. У каждой работы указаны автор, год, материал, размер и место, где она сейчас, а любую картину можно скачать в высоком разрешении. Пополняется из телеграм-канала <a href="{TELEGRAM_URL}" target="_blank" rel="noopener">{TELEGRAM_NAME}</a>.</p>
-<div class="subtitle">{len(ps)} {plural_ru(len(ps), 'картина', 'картины', 'картин')} · {len(authors)} {plural_ru(len(authors), 'художник', 'художника', 'художников')} · {len(museums)} {plural_ru(len(museums), 'музей', 'музея', 'музеев')} · {year_range}</div>
+<div class="subtitle">{len(ps)} {plural_ru(len(ps), 'картина', 'картины', 'картин')} · {len(authors)} {plural_ru(len(authors), 'художник', 'художника', 'художников')}<br>{len(museums)} {plural_ru(len(museums), 'музей', 'музея', 'музеев')} · {year_range}</div>
 </div>
-<button type="button" class="random-btn" onclick="goRandom()"><span class="icon-random-white" aria-hidden="true"></span> Случайная картина</button></header>
+<div class="home-actions">
+  <button type="button" class="random-btn" onclick="goRandom()" aria-label="Случайная картина">{gallery.icon('random')}<span>Случайная картина</span></button>
+  <button type="button" id="liked-only" class="circle" aria-pressed="false" aria-label="Избранные картины" title="Избранные картины">{gallery.icon('heart')}</button>
+  <button type="button" class="menu-toggle circle" id="menu-toggle" onclick="toggleMenu()" aria-expanded="false" aria-controls="sidebar" aria-label="Фильтры и разделы">{gallery.icon('menu')}</button>
+</div>
+</header>
 
 <div class="layout"><aside class="sidebar" id="sidebar" aria-label="Фильтры">
+<button type="button" id="close-sidebar" class="circle" onclick="toggleMenu(false)" aria-label="Закрыть меню">{gallery.icon('close')}</button>
 <div class="sidebar-section sidebar-search">
   <label class="opa-search-label" for="search">Поиск картин</label>
   <div class="opa-search-wrap">
-    <input type="search" class="search-box" placeholder="Художник, название, музей…" id="search" autocomplete="off" aria-describedby="opa-search-help">
+    <input type="search" class="search-box" placeholder="Поиск по собранию" id="search" autocomplete="off" aria-describedby="opa-search-help">
     <button type="button" class="opa-search-clear" id="opa-clear-search" title="Очистить поиск" aria-label="Очистить поиск" hidden>×</button>
   </div>
-  <p class="opa-search-help" id="opa-search-help">Поиск по названию, художнику или музею</p>
+  <p class="opa-search-help visually-hidden" id="opa-search-help">Поиск по названию, художнику или музею</p>
 </div>
 <button type="button" id="reset-filter" class="filter-reset">Сбросить все фильтры</button>
 <p class="opa-sidebar-heading">Фильтры картин</p>
@@ -655,32 +630,57 @@ def render_index(all_posts, visits=None):
 {quiz_link_html}
 {timeline_link_html}
 {theme_html}
+<button type="button" id="sidebar-show" onclick="toggleMenu(false); showGallery()">Показать галерею</button>
 </aside><main class="main-content">
+{gallery.feature()}
+<section id="gallery" aria-labelledby="gallery-title">
 <div class="results-bar">
   <div class="opa-results-meta">
-    <span id="results-count" class="results-count" role="status" aria-live="polite"></span>
-    <button type="button" id="opa-reset-inline" class="opa-reset-inline" onclick="resetAllFilters()" hidden>Сбросить фильтры</button>
+    <h2 id="gallery-title" tabindex="-1">Галерея<sup id="gallery-total">{len(ps)}</sup></h2>
+    <span id="results-count" class="results-count visually-hidden" role="status" aria-live="polite"></span>
   </div>
   <div class="bar-controls">
-  <span class="bar-label" id="sort-label">Сортировка</span>
+  <div class="sort-box">
+  {gallery.icon('sort')}
   <label class="visually-hidden" for="sort">Сортировка картин</label>
-  <select id="sort" class="sort-select" aria-labelledby="sort-label">
+  <select id="sort" class="sort-select" title="Сортировка картин">
+    <option value="curated">Выбор редакции</option>
     <option value="new">Недавно добавленные</option>
     <option value="cyear">По году картины: ранние</option>
     <option value="cyear-desc">По году картины: поздние</option>
     <option value="artist">По художнику</option>
     <option value="title">По названию</option>
-  </select>
+  </select></div>
   <div class="view-switch" role="group" aria-label="Вид списка">
-    <button type="button" id="view-list" aria-pressed="true" onclick="setView('list')">Подробный список</button>
-    <button type="button" id="view-grid" aria-pressed="false" onclick="setView('grid')">Карточки</button>
+    <button type="button" id="view-grid" aria-label="Карточки" title="Карточки" aria-pressed="true" onclick="setView('grid')">{gallery.icon('grid')}</button>
+    <button type="button" id="view-list" aria-label="Подробный список" title="Подробный список" aria-pressed="false" onclick="setView('list')">{gallery.icon('list')}</button>
   </div>
   </div>
 </div>
-<div class="active-filter-chips" id="opa-active-filters" aria-label="Выбранные фильтры" hidden></div>
-<div class="grid list" id="cards">{''.join(cards)}</div>
+<div class="gallery-topics" role="group" aria-label="Подборки">
+  {gallery.topics()}
+</div>
+<div class="gallery-selection">
+  <div class="active-filter-chips" id="opa-active-filters" aria-label="Выбранные фильтры" hidden></div>
+  <button type="button" id="opa-reset-inline" class="opa-reset-inline" onclick="resetAllFilters()" hidden>Сбросить фильтры</button>
+</div>
+<div class="grid" id="cards">{''.join(cards)}</div>
 <p class="no-results" id="no-results" hidden>Ничего не найдено. Попробуйте изменить запрос или <button type="button" class="linklike" onclick="resetAllFilters()">сбросить фильтры</button>.</p>
+<div id="gallery-pages" hidden>
+  <span class="page-range"></span>
+  <button type="button" class="page-toggle"></button>
+  {gallery.pager('Страницы галереи')}
+</div>
+</section>
+<p class="site-lede">Собрание живописи из музеев мира. У каждой работы указаны автор, год, материал, размер и место, где она сейчас, а любую картину можно скачать в высоком разрешении. Пополняется из телеграм-канала <a href="{TELEGRAM_URL}" target="_blank" rel="noopener">{TELEGRAM_NAME}</a>.</p>
 </main></div>
+<dialog id="art-preview" aria-labelledby="preview-title">
+  <form method="dialog"><h2 id="preview-title"></h2>
+    <button type="submit" class="circle" aria-label="Закрыть">{gallery.icon('close')}</button>
+  </form>
+  <img alt="">
+  <a class="daily-link">К странице картины {gallery.icon('open')}</a>
+</dialog>
 {site_footer()}
 {SCROLL_TOP_JS}
 {COMMON_JS}
@@ -719,18 +719,19 @@ function setView(mode) {{
     const l = document.getElementById('view-list'), g = document.getElementById('view-grid');
     if (l) l.setAttribute('aria-pressed', mode === 'list' ? 'true' : 'false');
     if (g) g.setAttribute('aria-pressed', mode === 'grid' ? 'true' : 'false');
+    if (window.homeGallery) homeGallery.paginate(true);
     try {{ localStorage.setItem('cardView', mode); }} catch (e) {{}}
 }}
 
 (function () {{
     let saved = null;
     try {{ saved = localStorage.getItem('cardView'); }} catch (e) {{}}
-    if (saved === 'grid') document.addEventListener('DOMContentLoaded', function () {{ setView('grid'); }});
+    if (saved === 'list') setView('list');
 }})();
 
 function updateFavList() {{
-    let likes = {{}};
-    try {{ likes = JSON.parse(localStorage.getItem('likes') || '{{}}'); }} catch (e) {{}}
+    const likes = readLocalLikes();
+    if (window.homeGallery) homeGallery.refreshLikes(likes);
     const favList = document.getElementById('fav-list');
     const favCount = document.getElementById('fav-count');
     if (!favList) return;
@@ -744,7 +745,7 @@ function updateFavList() {{
     if (!likedIds.length) {{
         const li = document.createElement('li');
         li.className = 'fav-empty';
-        li.innerHTML = 'Нажмите <span class="icon-heart" aria-hidden="true"></span> на странице картины';
+        li.innerHTML = 'Нажмите <span class="icon-heart" aria-hidden="true"></span> у картины';
         favList.appendChild(li);
         return;
     }}
@@ -815,17 +816,29 @@ function toggleMenu(force) {{
     const btn = document.getElementById('menu-toggle');
     if (!sidebar) return;
     const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+    const wasOpen = sidebar.classList.contains('open');
     sidebar.classList.toggle('open', open);
     if (overlay) {{ overlay.classList.toggle('visible', open); overlay.hidden = !open; }}
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    sidebar.inert = isMobile() && !open;
+    document.querySelectorAll('body > header, .main-content, .site-footer, .skip-link').forEach(el => el.inert = open);
+    if (open) document.getElementById('close-sidebar').focus({{preventScroll:true}});
+    else if (wasOpen && btn && isMobile()) btn.focus({{preventScroll:true}});
 }}
 
-function isMobile() {{ return window.matchMedia('(max-width: 900px)').matches; }}
+const mobileMenu = window.matchMedia('(max-width: 900px)');
+function isMobile() {{ return mobileMenu.matches; }}
+document.getElementById('sidebar').inert = isMobile();
+mobileMenu.addEventListener('change', () => toggleMenu(false));
 
-let activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null }};
+function showGallery() {{
+    document.getElementById('gallery').scrollIntoView({{block: 'start'}});
+}}
+
+let activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked: false }};
 
 function resetAllFilters() {{
-    activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null }};
+    activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked: false }};
     const searchBox = document.getElementById('search');
     if (searchBox) searchBox.value = '';
     const searchClear = document.getElementById('opa-clear-search');
@@ -878,6 +891,7 @@ function sortCards(mode) {{
     const byText = (a, b, key) => (a.dataset[key] || '').localeCompare(b.dataset[key] || '', 'ru');
     const year = el => parseInt(el.dataset.cyear, 10) || 0;
     if (mode !== 'new') cards.sort((a, b) => {{
+        if (mode === 'curated') return (+a.dataset.pick || 999) - (+b.dataset.pick || 999);
         if (mode === 'cyear') return year(a) - year(b) || byText(a, b, 'artist');
         if (mode === 'cyear-desc') return year(b) - year(a) || byText(a, b, 'artist');
         if (mode === 'artist') return byText(a, b, 'artist') || year(a) - year(b);
@@ -887,17 +901,24 @@ function sortCards(mode) {{
     const frag = document.createDocumentFragment();
     cards.forEach(c => frag.appendChild(c));
     grid.appendChild(frag);
+    if (window.homeGallery) homeGallery.paginate(true);
     try {{ localStorage.setItem('cardSort', mode); }} catch (e) {{}}
 }}
 
 function applyFilters() {{
-    const cards = document.querySelectorAll('.card');
+    if (location.hash.startsWith('#topic-') && location.hash !== '#topic-' + activeFilters.topic) {{
+        // После перехода из карточки обновление страницы должно сохранять новый выбор.
+        const target = activeFilters.topic ? '#topic-' + activeFilters.topic : location.href.split('#')[0];
+        try {{ history.replaceState(history.state, '', target); }} catch (e) {{}}
+    }}
+    const cards = ORDER;
+    const likes = activeFilters.liked ? readLocalLikes() : null;
     let visible = 0;
     cards.forEach(card => {{
         let show = true;
         if (activeFilters.search) {{
             const blob = card.dataset.search || card.textContent.toLowerCase();
-            if (blob.indexOf(activeFilters.search) === -1) show = false;
+            if (!blob.replaceAll('ё', 'е').includes(activeFilters.search)) show = false;
         }}
         if (show && (activeFilters.from !== null || activeFilters.to !== null)) {{
             const cy = parseInt(card.dataset.cyear, 10);
@@ -915,22 +936,36 @@ function applyFilters() {{
             else if (t === 'year') show = card.dataset.year === v;
             else if (t === 'month') show = card.dataset.year === activeFilters.year && card.dataset.month === v;
         }}
+        if (show && activeFilters.topic) show = (card.dataset.topics || '').split(' ').includes(activeFilters.topic);
+        if (show && likes) show = !!likes[card.dataset.postId];
         card.hidden = !show;
         if (show) visible++;
     }});
 
-    const hasActive = !!(activeFilters.search || activeFilters.type ||
+    const hasActive = !!(activeFilters.topic || activeFilters.liked || activeFilters.search || activeFilters.type ||
                          activeFilters.from !== null || activeFilters.to !== null);
     const resetBtn = document.getElementById('reset-filter');
     if (resetBtn) resetBtn.classList.toggle('visible', hasActive);
 
+    document.getElementById('gallery-total').textContent = visible;
+    document.getElementById('liked-only').setAttribute('aria-pressed', String(activeFilters.liked));
+    document.querySelectorAll('[data-topic]').forEach(btn => {{
+        btn.setAttribute('aria-pressed', String(btn.dataset.topic === activeFilters.topic));
+    }});
     const counter = document.getElementById('results-count');
     if (counter) counter.textContent = 'Найдено ' + visible + ' ' + plural(visible, 'картина', 'картины', 'картин');
+    document.getElementById('sidebar-show').textContent = 'Показать галерею (' + visible + ')';
     const resetInline = document.getElementById('opa-reset-inline');
     if (resetInline) resetInline.hidden = !hasActive;
 
     const empty = document.getElementById('no-results');
-    if (empty) empty.hidden = visible !== 0;
+    if (empty) {{
+        empty.hidden = visible !== 0;
+        empty.firstChild.textContent = activeFilters.liked && !Object.values(likes).some(Boolean)
+            ? 'В избранном пока нет картин. Можно '
+            : 'Ничего не найдено. Попробуйте изменить запрос или ';
+    }}
+    if (window.homeGallery) homeGallery.paginate(true);
     document.dispatchEvent(new CustomEvent('opa:filters-changed'));
 }}
 
@@ -951,8 +986,8 @@ document.addEventListener('DOMContentLoaded', function() {{
         try {{ savedSort = localStorage.getItem('cardSort'); }} catch (e) {{}}
         if (savedSort && [...sortSel.options].some(o => o.value === savedSort)) {{
             sortSel.value = savedSort;
-            sortCards(savedSort);
         }}
+        sortCards(sortSel.value);
         sortSel.addEventListener('change', function () {{ sortCards(this.value); }});
     }}
 
@@ -971,7 +1006,8 @@ document.addEventListener('DOMContentLoaded', function() {{
         el.addEventListener('change', function () {{
             let from = yf && yf.value ? +yf.value : null;
             let to = yt && yt.value ? +yt.value : null;
-            if (from !== null && to !== null && from > to) {{ const x = from; from = to; to = x; }}
+            // «От» хранит начало десятилетия, «до» — его последний год.
+            if (from !== null && to !== null && from > to) [from, to] = [to - 9, from + 9];
             setYearRange(from, to);
         }});
     }});
@@ -988,13 +1024,10 @@ document.addEventListener('DOMContentLoaded', function() {{
                 searchBox.focus();
             }});
         }}
-        let t = null;
         searchBox.addEventListener('input', function(e) {{
-            const v = e.target.value.toLowerCase().trim();
-            if (clearSearch) clearSearch.hidden = !e.target.value.trim();
-            clearTimeout(t);
-            // debounce: 195 карточек пересчитывать на каждую букву незачем
-            t = setTimeout(function() {{ activeFilters.search = v; applyFilters(); }}, 120);
+            activeFilters.search = e.target.value.toLowerCase().trim().replaceAll('ё', 'е');
+            if (clearSearch) clearSearch.hidden = !activeFilters.search;
+            applyFilters();
         }});
     }}
 
@@ -1019,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', function() {{
             applyFilters();
             // на телефоне меню перекрывает результат — закрываем его
             if (isMobile()) toggleMenu(false);
-            document.getElementById('cards').scrollIntoView({{block: 'start', behavior: 'auto'}});
+            showGallery();
         }});
     }});
 
@@ -1029,6 +1062,16 @@ document.addEventListener('DOMContentLoaded', function() {{
         const raw = (location.hash || '').replace(/^#/, '');
         const cut = raw.indexOf('-');
         if (cut < 1) return;
+        if (raw.startsWith('topic-')) {{
+            const topic = raw.slice(6);
+            const button = [...document.querySelectorAll('[data-topic]')].find(b => b.dataset.topic === topic);
+            if (button) {{
+                activeFilters.topic = topic;
+                applyFilters();
+                showGallery();
+            }}
+            return;
+        }}
         const kind = {{mat: 'material', tech: 'technique', artist: 'artist', museum: 'museum'}}[raw.slice(0, cut)];
         if (!kind) return;
         let val = raw.slice(cut + 1);
@@ -1048,11 +1091,12 @@ document.addEventListener('DOMContentLoaded', function() {{
     if (resetBtn) resetBtn.addEventListener('click', function(e) {{ e.preventDefault(); resetAllFilters(); }});
 
     document.addEventListener('keydown', function(e) {{
+        if (document.getElementById('art-preview').open) return;
         if (e.key === 'Escape') {{
             if (document.getElementById('sidebar').classList.contains('open')) toggleMenu(false);
             else if (document.activeElement === searchBox && searchBox.value) resetAllFilters();
         }}
-        if (e.key === '/' && document.activeElement !== searchBox) {{
+        if (e.key === '/' && document.activeElement !== searchBox && !e.ctrlKey && !e.metaKey) {{
             e.preventDefault();
             if (isMobile()) toggleMenu(true);
             if (searchBox) searchBox.focus();
@@ -1062,7 +1106,9 @@ document.addEventListener('DOMContentLoaded', function() {{
     applyFilters();
 }});
 </script>
+{TOAST_JS}
 {CLOUD_JS}
+<script src="{gallery.asset('gallery.js')}"></script>
 {_afisha_favorites_script(afisha_items)}
 <script>
 // Вошедшему в аккаунт — отметки из облака в список «Избранное».
@@ -1111,7 +1157,7 @@ if (CLOUD.on) cloudCall('top', {{limit: 6}}).then(function (j) {{
   document.getElementById('popular-count').textContent = '(' + items.length + ')';
   document.getElementById('popular').hidden = false;
 }}).catch(function () {{}});
-</script><script src="opa-ui.js" defer></script>
+</script><script src="{gallery.asset('opa-ui.js')}" defer></script>
 </body></html>"""
 
 
@@ -1155,7 +1201,10 @@ def similar_works(post, all_posts, limit=6):
 
 def similar_html(post, all_posts):
     """Блок «Рядом в собрании» в конце страницы картины."""
-    items = similar_works(post, all_posts)
+    return _related_cards(similar_works(post, all_posts))
+
+
+def _related_cards(items, *, visual=False):
     if not items:
         return ""
     cards = []
@@ -1168,17 +1217,24 @@ def similar_html(post, all_posts):
         # Когда работа попала в подборку «за десятилетие», год уже назван
         # в самой причине — второй раз его писать незачем.
         year = "" if why.endswith("-х годов") else str(p.get("creation_year") or "")
+        reason = (f'<span class="near-why">{h(why)}{" · " + year if year else ""}</span>' if why else "")
+        caption = p["title"]
+        if visual:
+            name, _, date = artwork.names(p)
+            caption = ", ".join(filter(None, (name, date)))
         cards.append(
             f'<a class="near-card" href="{h(p["filename"])}">'
             f'<span class="near-img"><img src="{h(cv)}" alt="{h(p["artist"])} — {h(p["title"])}"{size_attrs(cv)} '
             f'loading="lazy" decoding="async"></span>'
             f'<span class="near-body">'
             f'<span class="near-artist">{h(p["artist"])}</span>'
-            f'<span class="near-title">{h(p["title"])}</span>'
-            f'<span class="near-why">{h(why)}{" · " + year if year else ""}</span>'
+            f'<span class="near-title">{h(caption)}</span>'
+            f'{reason}'
             f'</span></a>'
         )
-    return ('<section class="near"><h3>Рядом в собрании</h3>'
+    cls = "visual-near" if visual else "near"
+    label = "Похожие картины" if visual else "Рядом в собрании"
+    return (f'<section class="{cls}"><h3>{label}</h3>'
             '<div class="near-grid">' + "".join(cards) + '</div></section>')
 
 

@@ -5,33 +5,59 @@
     var chips = document.getElementById('opa-active-filters');
     var sidebar = document.getElementById('sidebar');
     if (chips && sidebar) {
-      function update() {
-        var active = Array.prototype.slice.call(sidebar.querySelectorAll('.filter-link.active, .filter-link[aria-current="true"], .dec-row[aria-pressed="true"]'));
-        var search = document.getElementById('search');
-        chips.replaceChildren();
-        active.slice(0,12).forEach(function (link) {
-          var label = (link.textContent || link.getAttribute('title') || '').trim().replace(/\s*\(\d+\)$/,'');
-          if (!label) return;
-          var b = document.createElement('button');b.type='button';b.className='opa-chip';
-          b.textContent=label+' ×';b.title='Снять фильтр '+label;
-          b.addEventListener('click',function(){link.click();setTimeout(update,0);});chips.appendChild(b);
-        });
-        if (search && search.value.trim()) {
-          var q=document.createElement('button');q.type='button';q.className='opa-chip';
-          q.textContent='Поиск: '+search.value.trim().slice(0,35)+' ×';
-          q.addEventListener('click',function(){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));update();});
-          chips.appendChild(q);
-        }
-        chips.hidden = chips.childElementCount===0;
-        var menu=document.getElementById('menu-toggle');
-        if(menu){menu.setAttribute('aria-label',chips.childElementCount?'Фильтры, выбрано '+chips.childElementCount:'Фильтры и разделы');}
+      function addChip(label, remove) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'opa-chip';
+        button.setAttribute('aria-label', 'Снять фильтр ' + label);
+        button.textContent = label;
+        var close = document.createElement('span');
+        close.setAttribute('aria-hidden', 'true');
+        close.textContent = '×';
+        button.appendChild(close);
+        button.addEventListener('click', remove);
+        chips.appendChild(button);
       }
-      // OPA MAIN PAGE POLISH: visit details visibility and live chips
+
+      function update() {
+        chips.replaceChildren();
+        sidebar.querySelectorAll('.filter-link.active').forEach(function (link) {
+          var label = link.textContent.trim().replace(/\s*\(\d+\)$/, '');
+          if (link.dataset.year) label += ' ' + link.dataset.year;
+          addChip(label, function () { link.click(); });
+        });
+
+        // Один диапазон для всей гистограммы. Числа рядом со столбцами — счётчики.
+        var from = document.getElementById('year-from');
+        var to = document.getElementById('year-to');
+        var start = from && from.value;
+        var end = to && to.value;
+        if (start || end) {
+          var period = start ? 'с ' + start : 'по ' + end;
+          if (start && end) {
+            period = +end === +start + 9 ? start + '-е' : start + '–' + end;
+          }
+          addChip(period, function () { setYearRange(null, null); });
+        }
+
+        var search = document.getElementById('search');
+        if (search && search.value.trim()) {
+          addChip('Поиск: ' + search.value.trim(), function () {
+            search.value = '';
+            search.dispatchEvent(new Event('input', {bubbles: true}));
+          });
+        }
+        var liked = document.getElementById('liked-only');
+        if (liked && liked.getAttribute('aria-pressed') === 'true') {
+          addChip('Избранное', function () { liked.click(); });
+        }
+        chips.hidden = chips.childElementCount === 0;
+        var menu = document.getElementById('menu-toggle');
+        var topic = document.querySelector('[data-topic][aria-pressed="true"]');
+        var count = chips.childElementCount + (topic && topic.dataset.topic ? 1 : 0);
+        if (menu) menu.setAttribute('aria-label', count ? 'Фильтры, выбрано ' + count : 'Фильтры и разделы');
+      }
       document.addEventListener('opa:filters-changed', update);
-      sidebar.addEventListener('click',function(){setTimeout(update,0);});
-      sidebar.addEventListener('change',function(){setTimeout(update,0);});
-      var search=document.getElementById('search');if(search)search.addEventListener('input',update);
-      var reset=document.getElementById('reset-filter');if(reset)reset.addEventListener('click',function(){setTimeout(update,0);});
       update();
     }
     // The full visits list remains in the DOM for dates/accessibility; avoid an empty teaser.

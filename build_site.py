@@ -10,6 +10,8 @@ import logging.handlers
 from pathlib import Path
 
 from sitebuild.safety import write_generated
+from sitebuild.topics import prepare_topics
+from sitebuild.similarity import prepare_similar
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[logging.handlers.RotatingFileHandler('parser.log', maxBytes=2_000_000,
         backupCount=2, encoding='utf-8'), logging.StreamHandler()])
@@ -183,6 +185,8 @@ async def main():
     # в этом же запуске, когда уже известны новые поля и окончательный адрес.
     if PIL_AVAILABLE:
         build_cards(all_posts)
+    prepare_topics(all_posts, OUTPUT_DIR, allow_install="--no-update" not in sys.argv)
+    prepare_similar(all_posts, OUTPUT_DIR, allow_install="--no-update" not in sys.argv)
     prepare_museums(all_posts, all_visits)
     save_json(VISITS_FILE, all_visits)
     for post in all_posts:

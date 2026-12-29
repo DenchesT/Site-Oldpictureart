@@ -486,6 +486,7 @@ def mark_data_uri(field=MARK_NAVY):
 # Бутстрап темы. Обязан стоять в <head> ДО отрисовки body, иначе тёмная тема
 # «моргает» белым на каждой загрузке. Если сохранённой темы нет — берём
 # системную (prefers-color-scheme), она же объявлена в meta theme-color.
+THEME_LIGHT = "#faf8f2"
 THEME_BOOT = (
     "<script>(function(){try{var t=localStorage.getItem('theme');"
     "if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&"
@@ -690,7 +691,7 @@ def head_common(title, description="", og_image="", canonical="", og_type="websi
     og_url_tag = f'\n<meta property="og:url" content="{canonical}">' if canonical else ""
     return f"""<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{THEME_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181c" media="(prefers-color-scheme: dark)">
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">

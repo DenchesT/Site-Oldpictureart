@@ -101,7 +101,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
   await page.click('#auth-btn');
   await page.waitForTimeout(200);
   ok('в окне входа — Яндекс ID и VK ID', await page.locator('.auth-yandex').count() === 1 && await page.locator('.auth-vk').count() === 1);
-  ok('ни почты, ни пароля, ни Google', await page.locator('input, #google-login-btn').count() === 0);
+  // Вне диалога на странице картины есть ползунок роста для сравнения масштаба.
+  const loginFields = page.locator('.auth-modal-overlay input, input:not(#work-height[type="range"]), #google-login-btn');
+  ok('ни почты, ни пароля, ни Google', await loginFields.count() === 0);
   ok('фокус — на первой кнопке входа', await page.evaluate(() => document.activeElement.classList.contains('auth-yandex')));
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
@@ -175,21 +177,29 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
      seededFiles.every(f => pop.items.some(i => i.href === f)) &&
      pop.items.every(i => i.img && i.name && +i.n >= 1),
      pop.items.map(i => i.href + ':' + i.n).join(' '));
-  ok('список картин начинается сразу, без полки наверху',
+  ok('картина дня стоит перед галереей, «Популярное» остаётся в меню',
      await page.evaluate(() => {
        const cards = document.getElementById('cards').getBoundingClientRect().top;
        const bar = document.querySelector('.results-bar').getBoundingClientRect().top;
-       // Над списком — шапка и блок «Идёт сейчас»; между ними и
-       // строкой над картинами ничего лишнего быть не должно.
-       const above = Math.max(...['body > header', '#now-on'].map(sel => {
-         const el = document.querySelector(sel);
-         return el && !el.hidden ? el.getBoundingClientRect().bottom : 0;
-       }));
-       return cards > 0 && bar < cards && bar - above < 120;
+       const daily = document.querySelector('.daily').getBoundingClientRect();
+       return daily.height > 0 && daily.bottom <= bar + 1 && bar - daily.bottom < 120 &&
+              bar < cards && !document.querySelector('main #popular');
      }));
   ok('на главной «Избранное» знает облачную отметку',
      await page.evaluate(() => /\(1\)/.test((document.getElementById('fav-count') || {}).textContent || '')),
      await page.evaluate(() => (document.getElementById('fav-count') || {}).textContent));
+
+  const heart = page.locator('#cards .gallery-like[aria-pressed="false"]:visible').first();
+  const homeId = await heart.getAttribute('data-like');
+  for (const action of ['like', 'unlike']) {
+    await Promise.all([
+      page.waitForResponse(r => r.url() === APIURL && r.request().postDataJSON().action === action),
+      page.click('#cards [data-like="' + homeId + '"]'),
+    ]);
+    const entries = await apiLog();
+    ok('сердечко в галерее отправляет ' + action,
+       entries.some(r => r.action === action && r.post_id === homeId && r.token));
+  }
 
   // ------------------------------------------------ окно аккаунта
   await page.goto(`${BASE}/${encodeURIComponent(POST)}`);

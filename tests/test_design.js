@@ -34,7 +34,10 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
     await page.goto(f('index.html'));
     await page.waitForTimeout(600);
 
-    ok('по умолчанию опись', await page.locator('#cards').evaluate(el => el.classList.contains('list')));
+    ok('по умолчанию галерея', await page.locator('#cards').evaluate(el => !el.classList.contains('list')));
+    await page.click('#view-list');
+    await page.waitForFunction(() => [...document.querySelectorAll('.grid.list .card-img img')]
+      .slice(0, 10).filter(img => img.complete && img.naturalWidth).length >= 6);
     ok('у записей есть каталожный номер', await page.locator('.card-no').first().textContent().then(t => /^\d+$/.test(t.trim())));
     ok('у записей есть таблица сведений', await page.locator('.card-facts div').count() > 0);
 
