@@ -17,9 +17,10 @@ import urllib.error
 from collections import defaultdict
 from html import escape as h
 import logging
+from pathlib import Path
 
 from sitebuild.safety import write_generated
-from site_common import (gallery_brand, head_common, theme_button, scroll_top_button, site_footer,
+from site_common import (CLOUD_JS, gallery_brand, head_common, theme_button, scroll_top_button, site_footer,
                          COMMON_JS, SCROLL_TOP_JS, BASE_URL, VISITS_FILE, visit_places, visit_organizers,
                          museum_page, visit_kind_label, MAP_LAYERS_JS, typo_ru, script_json)
 
@@ -1131,6 +1132,94 @@ MUSEUMS_CSS = """
   .museum-thumb { width: 54px; height: 54px; }
   .museum-sort { flex: 1 1 100%; }
 }
+/* Фильтры и действия карты */
+.museums-toolbar, .map-area, .museum-tools, .map-events, #museum-sheet { font-family: var(--sans); }
+.map-filters, .museum-tools, .map-area { display:flex; flex-wrap:wrap; align-items:center; gap: .5rem; }
+#museum-search, #museum-sort, #map-near { height:46px; font-size:1rem; }
+.map-personal { display:block; font-family:var(--sans); color:var(--gold); margin-top:.4rem; }
+.map-filters { width:100%; padding-block:.2rem; }
+.map-chip, .museum-tools > :is(a,button), .sheet-list {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  padding:.48rem .9rem; min-height:38px; border-radius:2rem;
+  font: .93rem/1.2 var(--sans); color:var(--text); background:var(--panel);
+  border:1px solid transparent; text-decoration:none; cursor:pointer;
+}
+.map-chip:hover, .museum-tools > :is(a,button):hover, .sheet-list:hover { border-color:var(--active); }
+.map-chip[aria-pressed=true], .museum-tools button[aria-pressed=true], #map-here {
+  background:var(--active); color:var(--on-active);
+}
+.museums-page [hidden] { display:none !important; }
+.map-passport { margin-left:auto; color:var(--link); }
+#map-near { min-height:44px; border-color:var(--input-border); background-color:var(--card-bg); }
+#map-near[aria-pressed=true] { background:var(--active); }
+#map-reset { color:var(--reset-text); background:var(--reset-bg); }
+#map-notice:empty, #museum-found:empty { display:none; }
+#map-notice, #museum-found, #area-count { color:var(--muted); font-size:.92rem; }
+#museum-found { margin-left:auto; }
+.map-area { padding:.55rem .7rem; background:var(--card-bg); border-bottom:1px solid var(--border); }
+.map-area #area-count { margin-left:auto; }
+.map-shell.fullscreen { display:flex; flex-direction:column; }
+.map-shell.fullscreen #map { flex:1; min-height:0; }
+.museums-map-col:has(.fullscreen) { z-index:3100; }
+.map-expand { bottom:26px; }
+#map { height:calc(100vh - 10rem); }
+.show-dot, .has-shows::after {
+  background:var(--gold); width:10px; height:10px; border-radius:50%;
+  box-shadow:0 0 0 2px var(--card-bg);
+}
+.has-shows::after { content:""; position:absolute; top:-3px; right:5px; }
+.map-chip[aria-pressed=true] .show-dot { background:var(--on-active); box-shadow:none; }
+.museum-tools { margin-top:.7rem; }
+.museum-tools > :is(a,button) { min-height:36px; font-size:.87rem; padding:.45rem .75rem; }
+.museum-tools > a { background:transparent; color:var(--link); border-color:var(--border); }
+.map-distance { color:var(--gold); font-weight:bold; margin-left:.5rem; white-space:nowrap; }
+.map-events { border-block:1px solid var(--rule-soft); padding:.55rem 0; margin-top:.8rem; font-size:.94rem; }
+.map-events summary { cursor:pointer; font-weight:bold; color:var(--gold); }
+.map-events a { display:block; margin-top:.6rem; color:var(--link); text-decoration:none; line-height:1.35; }
+.map-events a:hover { text-decoration:underline; }
+.map-events small { display:block; color:var(--muted); font-size:.85rem; }
+.opa-popup .museum-tools { gap:.3rem; }
+.opa-popup .museum-tools > :is(a,button) { font-size:13px; padding:.35rem .65rem; }
+.opa-popup .map-events { max-height:130px; overflow:auto; }
+#museum-sheet {
+  position:fixed; inset:auto 0 0; margin:0 auto; width:100%; max-width:620px;
+  background:var(--card-bg); color:var(--text); padding:0; border:0;
+  max-height:72vh; max-height:72dvh; border-radius:18px 18px 0 0;
+  overscroll-behavior:contain; box-shadow:0 -4px 30px #0002;
+}
+#museum-sheet::backdrop { background:#151c293d; }
+body:has(#museum-sheet[open]) { overflow:hidden; }
+.sheet-bar { height:45px; touch-action:none; cursor:grab; position:sticky; top:0; background:var(--card-bg); }
+.sheet-bar span { width:44px; height:5px; background:var(--border); position:absolute; top:13px; left:calc(50% - 22px); border-radius:6px; }
+.sheet-bar button { position:absolute; right:6px; top:0; width:44px; height:44px; background:none; color:var(--text); border:none; font-size:26px; cursor:pointer; }
+.sheet-body { padding:0 1.15rem calc(1.25rem + env(safe-area-inset-bottom)); overflow-wrap:anywhere; }
+.sheet-body h2 { font: bold 1.38rem/1.18 var(--display); margin:0; }
+.sheet-body .museum-address { margin-top:.35rem; }
+.sheet-body .museum-thumbs { margin:.85rem 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; }
+.sheet-body .museum-thumb { width:100%; height:auto; aspect-ratio:1.35; }
+.sheet-body .museum-thumb img { width:100%; height:100%; object-fit:cover; }
+.sheet-body .museum-tools > *, .sheet-list { min-height:42px; }
+.sheet-links { display:flex; align-items:center; gap:1rem; margin-top:1rem; flex-wrap:wrap; }
+@media (max-width:1000px) {
+  #map { height:320px; height:round(down, clamp(300px,44vh,460px), 2px); }
+  .map-passport { margin-left:0; }
+  .map-filters { gap:.4rem; }
+  .map-chip { font-size:.88rem; padding:.45rem .75rem; min-height:40px; }
+  .map-area { padding:.45rem; gap:.3rem; }
+  .map-area .map-chip { padding-inline:.65rem; }
+  .museums-toolbar .search-box { flex-basis:100%; }
+  .museums-toolbar .museum-sort { flex:1 1 155px; min-width:0; max-width:100%; }
+  .museum-tools > :is(a,button) { min-height:42px; }
+}
+@media (max-width:480px) {
+  .museums-toolbar .museum-sort { flex-basis:100%; }
+  .museums-toolbar #map-near { flex:auto; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #museum-sheet[open] { animation:sheet-up .18s ease-out; }
+  @keyframes sheet-up { from { transform:translateY(100%); } }
+}
+
 """
 
 # ============================= СКРИПТ СТРАНИЦЫ ================================
@@ -1191,7 +1280,7 @@ function initMap() {
   }).setView([48, 10], 4);
   fitWorldHeight();
   map.on('resize', fitWorldHeight);
-  map.on('resize', resizePopups);
+  map.on('resize', explore.resizePopup);
 
   // Подложка — ДО меток: любая ошибка в метках не должна оставить вместо
   // карты серое поле. Карта темнеет и светлеет вместе с сайтом.
@@ -1236,7 +1325,7 @@ function pinIcon(m) {
   // и точка вместо цифры не годится: пустая метка ничего не говорит.
   var onlyVisit = !m.count && m.visits;
   return L.divIcon({
-    className: 'opa-pin' + (m.approx ? ' approx' : '') + (onlyVisit ? ' visit-only' : ''),
+    className: 'opa-pin' + (m.onShow ? ' has-shows' : '') + (m.approx ? ' approx' : '') + (onlyVisit ? ' visit-only' : ''),
     html: '<span class="pin-card">' + (m.count || m.visits || 0) + '</span>' +
           '<span class="pin-stem"></span><span class="pin-dot"></span>',
     iconSize: [46, 32],
@@ -1249,7 +1338,7 @@ function pinIcon(m) {
 function clusterIcon(cluster) {
   var n = cluster.getChildCount();
   return L.divIcon({
-    className: 'opa-cluster',
+    className: 'opa-cluster' + (cluster.getAllChildMarkers().some(pin => pin.options.museum.onShow) ? ' has-shows' : ''),
     html: '<span class="cl-stack">' +
             '<span class="cl cl-2"></span><span class="cl cl-1"></span>' +
             '<span class="cl cl-0">' + n + '</span>' +
@@ -1290,18 +1379,6 @@ function popupOptions() {
     className: 'opa-popup'
   };
 }
-// Телефон повернули — ширина карты другая, пересчитываем размеры карточек.
-function resizePopups() {
-  var o = popupOptions();
-  Object.keys(markers).forEach(function (id) {
-    var p = markers[id].getPopup();
-    if (!p) return;
-    p.options.maxWidth = o.maxWidth;
-    p.options.minWidth = o.minWidth;
-    if (p.isOpen()) p.update();
-  });
-}
-
 function addMarkers() {
   // Музеи одного города накладывались друг на друга: до Лувра нельзя было
   // дотянуться мышью из-за д’Орсе. Теперь близкие метки собираются в одну,
@@ -1323,7 +1400,7 @@ function addMarkers() {
   var group = [];
   MUSEUMS.forEach(function (m) {
     var marker = L.marker([m.lat, m.lon], {
-      icon: pinIcon(m),
+      museum: m, icon: pinIcon(m),
       title: m.name + (m.place ? ', ' + m.place : ''),
       alt: m.name
     });
@@ -1350,7 +1427,7 @@ function addMarkers() {
     }
     if (m.visits) {
       var vs = document.createElement('div');
-      vs.textContent = beenPhrase(m.visits);
+      vs.textContent = 'Автор ' + beenPhrase(m.visits).toLowerCase();
       html.appendChild(vs);
     }
     if (m.page) {
@@ -1367,8 +1444,10 @@ function addMarkers() {
     link.addEventListener('click', function (e) { e.preventDefault(); focusCard(m.id); });
     html.appendChild(link);
 
-    marker.bindPopup(html, popupOptions());
-    marker.on('click', function () { highlightCard(m.id); });
+    marker.on('click', function () { highlightCard(m.id); explore.open(m, marker, html); });
+    marker.on('keypress', function (e) {
+      if (e.originalEvent.key === 'Enter') marker.fire('click');
+    });
     markers[m.id] = marker;
     group.push(marker);
   });
@@ -1394,6 +1473,7 @@ function highlightCard(id) {
 }
 
 function focusCard(id) {
+  if (document.querySelector('.map-shell.fullscreen')) toggleMapFullscreen(document.querySelector('.map-expand'));
   highlightCard(id);
   var card = document.getElementById('museum-' + id);
   if (!card) return;
@@ -1404,12 +1484,17 @@ function focusCard(id) {
 function focusMuseum(id) {
   highlightCard(id);
   var marker = markers[id];
-  if (!map || !marker) return;
+  if (!map || !marker || !clusterGroup.hasLayer(marker)) return;
   markMarkerActive(id);
+  if (window.matchMedia('(max-width: 1000px)').matches) {
+    document.querySelector('.map-shell').scrollIntoView({block: 'center'});
+  }
 
   var show = function () {
     markMarkerActive(id);        // после раскрытия скопления элемент метки новый
-    marker.openPopup();
+    if (clusterGroup.hasLayer(marker) && document.getElementById('museum-' + id).classList.contains('active')) {
+      marker.fire('click');
+    }
   };
 
   // Метка может быть спрятана внутри скопления — сначала раскрываем его,
@@ -1458,11 +1543,10 @@ function plural(n, one, few, many) {
 }
 
 function applyMuseumFilter() {
-  var box = document.getElementById('search-value');
-  var query = (window.__museumQuery || '').toLowerCase().trim();
+  var query = document.getElementById('museum-search').value.toLowerCase().trim();
   var shown = 0;
   document.querySelectorAll('.museum-card').forEach(function (card) {
-    var match = !query || (card.dataset.search || '').indexOf(query) !== -1;
+    var match = (!query || card.dataset.search.includes(query)) && explore.matches(card);
     card.hidden = !match;
     if (match) shown++;
     // метки на карте фильтруются вместе со списком: убирать их надо из
@@ -1474,7 +1558,7 @@ function applyMuseumFilter() {
     }
   });
   var counter = document.getElementById('museum-found');
-  if (counter) counter.textContent = query ? shown + ' ' + plural(shown, 'музей', 'музея', 'музеев') : '';
+  explore.count(shown, counter, query);
   var empty = document.getElementById('museums-empty');
   if (empty) empty.hidden = shown !== 0;
 }
@@ -1486,6 +1570,7 @@ function sortMuseums(mode) {
     // Без точки на карте — всегда в конце, при любом порядке.
     var off = (a.dataset.mapped === '0') - (b.dataset.mapped === '0');
     if (off) return off;
+    if (mode === 'distance') return Number(a.dataset.distance) - Number(b.dataset.distance) || a.dataset.name.localeCompare(b.dataset.name, 'ru');
     if (mode === 'name') return a.dataset.name.localeCompare(b.dataset.name, 'ru');
     if (mode === 'country') {
       var ca = a.dataset.country || 'яяя', cb = b.dataset.country || 'яяя';
@@ -1496,11 +1581,13 @@ function sortMuseums(mode) {
   var frag = document.createDocumentFragment();
   cards.forEach(function (c) { frag.appendChild(c); });
   list.insertBefore(frag, document.getElementById('museums-empty'));
-  try { localStorage.setItem('museumSort', mode); } catch (e) {}
+  if (mode !== 'distance') try { localStorage.setItem('museumSort', mode); } catch (e) {}
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  explore.prepare();
   initMap();
+  explore.setup();
 
   // Пришли по ссылке museums.html#museum-… со страницы картины или из описи:
   // подсвечиваем нужный музей и подводим к нему карту.
@@ -1516,9 +1603,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (search) {
     var timer = null;
     search.addEventListener('input', function (e) {
-      var value = e.target.value;
       clearTimeout(timer);
-      timer = setTimeout(function () { window.__museumQuery = value; applyMuseumFilter(); }, 120);
+      timer = setTimeout(applyMuseumFilter, 120);
     });
   }
 
@@ -1526,19 +1612,19 @@ document.addEventListener('DOMContentLoaded', function () {
   if (sort) {
     var savedSort = null;
     try { savedSort = localStorage.getItem('museumSort'); } catch (e) {}
-    if (savedSort) { sort.value = savedSort; sortMuseums(savedSort); }
-    sort.addEventListener('change', function () { sortMuseums(this.value); });
+    if (['count','name','country'].includes(savedSort)) { sort.value = savedSort; sortMuseums(savedSort); }
+    sort.addEventListener('change', function () { explore.stopNear(); sortMuseums(this.value); applyMuseumFilter(); });
   }
 
   // Клик по карточке ведёт к метке. Ссылки внутри карточки не перехватываем.
   document.getElementById('museum-list').addEventListener('click', function (e) {
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button, summary, details')) return;
     var card = e.target.closest('.museum-card');
     if (card && card.dataset.mapped === '1') focusMuseum(card.dataset.id);
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || document.getElementById('museum-sheet').open) return;
     var shell = document.querySelector('.map-shell.fullscreen');
     if (shell) toggleMapFullscreen(document.querySelector('.map-expand'));
   });
@@ -1893,6 +1979,37 @@ def load_overrides(quiet=False):
     return overrides
 
 
+def map_exhibitions(museums, locations):
+    """Prefer explicit afisha links. Otherwise require a unique venue AND city."""
+    from sitebuild.afisha import load_afisha_catalog, _afisha_favorite_key
+    def norm(text):
+        return " ".join(text.casefold().replace("ё", "е").split())
+
+    by_place = defaultdict(list)
+    for name in museums:
+        city = locations.get(name, {}).get("city")
+        if city:
+            short = strip_parens(name).split(",")[0]
+            by_place[norm(short), norm(city)].append(name)
+    events = defaultdict(list)
+    for item in sorted(load_afisha_catalog()[0], key=lambda it: it["end"]):
+        name = (item.get("museum") or "").strip()
+        # A specific venue (including a named branch) with its own marker
+        # takes precedence over the parent museum. Never match by city alone.
+        venue = norm(item["venue"])
+        for label in dict.fromkeys([venue, venue.rsplit(",", 1)[-1].strip()]):
+            matches = by_place[label, norm(item["city"])]
+            if len(matches) == 1:
+                name = matches[0]
+                break
+        if name in museums:
+            events[slugify(name)].append({
+                **{k: item[k] for k in ("id", "title", "venue", "start", "end")},
+                "key": _afisha_favorite_key(item["id"]),
+            })
+    return events
+
+
 def generate_museums_page(retry_failed=False, offline=False):
     museums_dict, visits_dict = collect_places()
     if museums_dict is None:
@@ -1965,6 +2082,8 @@ def generate_museums_page(retry_failed=False, offline=False):
                     away[card].append((v, venue))
 
     # ---------------------------------------------------------- карточки
+    from sitebuild.passport_ids import get_passport_id, registry_aliases
+    events = map_exhibitions(museums_dict, locations)
     cards = []
     map_data = []
     found_locations = 0
@@ -2055,7 +2174,7 @@ def generate_museums_page(retry_failed=False, offline=False):
         # снимки из зала.
         visits_html = ""
         if been:
-            visits_html = (f'<div class="museum-visits"><h4>{been_phrase(len(been))}</h4>'
+            visits_html = (f'<div class="museum-visits"><h4>Автор {been_phrase(len(been)).lower()}</h4>'
                            f'<ul class="museum-visit-list">{"".join(visit_link(v) for v in been)}</ul></div>')
         if away.get(museum):
             elsewhere = sorted(away[museum], key=lambda pair: visit_order(pair[0]), reverse=True)
@@ -2088,9 +2207,12 @@ def generate_museums_page(retry_failed=False, offline=False):
         page = "" if (overrides.get(museum) or {}).get('skip') else museum_page(museum)
         page_html = (f'<p class="museum-page-more"><a class="museum-page-link" href="{h(page)}">'
                      f'Страница музея →</a></p>') if page else ""
+        passport = get_passport_id("museums", museum) if page else ""
+        works = " ".join(str(p["id"]) for p in posts if p.get("id"))
         card_lines = [
             f'<article class="museum-card" id="museum-{museum_id}" data-id="{museum_id}"',
             f'         data-search="{h(search_blob)}" data-count="{len(posts)}"',
+            f'         data-passport="{h(passport)}" data-works="{h(works)}"'
             f'         data-visits="{len(been)}"',
             f'         data-name="{h(museum.lower())}" data-country="{h(country.lower())}"',
             f'         data-mapped="{mapped}">',
@@ -2112,6 +2234,9 @@ def generate_museums_page(retry_failed=False, offline=False):
                 'id': museum_id, 'name': typo_ru(museum), 'place': loc_line,
                 'lat': lat, 'lon': lon, 'count': len(posts),
                 'visits': len(been), 'approx': approx, 'page': page,
+                'photos': [{'src': v['thumbs'][0], 'href': v['filename'],
+                            'alt': v.get('title') or museum} for v in been[:3]
+                           if v.get('thumbs') and v.get('filename')] if not thumbs else [],
             })
 
     total_paintings = sum(len(v) for v in museums_dict.values())
@@ -2169,12 +2294,29 @@ def generate_museums_page(retry_failed=False, offline=False):
     <option value="name">По названию</option>
     <option value="country">По стране</option>
   </select>
+  <button type="button" class="map-chip" id="map-near" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+    Рядом со мной</button>
+  <div class="map-filters" role="group" aria-label="Фильтры карты">
+    <button class="map-chip" type="button" data-filter="shows" aria-pressed="false"><i class="show-dot"></i>Идут выставки</button>
+    <button class="map-chip" type="button" title="Мои посещения из арт-паспорта" data-filter="been" aria-pressed="false">Был</button>
+    <button class="map-chip" type="button" data-filter="want" aria-pressed="false">Хочу посетить</button>
+    <button class="map-chip" type="button" data-filter="liked" aria-pressed="false">Есть любимые картины</button>
+    <button class="map-chip" type="button" id="map-reset" hidden>Сбросить всё</button>
+    <a class="map-passport" href="passport.html#museums">Арт-паспорт →</a>
+  </div>
+  <span id="map-notice" role="status" class="ym-hide-content"></span>
   <span id="museum-found" class="results-count" role="status" aria-live="polite"></span>
 </div>
 
 <div class="museums-layout">
   <div class="museums-map-col">
     <div class="map-shell">
+      <div class="map-area" hidden>
+        <button type="button" class="map-chip" id="map-here">Искать в этой области</button>
+        <button type="button" class="map-chip" id="map-anywhere" hidden>Везде</button>
+        <span id="area-count" role="status"></span>
+      </div>
       <div id="map"></div>
       <button type="button" class="map-expand" onclick="toggleMapFullscreen(this)"
               aria-label="Развернуть карту" title="Развернуть карту">⛶</button>
@@ -2190,6 +2332,12 @@ def generate_museums_page(retry_failed=False, offline=False):
   </div>
 </div>
 
+<dialog id="museum-sheet" aria-labelledby="sheet-name">
+  <div class="sheet-bar"><span aria-hidden="true"></span>
+    <button type="button" aria-label="Закрыть карточку">×</button>
+  </div>
+  <div class="sheet-body"></div>
+</dialog>
 {scroll_top_button()}
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster/leaflet.markercluster.js"></script>
@@ -2197,10 +2345,15 @@ def generate_museums_page(retry_failed=False, offline=False):
 {site_footer()}
 {SCROLL_TOP_JS}
 {COMMON_JS}
+{CLOUD_JS}
+<script src="passport-actions.js?v=20261229-1"></script>
 <script>
+const MAP_EVENTS = {script_json(events, ensure_ascii=False)};
+const MUSEUM_ALIASES = {script_json(registry_aliases()["museums"], ensure_ascii=False)};
 const MUSEUMS = {script_json(map_data, ensure_ascii=False)};
 {MAP_LAYERS_JS}
 {MUSEUMS_JS}
+{Path(__file__).with_name("sitebuild").joinpath("map_explore.js").read_text(encoding="utf-8")}
 </script>
 </body></html>"""
 

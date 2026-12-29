@@ -36,12 +36,21 @@
     var label=str(v,300), aliases=catalog.aliases&&catalog.aliases[kind]||{};
     return Object.prototype.hasOwnProperty.call(aliases,label) ? aliases[label] : label;
   }
+  // A separate namespace in the existing v3 museum key space keeps plans
+  // compatible with the deployed server without counting them as visits.
+  var PLAN='want:';
   function normalize(raw){
     var d=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
     var out={artists:cleanArray(d.artists,1000).map(function(v){return canonical('artists',v);}),
       museums:cleanArray(d.museums,1000).map(function(v){return canonical('museums',v);}),
       originals:cleanArray(d.originals,3000),collections:[],visits:[],sightings:[],exhibitions:[]};
     out.artists=cleanArray(out.artists,1000);out.museums=cleanArray(out.museums,1000);
+    var plans=cleanArray(d.museumPlans,1000);
+    out.museums=out.museums.filter(function(k){
+      if(!k.startsWith(PLAN))return true;
+      plans.push(k.slice(PLAN.length));return false;
+    });
+    out.museumPlans=cleanArray(plans.filter(id),1000);
     if(Array.isArray(d.collections))d.collections.slice(0,50).forEach(function(c){
       if(!c||!id(c.id)||!str(c.name,60)||out.collections.some(function(x){return x.id===c.id;}))return;
       out.collections.push({id:c.id,name:str(c.name,60),description:str(c.description,500),
@@ -68,6 +77,7 @@
   function records(raw){
     var d=normalize(raw),m=Object.create(null);
     KINDS.forEach(function(k){d[k].forEach(function(v){m[k+'|'+v]='1';});});
+    d.museumPlans.forEach(function(k){m['museums|'+PLAN+k]='1';});
     d.collections.forEach(function(c){
       m['collections|'+c.id]=JSON.stringify({name:c.name,description:c.description,cover:c.cover});
       c.works.forEach(function(w,i){m['collection_work|'+c.id+'|'+w]=String(i+1);});
@@ -79,10 +89,14 @@
   }
   function fromRecords(map){
     var o={artists:[],museums:[],originals:[],collections:[],visits:[],sightings:[],exhibitions:[]};
+    o.museumPlans=[];
     var byColl=Object.create(null),parts=[],ranks=Object.create(null);
     Object.keys(map||{}).forEach(function(k){
       var pos=k.indexOf('|');if(pos<1||map[k]===null||map[k]===undefined)return;
       var kind=k.slice(0,pos),ident=k.slice(pos+1),value=map[k];
+      if(kind==='museums'&&ident.startsWith(PLAN)&&value==='1'){
+        o.museumPlans.push(ident.slice(PLAN.length));return;
+      }
       if(KINDS.includes(kind)&&value==='1'){o[kind].push(ident);return;}
       if(kind==='collection_work'){parts.push([ident,value]);return;}
       if(kind==='collections'){
@@ -121,13 +135,15 @@
     emit('opa:passport-change');return true;
   }
   function toggle(kind, value){
-    if(!KINDS.includes(kind)||!value)return false;
+    if(kind==='museumPlans'){
+      if(!id(value))return false;
+    }else if(!KINDS.includes(kind)||!value)return false;
     var d=read(),key=kind==='artists'||kind==='museums'?canonical(kind,value):String(value);
     var i=d[kind].indexOf(key);if(i<0)d[kind].push(key);else d[kind].splice(i,1);
     return write(d);
   }
   function selected(kind,value){
-    if(!KINDS.includes(kind))return false;
+    if(!KINDS.includes(kind)&&kind!=='museumPlans')return false;
     var key=kind==='artists'||kind==='museums'?canonical(kind,value):String(value);
     return read()[kind].includes(key);
   }

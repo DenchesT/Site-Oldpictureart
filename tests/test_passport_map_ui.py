@@ -32,7 +32,7 @@ class PassportMapUITest(unittest.TestCase):
 
     def test_updated_asset_urls(self):
         self.assertIn('passport.css?v=20261109-2', PY)
-        self.assertIn('passport.js?v=20261109-2', PY)
+        self.assertIn('passport.js?v=20261229-1', PY)
 
 if __name__ == '__main__':
     unittest.main()

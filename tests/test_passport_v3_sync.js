@@ -39,6 +39,15 @@ async function tests(){
  assert.ok(cloud.get('yandex:1').has('collections|c-first'));
  assert.ok(cloud.get('yandex:1').has('collection_work|c-first|p001'));
  await b.api.sync();assert.ok(b.api.read().collections[0].works.includes('p001'));
+ // Museum plans never count as visits.
+ assert.ok(a.api.toggle('museumPlans','m_plan'));
+ await a.api.sync();await b.api.sync();
+ assert.ok(cloud.get('yandex:1').has('museums|want:m_plan'));
+ assert.deepEqual([...b.api.read().museumPlans],['m_plan']);
+ assert.deepEqual([...b.api.read().museums],['m_fixed']);
+ b.api.toggle('museumPlans','m_plan');await b.api.sync();await a.api.sync();
+ assert.deepEqual([...a.api.read().museumPlans],[]);
+ assert.deepEqual([...a.api.normalize({museums:['want:m_legacy']}).museumPlans],['m_legacy']);
  // Two devices go offline and add separate paintings to the same collection.
  a.offline(true);b.offline(true);
  st=a.api.read();st.collections[0].works.push('p002');a.api.write(st);

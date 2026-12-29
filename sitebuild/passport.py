@@ -128,8 +128,8 @@ def render_passport_page(posts, visits, exhibitions=None):
 <script>window.OPA_PASSPORT_DATA={payload};</script>
 {_afisha_favorites_script(events)}
 {AUTH_JS}
-<script src="passport-actions.js" defer></script>
-<script src="passport.js?v=20261109-2" defer></script>
+<script src="passport-actions.js?v=20261229-1" defer></script>
+<script src="passport.js?v=20261229-1" defer></script>
 </body></html>'''
 
 

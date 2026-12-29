@@ -165,15 +165,11 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
   }
 
   // --------------------------------------- карточка метки на телефоне
-  // На телефоне карточка музея шириной во всю карту залезала под кнопки
-  // в углах: начало названия пряталось за «+», крестик уезжал за край.
-  // А строка под названием повторяла само название — город брался из
-  // адреса геокодера, где первым стоит сам объект.
+  // На телефоне вместо попапа над меткой открывается нижняя панель.
   const boxOf = (pg, sel) => pg.evaluate(s => {
     const e = document.querySelector(s); if (!e) return null;
     const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom };
   }, sel);
-  const cross = (a, b) => a && b && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
   for (const [w, h] of [[390, 844], [320, 640]]) {
     const pctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
     const pp = await pctx.newPage();
@@ -185,22 +181,17 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
       focusMuseum(card.dataset.id);
     });
     await pp.waitForTimeout(1800);
-    const pop = await boxOf(pp, '.leaflet-popup');
-    const mapBox = await boxOf(pp, '#map');
-    const zoom = await boxOf(pp, '.leaflet-control-zoom');
-    const layersBox = await boxOf(pp, '.leaflet-control-layers');
-    const close = await boxOf(pp, '.leaflet-popup-close-button');
-    ok(`${w}px: карточка метки открылась`, !!pop);
-    ok(`${w}px: карточка не залезает под «+ / −»`, pop && !cross(pop, zoom),
-       pop && zoom ? `карточка ${Math.round(pop.l)}…${Math.round(pop.r)}, кнопки до ${Math.round(zoom.r)}` : '');
-    ok(`${w}px: и под выбор подложки`, pop && !cross(pop, layersBox),
-       pop && layersBox ? `карточка до ${Math.round(pop.r)}, кнопка с ${Math.round(layersBox.l)}` : '');
-    ok(`${w}px: крестик закрытия внутри карты`, close && mapBox && close.l >= mapBox.l && close.r <= mapBox.r && close.t >= mapBox.t,
-       close && mapBox ? `${Math.round(close.l)}…${Math.round(close.r)} при карте ${Math.round(mapBox.l)}…${Math.round(mapBox.r)}` : '');
+    const pop = await boxOf(pp, '#museum-sheet[open]');
+    const close = await boxOf(pp, '.sheet-bar button');
+    const vp = await pp.evaluate(() => ({w:innerWidth,h:innerHeight}));
+    ok(w+'px: панель у нижнего края', pop && Math.abs(pop.b-vp.h)<2);
+    ok(w+'px: карточка помещается на экране',pop && pop.l>=0 && pop.r<=vp.w && pop.t>0);
+    ok(w+'px: закрытие доступно внутри панели',close && pop && close.l>=pop.l && close.r<=pop.r && close.t>=pop.t);
     const txt = await pp.evaluate(() => ({
-      title: document.querySelector('.leaflet-popup-content b').textContent,
-      place: (document.querySelector('.leaflet-popup-content .popup-place') || {}).textContent || '',
+      title: document.querySelector('#sheet-name').textContent,
+      place: document.querySelector('#museum-sheet .museum-location').textContent.trim(),
     }));
+    ok(w+'px: открыт нужный музей',txt.title.includes('Нижегородский'));
     ok(`${w}px: под названием город, а не снова название`, txt.place === 'Нижний Новгород, Россия', txt.place);
     await pctx.close();
   }

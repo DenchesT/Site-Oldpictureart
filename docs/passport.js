@@ -305,7 +305,21 @@
     append(panel,heading(isMuseum?'Мои музеи':'Любимые художники'),
       text(isMuseum?'Отметьте музеи, в которых бывали, или сразу добавьте посещение с датой.':
         'Отмечайте любимых художников. Их картины не добавляются в избранное автоматически.'));
-    if(isMuseum)append(panel,btn('+ Новое посещение',function(){visitDialog();},'passport-primary'));
+    if(isMuseum){
+      var tools=el('div','passport-inline-actions');
+      append(tools,btn('+ Новое посещение',function(){visitDialog();},'passport-primary'),
+        link('Карта собраний','museums.html'));
+      append(panel,tools);
+      if(d.museumPlans.length){
+        append(panel,heading('Хочу посетить'));
+        d.museumPlans.forEach(function(k){
+          var m=findMuseum(k);
+          append(panel,append(el('div','passport-dir-row'),link(m.name,m.href),
+            btn('Убрать из планов',function(){API.toggle('museumPlans',k);},'passport-remove')));
+        });
+        append(panel,heading('Все музеи'));
+      }
+    }
     var sorted=source.slice().sort(function(a,b){return Number(chosen.includes(b.id))-Number(chosen.includes(a.id))||a.name.localeCompare(b.name,'ru');});
     var renderRow=function(entry){
       var row=el('div','passport-dir-row'),buttons=el('div','passport-inline-actions');
@@ -313,7 +327,15 @@
       append(buttons,btn(active?'✓ Отмечено':isMuseum?'+ Был здесь':'+ Любимый',function(){
         if(API.toggle(kind,entry.id)){var pos=window.scrollY;var query=panel.querySelector('.passport-search')?.value||'';
           render();var next=panel.querySelector('.passport-search');if(next){next.value=query;next.dispatchEvent(new Event('input'));}window.scrollTo(0,pos);}},'passport-toggle'+(active?' is-checked':'')));
-      if(isMuseum)append(buttons,btn('+ В дневник',function(){visitDialog(null,entry.id);}));
+      if(isMuseum){
+        var planned=d.museumPlans.includes(entry.id);
+        append(buttons,btn(planned?'✓ В планах':'Хочу посетить',function(){
+          var q=panel.querySelector('.passport-search').value;
+          API.toggle('museumPlans',entry.id);
+          var input=panel.querySelector('.passport-search');
+          input.value=q;input.dispatchEvent(new Event('input'));
+        },'passport-toggle'+(planned?' is-checked':'')),btn('+ В дневник',function(){visitDialog(null,entry.id);}));
+      }
       append(row,link(entry.name,entry.href||'#'),buttons);return row;
     };
     renderRow.search=function(entry){return [entry.name,entry.city,entry.country].filter(Boolean).join(' ');};
