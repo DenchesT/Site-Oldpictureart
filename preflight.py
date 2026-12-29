@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 from generate_map import map_warnings, place_address, place_site
 from generate_quiz import SCHOOL_NAMES, school_of
 from site_common import visit_places
-from sitebuild.catalog import afisha_id, catalog_stamp, problems
+from sitebuild.catalog import afisha_id, catalog_stamp, problems, valid_url
 from sitebuild.safety import publishable
 
 ROOT = Path(__file__).resolve().parent
@@ -97,15 +97,6 @@ def unique(pairs):
             raise ValueError(f'повторяется ключ {k!r}')
         result[k] = v
     return result
-
-
-def valid_url(url):
-    try:
-        p = urlsplit(url)
-        return bool(p.scheme in ('https', 'http') and p.hostname and not p.username and
-                    not any(ch.isspace() for ch in url))
-    except (ValueError, TypeError, AttributeError):
-        return False
 
 
 class LocalLinks(HTMLParser):
@@ -213,8 +204,6 @@ def validate(names, data):
             note = item.get('note', '')
             if not isinstance(note, str):
                 errors.append(f"{where} — {item['title']}: заметка должна быть строкой")
-            if not valid_url(item['url']):
-                errors.append(where + ' — ошибка в URL')
             key = afisha_id(item)
             if key in seen:
                 errors.append(f'{where} и {seen[key]} — одинаковый идентификатор {key}')

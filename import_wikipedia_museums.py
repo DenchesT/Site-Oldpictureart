@@ -19,8 +19,10 @@ import re
 import shutil
 import sys
 import time
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
+
+from sitebuild.catalog import valid_url
 
 BASE = Path(__file__).resolve().parent
 WIKI_API = "https://ru.wikipedia.org/w/api.php"
@@ -155,13 +157,13 @@ def wikidata_enrich(entries):
                     if dv is not None:
                         yield dv
             if not entry.get("website"):
-                for url in vals("P856"):
-                    if isinstance(url,str) and urlsplit(url).scheme=="https" and urlsplit(url).netloc:
-                        entry["website"]=url; entry["url"]=url
-                        entry["website_source"]="Wikidata P856 (не проверено вручную)"
-                        entry["review_status"]="официальный сайт из Wikidata — проверить"
-                        stats["sites_from_wikidata"]+=1
-                        break
+                sites = [url for url in vals("P856") if valid_url(url)]
+                if sites:
+                    url = next((s for s in sites if s.lower().startswith("https://")), sites[0])
+                    entry["website"] = entry["url"] = url
+                    entry["website_source"]="Wikidata P856 (не проверено вручную)"
+                    entry["review_status"]="официальный сайт из Wikidata — проверить"
+                    stats["sites_from_wikidata"]+=1
             if not entry.get("address"):
                 for addr in list(vals("P6375"))+list(vals("P969")):
                     address=addr.get("text") if isinstance(addr,dict) else addr

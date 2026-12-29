@@ -36,6 +36,17 @@ class Venues(unittest.TestCase):
         self.assertEqual(self.event, copy)
         lookup.enrich.assert_called_once()
 
+    def test_http_only_museum(self):
+        home = 'http://museum.example/'
+        point = {'details': {'site': home + 'old'}}
+        get = Mock(side_effect=[dict(status='HTTP 404'), dict(status='доступна', final=home)])
+        verify_website(point, fresh=True, fetch=get)
+        get.assert_called_with(home, timeout=5)
+        self.assertEqual(point['details']['site'], home)
+        source = dict(museum='Музей', city='Калуга', site=home)
+        supplement([self.event], [source], {}, self.path, offline=True)
+        self.assertEqual(self.event['museum_site'], home)
+
     def test_broken_website_falls_back_to_checked_homepage(self):
         point = {'details': {'site': 'https://museum.example/old'}}
         get = Mock(side_effect=[dict(status='HTTP 404'),

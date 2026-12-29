@@ -2,7 +2,7 @@
 """Афиша: крупные выставки в России и в мире (afisha.json → afisha.html).
 
   • запись с ошибкой (нет поля, дата не ГГГГ-ММ-ДД, конец раньше начала,
-    ссылка не https, дубль) пропускается, а сборка говорит, что не так;
+    некорректная ссылка, дубль) пропускается, а сборка говорит, что не так;
   • на день сборки: идущие — по дате закрытия, будущие — по дате открытия,
     закончившиеся и те, что откроются нескоро, на страницу не попадают;
   • «Россия» — country «Россия», остальное — «Мир»;
@@ -16,7 +16,7 @@
   • «Был — снимки и впечатления» и обратная ссылка «Сейчас в афише»;
   • разметка ExhibitionEvent для поисковиков;
   • ссылки выставок проверяются раз в неделю, нерабочие — в журнал;
-  • сам afisha.json в порядке: без ошибок, ссылки https, даты разумные,
+  • сам afisha.json в порядке: без ошибок, ссылки HTTP или HTTPS, даты разумные,
     у каждой записи есть эпоха.
 
 Запуск:  python tests/test_afisha.py
@@ -39,6 +39,7 @@ sys.argv = ["build_site.py"]
 import build_site as bs  # noqa: E402
 import site_common as sc  # noqa: E402
 from sitebuild import afisha as af  # noqa: E402
+from sitebuild.catalog import valid_url  # noqa: E402
 
 results = []
 
@@ -77,13 +78,16 @@ _js_list = lambda name: set(re.findall(r"'([^']+)'", re.search(r"const " + name 
 ok("списки городов в test_afisha.js — те же, что MOSCOW_AREA и SPB_AREA",
    _js_list("MOSCOW") == af.MOSCOW_AREA and _js_list("SPB") == af.SPB_AREA)
 ok("ссылка не http(s) — замечание", any("url" in p for p in af.problems(item("Моне", url="www.example.org"))))
+for bad in ("http://", "https:///show", "http://host name", "http://museum.example:bad", "javascript:void(0)"):
+    ok("некорректная ссылка отклонена", bool(af.problems(item("Моне", url=bad))), bad)
 
 tmp = tempfile.mkdtemp()
 try:
     path = os.path.join(tmp, "afisha.json")
     data = {"updated": "2026-10-19", "exhibitions": [
         item("Идёт в Париже", end="2026-11-30", museum="Музей д’Орсе, Париж", title_orig="En cours"),
-        item("Последние дни", end="2026-10-22"),
+        item("Последние дни", end="2026-10-22", url="http://museum.example/show",
+             museum_site="http://museum.example/"),
         item("Закрылась", start="2026-01-01", end="2026-09-30"),
         item("Давно закрылась", start="2025-01-01", end="2025-06-30", lat=48.12345, lon=2.34567),
         item("Скоро откроется", start="2026-11-20", end="2027-03-01"),
@@ -120,6 +124,8 @@ try:
     # ---------- страница ----------
     known = {"Государственный Русский музей, Санкт-Петербург"}
     page = af.render_afisha_page(items, updated, known, TODAY)
+    ok("ссылки на выставку и музей без HTTPS сохраняются",
+       'href="http://museum.example/show"' in page and 'href="http://museum.example/"' in page)
     ok("на странице идущие и будущие", "Идёт в Париже" in page and "Скоро откроется" in page and "Репин" in page)
     ok("прошедшие выставки и дальние анонсы доступны на странице", "Закрылась" in page and "Откроется нескоро" in page)
     ok("архив имеет отдельный список", 'id="afisha-archive"' in page and 'data-status="archive"' in page)
@@ -229,7 +235,8 @@ try:
     ev = next((e for e in events if e["name"] == "Последние дни"), {})
     ok("…даты, место с адресом, ссылка", ev.get("startDate") == "2026-09-01" and ev.get("endDate") == "2026-10-22"
        and ev.get("location", {}).get("address", {}).get("addressLocality") == "Париж"
-       and ev.get("url", "").startswith("https://"), str(ev))
+       and ev.get("url") == "http://museum.example/show"
+       and ev.get("location", {}).get("url") == "http://museum.example/", str(ev))
     ok("…точные координаты — в разметке", ev.get("location", {}).get("geo", {}).get("latitude") == 48.86)
     ev_rough = next((e for e in events if e["name"] == "Скоро откроется"), {})
     ok("…приблизительные (по городу) — нет", "geo" not in ev_rough.get("location", {}), str(ev_rough))
@@ -455,8 +462,8 @@ if os.path.exists("docs/afisha.html"):
 items, errors, updated = af.load_afisha()
 ok("afisha.json читается без ошибок", items and not errors, "; ".join(errors[:3]))
 ok("в нём и Россия, и мир", any(af.region(x) == "russia" for x in items) and any(af.region(x) == "world" for x in items))
-ok("все ссылки — https", all(x["url"].startswith("https://") for x in items),
-   ", ".join(x["title"] for x in items if not x["url"].startswith("https://")))
+bad_urls = [x["title"] for x in items if not valid_url(x["url"])]
+ok("ссылки выставок — полные адреса HTTP или HTTPS", not bad_urls, ", ".join(bad_urls))
 ok("якоря не повторяются", len({x["id"] for x in items}) == len(items))
 long_note = "Описание выставки. " * 100 + "Последняя строка."
 long_item = item("Выставка", note=long_note)

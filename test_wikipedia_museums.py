@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location("opa_museums",ROOT/"import_wikipedia_museums.py")
@@ -20,7 +21,7 @@ def test_data():
     assert len(reviewed)==115 # 113 direct + Tretyakov + Russian Museum
     addressed = [x for x in reviewed if x.get('address')]
     assert len(addressed) >= 18
-    assert all(x['url'].startswith('https://') and x['address_source'].startswith('https://') for x in reviewed if x.get('address'))
+    assert all(m.valid_url(x['url']) and m.valid_url(x['address_source']) for x in reviewed if x.get('address'))
     by_name = {x['museum']: x for x in reviewed}
     assert by_name['Спасское (музей)']['address'].startswith('Центральная улица, 4а')
     assert by_name['Музей Баксы']['address'].startswith('Bayraktar Köyü')
@@ -40,8 +41,20 @@ def test_data():
         from datetime import date
         assert date.fromisoformat(item['start'])<=date.fromisoformat(item['end'])
         assert set(['title','venue','city','country','start','end','url']).issubset(item)
-        assert item['source'].startswith('https://')
+        assert m.valid_url(item['source'])
     print(f'OK: источник, 113 статей, {len(addressed)} адресов, исключения, 5 выставок, отсутствие дублей')
+
+
+def test_website_protocols():
+    http, https = 'http://museum.example/', 'https://museum.example/'
+    for urls, expected in [([http], http), ([http, https], https)]:
+        entry = {'museum': 'Музей'}
+        pages = [{'title': 'Музей', 'pageprops': {'wikibase_item': 'Q1'}}]
+        claims = [{'mainsnak': {'datavalue': {'value': url}}} for url in urls]
+        replies = [{'query': {'pages': pages}}, {'entities': {'Q1': {'claims': {'P856': claims}}}}]
+        with patch.object(m, 'request_json', side_effect=replies):
+            m.wikidata_enrich([entry])
+        assert entry['website'] == entry['url'] == expected
 
 
 def test_installer():
@@ -93,4 +106,4 @@ def test_archived_exhibitions():
 
 
 if __name__=='__main__':
-    test_data();test_installer();test_archived_exhibitions()
+    test_data();test_website_protocols();test_installer();test_archived_exhibitions()

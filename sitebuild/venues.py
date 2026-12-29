@@ -4,8 +4,8 @@ from datetime import date
 import hashlib
 import logging
 from pathlib import Path
-import re
 
+from .catalog import valid_url
 from .text import load_json, save_json
 
 logger = logging.getLogger('build_site')
@@ -62,9 +62,9 @@ def verify_website(point, *, fresh, fetch=None):
         parts = urlsplit(candidate)
         # Берём главную страницу на том же домене, только если она сама доступна.
         if parts.path.strip('/'):
-            home = f'https://{parts.netloc}/'
+            home = f'{parts.scheme}://{parts.netloc}/'
             result = fetch(home, timeout=5)
-    if result['status'] == 'доступна' and result['final'].startswith('https://'):
+    if result['status'] == 'доступна' and valid_url(result.get('final')):
         details['site'] = result['final']
         details.pop('site_candidate', None)
     else:
@@ -139,7 +139,7 @@ def supplement(items, sources, coords, path, *, offline=False, today=None, looku
             item['address'] = address or found['address']
             item['auto_address'] = not bool(address)
         website = site or found.get('site') or ''
-        if not item.get('museum_site') and re.fullmatch(r'https://[^\s/]+\.[^\s]+', website):
+        if not item.get('museum_site') and valid_url(website):
             item['museum_site'] = website
             item['auto_site'] = not bool(site)
     if changed:

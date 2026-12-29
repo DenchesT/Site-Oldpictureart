@@ -3,7 +3,7 @@ from datetime import date
 import hashlib
 import json
 from pathlib import Path
-import re
+from urllib.parse import urlsplit
 
 from site_common import latin_slug
 
@@ -18,6 +18,19 @@ def _iso(s):
         return date.fromisoformat(str(s))
     except (TypeError, ValueError):
         return None
+
+
+def valid_url(url):
+    """Ссылки на внешние страницы выставок, музеев и источников."""
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 for c in url):
+        return False
+    try:
+        parts = urlsplit(url)
+        return bool(parts.scheme in ('https', 'http') and parts.hostname
+                    and parts.username is None and '\\' not in parts.netloc
+                    and parts.port != 0)
+    except ValueError:
+        return False
 
 
 def problems(item):
@@ -35,8 +48,8 @@ def problems(item):
         out.append(f"end не дата ГГГГ-ММ-ДД: {item.get('end')}")
     if start and end and end < start:
         out.append("end раньше start")
-    if item.get("url") and not re.match(r"https?://", str(item["url"])):
-        out.append("url должен начинаться с https://")
+    if item.get("url") and not valid_url(item["url"]):
+        out.append("url должен быть полным адресом http:// или https://")
     if ("lat" in item) != ("lon" in item):
         out.append("lat и lon пишутся парой")
     elif "lat" in item:
@@ -76,4 +89,4 @@ def stamp_for(path):
                          json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else None)
 
 
-__all__ = ["AREAS", "REQUIRED", "EPOCHS", "afisha_id", "problems", "catalog_stamp", "stamp_for"]
+__all__ = ["AREAS", "REQUIRED", "EPOCHS", "afisha_id", "valid_url", "problems", "catalog_stamp", "stamp_for"]

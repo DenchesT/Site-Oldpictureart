@@ -33,7 +33,7 @@ from site_common import (
     BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS, script_json,
 )
 from .config import OUTPUT_DIR
-from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for
+from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for, valid_url
 from .text import load_json, plural_ru, save_json
 from .html import jsonld_script, tidy
 from .images import size_attrs
@@ -406,7 +406,7 @@ def afisha_jsonld(items, coords):
         if it.get("address"):
             postal["streetAddress"] = it["address"]
         loc = {"@type": "Museum", "name": it["venue"], "address": postal}
-        if it.get("museum_site"):
+        if valid_url(it.get("museum_site")):
             loc["url"] = it["museum_site"]
         c = (coords or {}).get(it["id"])
         if c and not c[2]:
@@ -487,7 +487,7 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
     site_label = 'Сайт по данным карты' if item.get('auto_site') else 'Официальный сайт музея'
     external = (f'<a class="afisha-venue-site" href="{h(museum_site)}" target="_blank" rel="noopener">'
                 f'{site_label} ↗</a>'
-                if re.match(r"^https://[^/]+", museum_site) else "")
+                if valid_url(museum_site) else "")
     links = " · ".join(x for x in (link, external) if x)
     prefix = "Адрес по данным карты" if item.get("auto_address") else "Адрес"
     address = (f'<p class="afisha-address">{prefix}: {h(item["address"])}</p>'
