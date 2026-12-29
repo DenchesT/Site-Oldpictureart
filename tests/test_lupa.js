@@ -284,6 +284,67 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
     await swipeT(-20);
     ok('короткое движение не листает', (await count()) === first, first);
     ok('нет ошибок JS при листании', terrs.length === 0, terrs.join(' | '));
+    // Задерживаем крупную копию первого снимка до перехода на второй.
+    // Проверяем даже краткие возвраты старого src, а не только итоговый кадр.
+    await tp.keyboard.press('Escape');
+    let release, intercepted = false;
+    const gate = new Promise(resolve => { release = resolve; });
+    await tp.route('**/*', async route => {
+      if (new URL(route.request().url()).searchParams.get('test') === 'slow') {
+        intercepted = true;
+        await gate;
+      }
+      await route.continue().catch(() => {});
+    });
+    await tp.reload();
+    // Уникальный URL: браузер уже мог декодировать первый кадр при проверке свайпа.
+    const firstLarge = await tp.locator('a.painting-link').first().evaluate(a => {
+      const src = new URL(a.dataset.view || a.href, location.href);
+      src.searchParams.set('test', 'slow');
+      return a.dataset.view = src.href;
+    });
+    await tp.locator('a.painting-link').first().dispatchEvent('click');
+    await tp.waitForSelector('.lupa-stage:not(.loading) .lupa-img');
+    for (let i = 0; i < 40 && !intercepted; i++) await tp.waitForTimeout(50);
+    ok('задержан запрос крупной копии', intercepted);
+    await tp.keyboard.press('ArrowRight');
+    await tp.waitForSelector('.lupa-stage:not(.loading) .lupa-img');
+    await tp.evaluate(() => {
+      window.seenFrames = [];
+      new MutationObserver(records => records.forEach(r => {
+        for (const n of r.addedNodes) if (n.matches?.('.lupa-img')) window.seenFrames.push(n.src);
+        if (r.type === 'attributes' && r.target.matches('.lupa-img')) window.seenFrames.push(r.target.src);
+      })).observe(document.querySelector('.lupa-stage'), {childList:true, attributes:true, subtree:true, attributeFilter:['src']});
+    });
+    release();
+    await tp.waitForTimeout(500);
+    ok('запоздавшая копия не заменяет выбранный снимок', await tp.evaluate(src => {
+      const selected = document.querySelectorAll('a.painting-link')[1];
+      return !window.seenFrames.includes(src) && document.querySelector('.lupa-img').src ===
+        new URL(selected.dataset.view || selected.href, location.href).href;
+    }, firstLarge));
+    // На сенсорном экране небольшой жест должен давать небольшое увеличение.
+    const client = await t.newCDPSession(tp);
+    const width = () => tp.locator('.lupa-img').evaluate(el => el.getBoundingClientRect().width);
+    const touch = (type, ...xs) => client.send('Input.dispatchTouchEvent', {
+      type, touchPoints: xs.map((x, id) => ({x, y: 350, id}))
+    });
+    const originalWidth = await width();
+    await touch('touchStart', 120, 220);
+    await touch('touchMove', 115, 225);
+    await touch('touchMove', 110, 230);
+    await touch('touchEnd');
+    const delta = await width() / originalWidth;
+    ok('плавный щипок без скачка масштаба', delta > 1.1 && delta < 1.2, String(delta));
+    const zoomBeforeTap = await width();
+    await tp.locator('.lupa [data-act="in"]').tap();
+    await tp.waitForTimeout(300);
+    const step = await width() / zoomBeforeTap;
+    ok('одно нажатие плюса на телефоне даёт один шаг', Math.abs(step - 1.22) < 0.02, String(step));
+    await tp.locator('.lupa [data-act="out"]').tap();
+    await tp.waitForTimeout(300);
+    ok('минус возвращает прежний масштаб', Math.abs(await width() - zoomBeforeTap) < 1);
+    ok('при смене снимка и масштаба нет ошибок JS', terrs.length === 0, terrs.join(' | '));
     await t.close();
   }
 

@@ -29,7 +29,7 @@ from html import escape as h
 
 from .safety import write_generated
 from site_common import (
-    head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, SCROLL_TOP_JS,
+    gallery_brand, head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, SCROLL_TOP_JS,
     BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS, script_json,
 )
 from .config import OUTPUT_DIR
@@ -1418,7 +1418,7 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
 {head}
 </head><body class="tag-page afisha-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="museums.html" class="back">Карта собраний</a>
   {theme_button('theme-toggle-inline')}
   <button type="button" id="auth-btn" class="topbar-btn" aria-label="Войти">Войти</button>

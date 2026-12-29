@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 
 from sitebuild.safety import write_generated
-from site_common import (head_common, theme_button, site_footer, COMMON_JS, BASE_URL,
+from site_common import (gallery_brand, head_common, theme_button, site_footer, COMMON_JS, BASE_URL,
                          split_title_date, date_years, script_json)
 
 META_FILE = "posts_meta.json"
@@ -739,12 +739,15 @@ def generate_quiz_page():
 </style>
 </head><body class="quiz-page">
 <div class="quiz-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   {theme_button('theme-toggle-inline')}
 </div>
+<header class="artist-head quiz-head">
+  <p class="eyebrow">Проверка знаний</p>
+  <h1 id="quiz-heading">Квиз: угадай художника</h1>
+</header>
 <div class="quiz-wrapper">
   <div class="quiz-container">
-    <h1 id="quiz-heading">Квиз: угадай художника</h1>
     <div class="view-switch quiz-modes" role="group" aria-label="Что угадывать">
       <button type="button" data-mode="artist" aria-pressed="true">Художник</button>
       <button type="button" data-mode="year" aria-pressed="false">Десятилетие</button>

@@ -14,7 +14,7 @@ from .safety import write_generated
 from . import artwork, gallery
 from .similarity import visual_matches
 from site_common import (
-    head_common, scroll_top_button, theme_button, site_footer, TELEGRAM_URL, TELEGRAM_NAME,
+    gallery_brand, head_common, scroll_top_button, theme_button, site_footer, TELEGRAM_URL, TELEGRAM_NAME,
     hires_url, COMMON_JS, SCROLL_TOP_JS, LUPA_JS, TOAST_JS, SHARE_JS, AUTH_JS, CLOUD_JS,
     BASE_URL, has_visits,
 )
@@ -181,7 +181,7 @@ def render_post_page(post, all_posts=None):
 </head><body class="post-page">
 <a href="#main" class="skip-link">К содержанию</a>
 <div class="post-topbar">
-  <a href="./" class="topbar-back"><span class="work-brand">Old Picture Art</span><span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span></a>
+  {gallery_brand(artwork=True)}
   <div class="post-topbar-right">
     <button type="button" onclick="goRandom()" class="topbar-btn" aria-label="Случайная картина" title="Случайная картина"><span class="icon-random" aria-hidden="true"></span></button>
     <button type="button" data-share-btn onclick="sharePage(this)" class="topbar-btn" aria-label="Поделиться" title="Поделиться" aria-haspopup="menu"><span class="icon-share" aria-hidden="true"></span></button>
@@ -345,11 +345,12 @@ def render_tag_page(tag, posts, cat_no=None, cat_width=3):
 {head}
 </head><body class="tag-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   {theme_button('theme-toggle-inline')}
 </div>
 {scroll_top_button()}
-<h1>#{h(tag)} <span class="tag-count">({len(posts)})</span></h1>
+<p class="eyebrow">Подборка</p>
+  <h1>#{h(tag)} <span class="tag-count">({len(posts)})</span></h1>
 <div class="grid list">{''.join(cards)}</div>
 {site_footer()}
 {SCROLL_TOP_JS}

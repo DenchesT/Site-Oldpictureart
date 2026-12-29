@@ -721,6 +721,16 @@ def scroll_top_button():
             'aria-label="Наверх" title="Наверх"><span class="icon-arrow-up" aria-hidden="true"></span></button>')
 
 
+def gallery_brand(*, artwork=False, compact=False):
+    """Ссылка на главную во внутренних разделах и в карточках работ."""
+    link = "topbar-back" if artwork else "back"
+    caption = "" if compact else (
+        '<span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span>')
+    return (f'<a href="./" class="{link} site-brand" aria-label="Old Picture Art — в галерею">'
+            '<span class="icon-logo" aria-hidden="true"></span>'
+            f'<span class="work-brand">Old Picture Art</span>{caption}</a>')
+
+
 def theme_button(extra_class=""):
     """Кнопка переключения темы для страниц без сайдбара."""
     cls = ("theme-toggle " + extra_class).strip()
@@ -904,7 +914,8 @@ LUPA_JS = """<script>
   var box = null, stage = null, img = null, capTitle = null, capMeta = null,
       scaleOut = null, btnPrev = null, btnNext = null, btnIn = null, btnOut = null,
       countOut = null;
-  var idx = 0, scale = 1, fit = 1, tx = 0, ty = 0, natW = 0, natH = 0, zoomed = false;
+  var idx = 0, scale = 1, fit = 1, tx = 0, ty = 0, natW = 0, natH = 0;
+  var revision = 0, largeTimer, pendingImage, lastTouch = -1000;
   var opener = null, pointers = {}, pinch = null, dragged = false;
   // Жест листания: вписанная картина никуда не двигается, поэтому её
   // перетаскивание свободно — вбок листает, вниз закрывает.
@@ -950,13 +961,32 @@ LUPA_JS = """<script>
     btnOut = box.querySelector('[data-act="out"]');
     countOut = box.querySelector('.lupa-count');
 
+    // После свайпа браузер может пропустить click или прислать его с задержкой.
+    // Обрабатываем отпускание пальца один раз, отдельно от мыши и клавиатуры.
+    var zoomTouch = null;
+    [btnIn, btnOut].forEach(function (button) {
+      button.addEventListener('touchend', function (e) {
+        if (e.cancelable) e.preventDefault();
+        if (button.disabled || e.touches.length || e.changedTouches.length !== 1) return;
+        var finger = e.changedTouches[0];
+        if (!button.contains(document.elementFromPoint(finger.clientX, finger.clientY))) return;
+        zoomTouch = {button: button, time: performance.now()};
+        img.classList.remove('eased');
+        zoomAt(center(), button === btnIn ? 1.22 : 1 / 1.22);
+      }, {passive: false});
+    });
     box.addEventListener('click', function (e) {
       var hit = e.target.closest ? e.target.closest('[data-act]') : null;
       var act = hit && hit.getAttribute('data-act');
       if (act === 'save') return;              // ссылка отработает сама
       if (act === 'close') return close();
-      if (act === 'in') return zoomAt(center(), 1.4);
-      if (act === 'out') return zoomAt(center(), 1 / 1.4);
+      if (act === 'in' || act === 'out') {
+        var touch = e.pointerType === 'touch' || (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents);
+        if (touch && zoomTouch && zoomTouch.button === hit && performance.now() - zoomTouch.time < 600) return;
+        var step = touch ? 1.22 : 1.4;
+        zoomAt(center(), act === 'in' ? step : 1 / step);
+        return;
+      }
       if (act === 'fit') return apply(fitScale(), true);
       if (act === 'prev') return show(idx - 1);
       if (act === 'next') return show(idx + 1);
@@ -966,11 +996,14 @@ LUPA_JS = """<script>
 
     stage.addEventListener('wheel', function (e) {
       e.preventDefault();
-      zoomAt({x: e.clientX, y: e.clientY}, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+      var delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 600 : 1);
+      zoomAt({x: e.clientX, y: e.clientY}, Math.exp(-Math.max(-100, Math.min(100, delta)) * 0.00165));
     }, {passive: false});
 
     stage.addEventListener('dblclick', function (e) {
-      if (Math.abs(scale - fit) < 0.01) zoomAt({x: e.clientX, y: e.clientY}, 1 / fit);
+      if (!natW || dragged) return;
+      var touch = performance.now() - lastTouch < 600;
+      if (Math.abs(scale - fit) < 0.01) zoomAt({x: e.clientX, y: e.clientY}, touch ? 1.6 : 1 / fit);
       else apply(fitScale(), true);
     });
 
@@ -982,7 +1015,7 @@ LUPA_JS = """<script>
     stage.addEventListener('pointercancel', function (e) { endSwipe(true); onUp(e); });
 
     document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', function () { if (!box.hidden) apply(fitScale(), false); });
+    window.addEventListener('resize', function () { if (!box.hidden && natW) apply(fitScale(), false); });
   }
 
   function center() {
@@ -1042,7 +1075,6 @@ LUPA_JS = """<script>
     var ix = (px - tx) / scale, iy = (py - ty) / scale;
     var lo = fitScale(), hi = maxScale();
     var s = Math.min(hi, Math.max(lo, scale * factor));
-    if (Math.abs(s - scale) > 0.0001) zoomed = true;
     tx = px - ix * s;
     ty = py - iy * s;
     scale = s;
@@ -1051,12 +1083,17 @@ LUPA_JS = """<script>
   }
 
   function onDown(e) {
+    if (e.pointerType === 'touch') lastTouch = performance.now();
+    if (Object.keys(pointers).length >= 2) return;
+    img.classList.remove('eased');
     pointers[e.pointerId] = {x: e.clientX, y: e.clientY};
     stage.setPointerCapture(e.pointerId);
     dragged = false;
     var ids = Object.keys(pointers);
     if (ids.length === 2) {
-      pinch = {d: dist(pointers[ids[0]], pointers[ids[1]]), s: scale};
+      // Доля от вписанного размера не зависит от разрешения загруженной копии.
+      pinch = {d: dist(pointers[ids[0]], pointers[ids[1]]), ratio: scale / fit};
+      dragged = true;
       endSwipe(false);
     } else {
       stage.classList.add('dragging');
@@ -1093,9 +1130,12 @@ LUPA_JS = """<script>
       pointers[e.pointerId] = {x: e.clientX, y: e.clientY};
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var d = dist(a, b);
-      if (pinch.d > 0) {
+      if (pinch.d < 16 || d < 16) {
+        pinch.d = d;
+        pinch.ratio = scale / fit;
+      } else {
         var mid = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
-        var want = pinch.s * (d / pinch.d);
+        var want = fit * pinch.ratio * Math.pow(d / pinch.d, 0.78);
         zoomAt(mid, want / scale);
       }
       return;
@@ -1120,6 +1160,7 @@ LUPA_JS = """<script>
   }
 
   function onUp(e) {
+    if (!pointers[e.pointerId]) return;
     delete pointers[e.pointerId];
     if (Object.keys(pointers).length < 2) pinch = null;
     stage.classList.remove('dragging');
@@ -1187,7 +1228,6 @@ LUPA_JS = """<script>
     }
     capTitle.textContent = a.getAttribute('data-title') || (thumb ? thumb.alt : '');
     capMeta.textContent = a.getAttribute('data-meta') || '';
-    img.alt = thumb ? thumb.alt : '';
     btnPrev.hidden = btnNext.hidden = links.length < 2;
     if (countOut) {
       countOut.hidden = links.length < 2;
@@ -1201,43 +1241,72 @@ LUPA_JS = """<script>
         : 'Щипок увеличивает · вниз — закрыть';
     }
 
-    // Сначала показываем ту же картинку, что уже на странице — она в кэше,
-    // и лупа открывается мгновенно. Оригинал подгружаем следом и подменяем,
-    // сохранив видимый размер.
+    // У каждой смены кадра свой номер, даже если вернулись на тот же снимок.
+    cancelLoad();
+    var frame = revision;
     var small = (thumb && (thumb.currentSrc || thumb.src)) || viewSrc;
+    var full = new URL(viewSrc, location.href).href;
     swipe = null; swipeX = 0;
+    pointers = {}; pinch = null;
+    scale = fit = 1;
     natW = natH = 0;
-    zoomed = false;
+    stage.classList.remove('dragging', 'load-error');
     stage.classList.add('loading');
+    btnIn.disabled = btnOut.disabled = true;
     scaleOut.textContent = '';
-    img.src = small;
-    var ready = function () {
-      natW = img.naturalWidth; natH = img.naturalHeight;
-      stage.classList.remove('loading');
-      apply(fitScale(), false);
-      loadHires(viewSrc);
-    };
-    if (img.complete && img.naturalWidth) ready();
-    else img.onload = ready;
+    function load(src) {
+      if (frame !== revision) return;
+      var next = pendingImage = new Image();
+      next.alt = thumb ? thumb.alt : '';
+      next.className = 'lupa-img';
+      next.draggable = false;
+      function ready() {
+        if (frame !== revision || pendingImage !== next) return;
+        pendingImage = null;
+        var ratio = scale / fit;
+        var wasPreview = !!natW;
+        natW = next.naturalWidth; natH = next.naturalHeight;
+        img.replaceWith(next);
+        img = next;
+        stage.classList.remove('loading');
+        apply(fitScale() * (wasPreview ? ratio : 1), false);
+        if (next.src !== full) {
+          // При быстром листании не ставим в очередь все большие файлы.
+          largeTimer = setTimeout(function () { load(full); }, links.length > 1 ? 100 : 0);
+        }
+      }
+      next.onload = function () {
+        if (next.decode) next.decode().then(ready, ready);
+        else ready();
+      };
+      next.onerror = function () {
+        if (frame !== revision || pendingImage !== next) return;
+        pendingImage = null;
+        if (natW) return;  // Большая копия недоступна, оставляем миниатюру.
+        if (next.src !== full) return load(full);
+        stage.classList.remove('loading');
+        stage.classList.add('load-error');
+      };
+      next.src = src;
+    }
+    load(small);
+    if (links.length > 1 && !(navigator.connection && navigator.connection.saveData)) {
+      [-1, 1].forEach(function (offset) {
+        var link = links[(idx + offset + links.length) % links.length];
+        var preview = link.querySelector('img');
+        if (preview && preview.src !== link.href && !preview.complete) preview.loading = 'eager';
+      });
+    }
   }
 
-  function loadHires(src) {
-    // Сравниваем полные адреса: в разметке ссылка относительная, а img.src
-    // браузер отдаёт абсолютным, и без этого оригинал грузился второй раз.
-    if (!src) return;
-    var abs = new URL(src, location.href).href;
-    if (abs === img.src) return;
-    var big = new Image();
-    big.onload = function () {
-      if (!big.naturalWidth) return;
-      var k = natW ? big.naturalWidth / natW : 1;
-      img.src = abs;
-      natW = big.naturalWidth; natH = big.naturalHeight;
-      // при подмене картинка не должна дёрнуться: пересчитываем масштаб
-      scale = scale / k; fit = fit / k;
-      clamp(scale); paint();
-    };
-    big.src = src;
+  function cancelLoad() {
+    revision++;
+    clearTimeout(largeTimer);
+    if (pendingImage) {
+      pendingImage.onload = pendingImage.onerror = null;
+      pendingImage.removeAttribute('src');
+      pendingImage = null;
+    }
   }
 
   function open(i, from) {
@@ -1254,7 +1323,8 @@ LUPA_JS = """<script>
     if (!box || box.hidden) return;
     box.hidden = true;
     document.body.style.overflow = '';
-    img.src = '';
+    cancelLoad();
+    img.removeAttribute('src');
     if (opener && opener.focus) opener.focus();
   }
 

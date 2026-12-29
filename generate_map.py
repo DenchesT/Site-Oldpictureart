@@ -19,7 +19,7 @@ from html import escape as h
 import logging
 
 from sitebuild.safety import write_generated
-from site_common import (head_common, theme_button, scroll_top_button, site_footer,
+from site_common import (gallery_brand, head_common, theme_button, scroll_top_button, site_footer,
                          COMMON_JS, SCROLL_TOP_JS, BASE_URL, VISITS_FILE, visit_places, visit_organizers,
                          museum_page, visit_kind_label, MAP_LAYERS_JS, typo_ru, script_json)
 
@@ -2149,12 +2149,13 @@ def generate_museums_page(retry_failed=False, offline=False):
 </style>
 </head><body class="museums-page">
 <div class="map-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   {theme_button('theme-toggle-inline')}
 </div>
 
 <header class="museums-hero">
-  <h1><span class="icon-map-header" aria-hidden="true"></span> Карта собраний</h1>
+  <p class="eyebrow">География</p>
+  <h1>Карта собраний</h1>
   <p class="museums-stats">{stats}</p>
 </header>
 

@@ -17,7 +17,7 @@ from collections import defaultdict
 from html import escape as h
 from .safety import write_generated
 from site_common import (
-    head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
+    gallery_brand, head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
     BASE_URL, visit_organizers, museum_page, MAP_LAYERS_JS,
 )
 import logging
@@ -222,7 +222,7 @@ def render_museum_page(name, works, been, info, all_posts, cat_no, cat_width, ne
 <link rel="stylesheet" href="passport.css">
 </head><body class="tag-page artist-page museum-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="{card_link}" class="back">Показать на карте</a>
   {theme_button('theme-toggle-inline')}
 </div>

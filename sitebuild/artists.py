@@ -12,7 +12,7 @@ from collections import defaultdict, Counter
 from html import escape as h
 from .safety import write_generated
 from site_common import (
-    head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
+    gallery_brand, head_common, scroll_top_button, theme_button, site_footer, COMMON_JS, CLOUD_JS, SCROLL_TOP_JS,
     BASE_URL,
 )
 import logging
@@ -118,7 +118,7 @@ def render_artist_page(artist, posts, all_posts, cat_no, cat_width, info=None):
 <link rel="stylesheet" href="passport.css">
 </head><body class="tag-page artist-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="ukazatel.html" class="back">Указатель</a>
   {theme_button('theme-toggle-inline')}
 </div>
@@ -206,7 +206,7 @@ def render_ukazatel(all_posts, info=None):
 {head}
 </head><body class="tag-page ukazatel-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="stats.html" class="back">Статистика</a>
   {theme_button('theme-toggle-inline')}
 </div>
@@ -349,7 +349,7 @@ def render_stats(all_posts):
 {head}
 </head><body class="tag-page stats-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="ukazatel.html" class="back">Указатель</a>
   {theme_button('theme-toggle-inline')}
 </div>

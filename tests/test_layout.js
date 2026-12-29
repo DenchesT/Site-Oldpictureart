@@ -61,6 +61,21 @@ const ok = (name, cond, extra) => results.push({ name, pass: !!cond, extra: extr
          Math.abs(t.left - ref.left) <= 2 && t.line === 'solid', `${JSON.stringify(t)} / ждали ${JSON.stringify(ref)}`);
     }
 
+    for (const file of ['afisha.html', 'visits.html', 'passport.html', 'ukazatel.html', 'stats.html',
+                        'museums.html', 'timeline.html', 'quiz.html', 'privacy.html']) {
+      await page.goto(f(file));
+      const info = await page.evaluate(() => {
+        const brand = document.querySelector('.site-brand');
+        const title = document.querySelector('h1');
+        return {home: brand?.getAttribute('href'), mark: !!brand?.querySelector('.icon-logo'),
+          name: brand?.querySelector('.work-brand')?.textContent,
+          dx: Math.abs(brand?.getBoundingClientRect().left - title.getBoundingClientRect().left),
+          overflow: document.documentElement.scrollWidth - innerWidth};
+      });
+      ok(file + ' (' + label + '): единая шапка и поля', info.home === './' && info.mark &&
+        info.name === 'Old Picture Art' && info.dx < 3 && info.overflow <= 1, JSON.stringify(info));
+    }
+
     // ---------- без прокрутки вбок ----------
     const longTag = fs.readdirSync(DOCS).filter(x => x.startsWith('tag-') && x.endsWith('.html'))
       .sort((a, b) => b.length - a.length)[0];

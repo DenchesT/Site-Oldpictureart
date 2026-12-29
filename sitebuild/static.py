@@ -15,7 +15,7 @@ from urllib.parse import quote
 from html import escape as h
 from .safety import write_generated
 from site_common import (
-    THEME_LIGHT, head_common, theme_button, site_footer, mark_svg, TELEGRAM_NAME, SITE_DOMAIN, COMMON_JS,
+    gallery_brand, THEME_LIGHT, head_common, theme_button, site_footer, mark_svg, TELEGRAM_NAME, SITE_DOMAIN, COMMON_JS,
     CLOUD_JS, BASE_URL, METRIKA_ID, SITE_OWNER, PRIVACY_CONTACT, PRIVACY_CONTACT_TEXT,
     PRIVACY_DATE, AUTH_API_URL, YANDEX_CLIENT_ID, VK_CLIENT_ID, museum_page, has_afisha,
 )
@@ -71,10 +71,11 @@ def render_404():
     # head раньше base, успевают разрешить свои адреса по адресу самой
     # страницы. Поставь base в конец — и стиль на вложенном адресе
     # всё равно бы не загрузился.
-    head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
+    head = head.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">\n<script>if(location.protocol==="file:")document.querySelector("base").remove()</script>', 1)
     return f"""<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
 </head><body class="error-page">
+<div class="tag-topbar">{gallery_brand()}{theme_button('theme-toggle-inline')}</div>
 <main class="error-box">
   <p class="error-code">404</p>
   <h1>Страница не найдена</h1>
@@ -183,7 +184,7 @@ def render_privacy():
 {head}
 </head><body class="tag-page doc-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   {theme_button('theme-toggle-inline')}
 </div>
 <header class="artist-head">
@@ -286,6 +287,7 @@ def render_auth_page():
     return f"""<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
 </head><body class="error-page">
+<div class="tag-topbar">{gallery_brand()}</div>
 <main class="error-box">
   <h1 id="auth-status">Входим…</h1>
   <p class="error-text" id="auth-msg" role="status">Минуту — сверяемся с Яндексом или VK.</p>

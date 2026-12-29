@@ -26,15 +26,15 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-serif-cyrillic-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-sans-cyrillic-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=pt1">
-<link rel="stylesheet" href="style.css?v=15d662bb">
+<link rel="stylesheet" href="style.css?v=0102e6dd">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VisualArtwork","name":"Plage à marée basse (Пляж во время отлива), 1869","url":"https://oldpictureart.ru/degas-plyazh-vo-vremya-otliva-1869.html","inLanguage":"ru","creator":{"@type":"Person","name":"Илер-Жермен-Эдгар де Га (Эдгар Дега)"},"dateCreated":"1869","artMedium":{"@value":"пастель"},"artworkSurface":{"@value":"светло-коричневая бумага"},"image":"https://oldpictureart.ru/images/degas-plyazh-vo-vremya-otliva-1869-1.jpg","isPartOf":{"@type":"Collection","name":"Чикагский институт искусств, Чикаго"},"description":"В конце июля или начале августа 1869 г. Дега покинул Париж и отправился на побережье Нормандии, между Див-сюр-Мер и Виллер-сюр-Мер. Вероятно, он выбрал этот курортный район, чтобы поддерживать связь с семьёй Моризо, некоторые члены которой проводили летний отпуск в соседнем Бозевале. Дега уже ранее подружился с семьёй Моризо: он работал над портретом их дочери Ив и, по-видимому, испытывал романтический интерес к её сестрам Берте и Эдме, обе из которых были художницами. Во время этой поездки Дега","sameAs":["https://www.artic.edu/artworks/218848/beach-at-low-tide-mouth-of-the-river?page=2"],"height":{"@type":"QuantitativeValue","value":23.2,"unitCode":{"@value":"CMT"},"unitText":{"@value":"см"}},"width":{"@type":"QuantitativeValue","value":30.7,"unitCode":{"@value":"CMT"},"unitText":{"@value":"см"}}}</script>
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="passport.css">
-<link rel="stylesheet" href="artwork.css?v=d60f3b962f">
+<link rel="stylesheet" href="artwork.css?v=800f1228e2">
 </head><body class="post-page">
 <a href="#main" class="skip-link">К содержанию</a>
 <div class="post-topbar">
-  <a href="./" class="topbar-back"><span class="work-brand">Old Picture Art</span><span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span></a>
+  <a href="./" class="topbar-back site-brand" aria-label="Old Picture Art — в галерею"><span class="icon-logo" aria-hidden="true"></span><span class="work-brand">Old Picture Art</span><span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span></a>
   <div class="post-topbar-right">
     <button type="button" onclick="goRandom()" class="topbar-btn" aria-label="Случайная картина" title="Случайная картина"><span class="icon-random" aria-hidden="true"></span></button>
     <button type="button" data-share-btn onclick="sharePage(this)" class="topbar-btn" aria-label="Поделиться" title="Поделиться" aria-haspopup="menu"><span class="icon-share" aria-hidden="true"></span></button>
@@ -215,7 +215,8 @@ function toggleTheme(){
   var box = null, stage = null, img = null, capTitle = null, capMeta = null,
       scaleOut = null, btnPrev = null, btnNext = null, btnIn = null, btnOut = null,
       countOut = null;
-  var idx = 0, scale = 1, fit = 1, tx = 0, ty = 0, natW = 0, natH = 0, zoomed = false;
+  var idx = 0, scale = 1, fit = 1, tx = 0, ty = 0, natW = 0, natH = 0;
+  var revision = 0, largeTimer, pendingImage, lastTouch = -1000;
   var opener = null, pointers = {}, pinch = null, dragged = false;
   // Жест листания: вписанная картина никуда не двигается, поэтому её
   // перетаскивание свободно — вбок листает, вниз закрывает.
@@ -261,13 +262,32 @@ function toggleTheme(){
     btnOut = box.querySelector('[data-act="out"]');
     countOut = box.querySelector('.lupa-count');
 
+    // После свайпа браузер может пропустить click или прислать его с задержкой.
+    // Обрабатываем отпускание пальца один раз, отдельно от мыши и клавиатуры.
+    var zoomTouch = null;
+    [btnIn, btnOut].forEach(function (button) {
+      button.addEventListener('touchend', function (e) {
+        if (e.cancelable) e.preventDefault();
+        if (button.disabled || e.touches.length || e.changedTouches.length !== 1) return;
+        var finger = e.changedTouches[0];
+        if (!button.contains(document.elementFromPoint(finger.clientX, finger.clientY))) return;
+        zoomTouch = {button: button, time: performance.now()};
+        img.classList.remove('eased');
+        zoomAt(center(), button === btnIn ? 1.22 : 1 / 1.22);
+      }, {passive: false});
+    });
     box.addEventListener('click', function (e) {
       var hit = e.target.closest ? e.target.closest('[data-act]') : null;
       var act = hit && hit.getAttribute('data-act');
       if (act === 'save') return;              // ссылка отработает сама
       if (act === 'close') return close();
-      if (act === 'in') return zoomAt(center(), 1.4);
-      if (act === 'out') return zoomAt(center(), 1 / 1.4);
+      if (act === 'in' || act === 'out') {
+        var touch = e.pointerType === 'touch' || (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents);
+        if (touch && zoomTouch && zoomTouch.button === hit && performance.now() - zoomTouch.time < 600) return;
+        var step = touch ? 1.22 : 1.4;
+        zoomAt(center(), act === 'in' ? step : 1 / step);
+        return;
+      }
       if (act === 'fit') return apply(fitScale(), true);
       if (act === 'prev') return show(idx - 1);
       if (act === 'next') return show(idx + 1);
@@ -277,11 +297,14 @@ function toggleTheme(){
 
     stage.addEventListener('wheel', function (e) {
       e.preventDefault();
-      zoomAt({x: e.clientX, y: e.clientY}, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+      var delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 600 : 1);
+      zoomAt({x: e.clientX, y: e.clientY}, Math.exp(-Math.max(-100, Math.min(100, delta)) * 0.00165));
     }, {passive: false});
 
     stage.addEventListener('dblclick', function (e) {
-      if (Math.abs(scale - fit) < 0.01) zoomAt({x: e.clientX, y: e.clientY}, 1 / fit);
+      if (!natW || dragged) return;
+      var touch = performance.now() - lastTouch < 600;
+      if (Math.abs(scale - fit) < 0.01) zoomAt({x: e.clientX, y: e.clientY}, touch ? 1.6 : 1 / fit);
       else apply(fitScale(), true);
     });
 
@@ -293,7 +316,7 @@ function toggleTheme(){
     stage.addEventListener('pointercancel', function (e) { endSwipe(true); onUp(e); });
 
     document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', function () { if (!box.hidden) apply(fitScale(), false); });
+    window.addEventListener('resize', function () { if (!box.hidden && natW) apply(fitScale(), false); });
   }
 
   function center() {
@@ -353,7 +376,6 @@ function toggleTheme(){
     var ix = (px - tx) / scale, iy = (py - ty) / scale;
     var lo = fitScale(), hi = maxScale();
     var s = Math.min(hi, Math.max(lo, scale * factor));
-    if (Math.abs(s - scale) > 0.0001) zoomed = true;
     tx = px - ix * s;
     ty = py - iy * s;
     scale = s;
@@ -362,12 +384,17 @@ function toggleTheme(){
   }
 
   function onDown(e) {
+    if (e.pointerType === 'touch') lastTouch = performance.now();
+    if (Object.keys(pointers).length >= 2) return;
+    img.classList.remove('eased');
     pointers[e.pointerId] = {x: e.clientX, y: e.clientY};
     stage.setPointerCapture(e.pointerId);
     dragged = false;
     var ids = Object.keys(pointers);
     if (ids.length === 2) {
-      pinch = {d: dist(pointers[ids[0]], pointers[ids[1]]), s: scale};
+      // Доля от вписанного размера не зависит от разрешения загруженной копии.
+      pinch = {d: dist(pointers[ids[0]], pointers[ids[1]]), ratio: scale / fit};
+      dragged = true;
       endSwipe(false);
     } else {
       stage.classList.add('dragging');
@@ -404,9 +431,12 @@ function toggleTheme(){
       pointers[e.pointerId] = {x: e.clientX, y: e.clientY};
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var d = dist(a, b);
-      if (pinch.d > 0) {
+      if (pinch.d < 16 || d < 16) {
+        pinch.d = d;
+        pinch.ratio = scale / fit;
+      } else {
         var mid = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
-        var want = pinch.s * (d / pinch.d);
+        var want = fit * pinch.ratio * Math.pow(d / pinch.d, 0.78);
         zoomAt(mid, want / scale);
       }
       return;
@@ -431,6 +461,7 @@ function toggleTheme(){
   }
 
   function onUp(e) {
+    if (!pointers[e.pointerId]) return;
     delete pointers[e.pointerId];
     if (Object.keys(pointers).length < 2) pinch = null;
     stage.classList.remove('dragging');
@@ -498,7 +529,6 @@ function toggleTheme(){
     }
     capTitle.textContent = a.getAttribute('data-title') || (thumb ? thumb.alt : '');
     capMeta.textContent = a.getAttribute('data-meta') || '';
-    img.alt = thumb ? thumb.alt : '';
     btnPrev.hidden = btnNext.hidden = links.length < 2;
     if (countOut) {
       countOut.hidden = links.length < 2;
@@ -512,43 +542,72 @@ function toggleTheme(){
         : 'Щипок увеличивает · вниз — закрыть';
     }
 
-    // Сначала показываем ту же картинку, что уже на странице — она в кэше,
-    // и лупа открывается мгновенно. Оригинал подгружаем следом и подменяем,
-    // сохранив видимый размер.
+    // У каждой смены кадра свой номер, даже если вернулись на тот же снимок.
+    cancelLoad();
+    var frame = revision;
     var small = (thumb && (thumb.currentSrc || thumb.src)) || viewSrc;
+    var full = new URL(viewSrc, location.href).href;
     swipe = null; swipeX = 0;
+    pointers = {}; pinch = null;
+    scale = fit = 1;
     natW = natH = 0;
-    zoomed = false;
+    stage.classList.remove('dragging', 'load-error');
     stage.classList.add('loading');
+    btnIn.disabled = btnOut.disabled = true;
     scaleOut.textContent = '';
-    img.src = small;
-    var ready = function () {
-      natW = img.naturalWidth; natH = img.naturalHeight;
-      stage.classList.remove('loading');
-      apply(fitScale(), false);
-      loadHires(viewSrc);
-    };
-    if (img.complete && img.naturalWidth) ready();
-    else img.onload = ready;
+    function load(src) {
+      if (frame !== revision) return;
+      var next = pendingImage = new Image();
+      next.alt = thumb ? thumb.alt : '';
+      next.className = 'lupa-img';
+      next.draggable = false;
+      function ready() {
+        if (frame !== revision || pendingImage !== next) return;
+        pendingImage = null;
+        var ratio = scale / fit;
+        var wasPreview = !!natW;
+        natW = next.naturalWidth; natH = next.naturalHeight;
+        img.replaceWith(next);
+        img = next;
+        stage.classList.remove('loading');
+        apply(fitScale() * (wasPreview ? ratio : 1), false);
+        if (next.src !== full) {
+          // При быстром листании не ставим в очередь все большие файлы.
+          largeTimer = setTimeout(function () { load(full); }, links.length > 1 ? 100 : 0);
+        }
+      }
+      next.onload = function () {
+        if (next.decode) next.decode().then(ready, ready);
+        else ready();
+      };
+      next.onerror = function () {
+        if (frame !== revision || pendingImage !== next) return;
+        pendingImage = null;
+        if (natW) return;  // Большая копия недоступна, оставляем миниатюру.
+        if (next.src !== full) return load(full);
+        stage.classList.remove('loading');
+        stage.classList.add('load-error');
+      };
+      next.src = src;
+    }
+    load(small);
+    if (links.length > 1 && !(navigator.connection && navigator.connection.saveData)) {
+      [-1, 1].forEach(function (offset) {
+        var link = links[(idx + offset + links.length) % links.length];
+        var preview = link.querySelector('img');
+        if (preview && preview.src !== link.href && !preview.complete) preview.loading = 'eager';
+      });
+    }
   }
 
-  function loadHires(src) {
-    // Сравниваем полные адреса: в разметке ссылка относительная, а img.src
-    // браузер отдаёт абсолютным, и без этого оригинал грузился второй раз.
-    if (!src) return;
-    var abs = new URL(src, location.href).href;
-    if (abs === img.src) return;
-    var big = new Image();
-    big.onload = function () {
-      if (!big.naturalWidth) return;
-      var k = natW ? big.naturalWidth / natW : 1;
-      img.src = abs;
-      natW = big.naturalWidth; natH = big.naturalHeight;
-      // при подмене картинка не должна дёрнуться: пересчитываем масштаб
-      scale = scale / k; fit = fit / k;
-      clamp(scale); paint();
-    };
-    big.src = src;
+  function cancelLoad() {
+    revision++;
+    clearTimeout(largeTimer);
+    if (pendingImage) {
+      pendingImage.onload = pendingImage.onerror = null;
+      pendingImage.removeAttribute('src');
+      pendingImage = null;
+    }
   }
 
   function open(i, from) {
@@ -565,7 +624,8 @@ function toggleTheme(){
     if (!box || box.hidden) return;
     box.hidden = true;
     document.body.style.overflow = '';
-    img.src = '';
+    cancelLoad();
+    img.removeAttribute('src');
     if (opener && opener.focus) opener.focus();
   }
 

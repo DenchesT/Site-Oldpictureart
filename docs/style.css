@@ -813,6 +813,7 @@ a:has(.painting):focus-visible .painting-hint { opacity: 1; transform: none; }
 .lupa-btn[hidden] { display: none !important; }
 
 .lupa-stage {
+  touch-action: none;
   flex: 1;
   min-height: 0;
   position: relative;
@@ -824,8 +825,11 @@ a:has(.painting):focus-visible .painting-hint { opacity: 1; transform: none; }
 /* Пока снимок грузится, увеличивать нечего: показываем это курсором,
    иначе колесо крутится «вхолостую» и кажется, что лупа сломалась. */
 .lupa-stage.loading { cursor: progress; }
-.lupa-stage.loading::after {
-  content: "Загружаю…";
+.lupa-stage:is(.loading, .load-error) .lupa-img { visibility: hidden; }
+.lupa-stage.loading::after { content: "Загружаю…"; }
+.lupa-stage.load-error::after { content: "Не удалось загрузить снимок"; }
+.lupa-stage:is(.loading, .load-error)::after {
+
   position: absolute;
   left: 50%;
   top: 50%;
@@ -2684,39 +2688,162 @@ h1, h2, h3 { overflow-wrap: break-word; }
   .grid.list .visit-card { grid-template-columns: 66px minmax(0, 1fr); }
 }
 
-/* На внутренних страницах сохраняем размеры колонок, таблиц и карты. */
-:is(.tag-topbar, .post-topbar, .map-topbar, .timeline-topbar, .quiz-topbar) {
-  border-color: var(--text);
-  flex-wrap: wrap;
+/* Общая рамка и навигация разделов. */
+:root {
+  --page-width: 1440px;
+  --page-edge: var(--gutter);
+  --page-gap: clamp(24px, 2.5vw, 36px);
+  --bar-control: 40px;
 }
+@media (max-width: 700px) {
+  :root { --page-edge: 4vw; --page-gap: 22px; --bar-control: 42px; }
+}
+body:is(.tag-page, .post-page, .error-page) {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-edge);
+  padding-top: 0;
+}
+:is(.tag-topbar, .post-topbar, .map-topbar, .timeline-topbar, .quiz-topbar) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--text);
+}
+:is(.map-topbar, .timeline-topbar, .quiz-topbar) {
+  margin-inline: max(var(--page-edge), calc((100% - var(--page-width)) / 2 + var(--page-edge)));
+}
+.post-topbar { margin-bottom: var(--page-gap); }
 .back, .topbar-back, .topbar-btn, .theme-toggle-inline {
   font: 14px/1.35 var(--sans);
   text-transform: none;
   letter-spacing: normal;
 }
-.back:hover, .topbar-back:hover { border: 0; text-decoration: underline; }
-.topbar-btn, .theme-toggle-inline {
-  padding-block: 6px;
-  justify-content: center;
-  border-radius: 2rem;
-  background: transparent;
-  min-height: 36px;
-  min-width: 36px;
+.back, .topbar-back { padding-block: 0; margin: 0; min-height: var(--bar-control); }
+.back:hover, .topbar-back:hover { border: 0; text-decoration: underline; text-underline-offset: 4px; }
+.site-brand, .site-brand:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
 }
-.topbar-btn:not(#auth-btn), .theme-toggle-inline { padding-inline: var(--s2); }
-@media (max-width: 640px) {
-  .theme-toggle-inline, .topbar-btn { min-height: 42px; min-width: 42px; }
-  .tag-topbar { gap: var(--s2); }
-  .visits-page .tag-topbar { display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--s4); }
-  .visits-page .tag-topbar .theme-toggle-inline { grid-area: 1 / 3; }
-  .visits-page .tag-topbar .back:nth-of-type(2) { grid-row: 2; }
-  .visits-page .tag-topbar .back:nth-of-type(3) { grid-area: 2 / 2 / 3 / 4; }
+.site-brand .icon-logo { width: .82em; height: .82em; font-size: clamp(26px, 2.4vw, 34px); }
+.work-brand { font: clamp(26px, 2.4vw, 34px)/1.1 var(--display); letter-spacing: -.05em; color: var(--text); }
+.site-brand:hover .work-brand { color: var(--link); }
+.work-back {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 9px; padding-left: 15px; border-left: 1px solid var(--border);
+}
+.post-topbar-right { gap: 8px; }
+:is(.tag-topbar, .post-topbar, .map-topbar, .timeline-topbar, .quiz-topbar) :is(.theme-toggle-inline, .topbar-btn) {
+  min-height: var(--bar-control); min-width: var(--bar-control); padding: 6px 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 2rem;
+  background: transparent; color: var(--text);
+}
+:is(.tag-topbar, .post-topbar) #auth-btn { padding-inline: 14px; max-width: min(230px, 32vw); overflow: hidden; }
+:is(.theme-toggle-inline, .topbar-btn):not(:disabled):hover { background: var(--panel); border-color: var(--active); }
+:is(.tag-topbar, .post-topbar) .back:not(.site-brand), .visit-page .topbar-back {
+  color: var(--link); padding-inline: 4px;
+}
+.post-page .topbar-btn[aria-pressed="true"] { color: var(--like-color); }
+@media (max-width: 840px) {
+  :is(.tag-topbar, .post-topbar, .map-topbar, .timeline-topbar, .quiz-topbar) {
+    padding-block: 12px; gap: 4px 8px;
+  }
+  .work-back { display: none; }
+  .work-brand, .site-brand .icon-logo { font-size: clamp(20px, 5.85vw, 26px); }
+  .site-brand { gap: 6px; }
   .back, .topbar-back, .topbar-btn { font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .tag-topbar > .back:not(.site-brand) { order: 2; min-height: 34px; padding: 0; }
+  .tag-topbar:has(> .back:not(.site-brand))::after { content: ""; flex-basis: 100%; order: 1; }
+  .tag-topbar > .back:not(.site-brand) + .back { margin-left: 12px; }
+  .post-page:not(.visit-page) .post-topbar-right { width: 100%; justify-content: space-between; gap: 3px; }
+  .visit-page .topbar-back { order: 1; flex-basis: 100%; min-height: 32px; padding: 0; }
+  .post-page .post-topbar-right .topbar-btn { min-width: 38px; padding-inline: 7px; }
+  :is(.tag-topbar, .post-topbar) #auth-btn { padding-inline: 9px; }
+}
+@media (max-width: 359px) {
+  .post-page .post-topbar-right .topbar-btn { min-width: 34px; padding-inline: 6px; }
+  .tag-topbar:has(#auth-btn) .work-brand, .visit-page .work-brand { font-size: 18px; }
+  .visit-page .post-topbar-right { gap: 4px; }
+}
+
+/* Шапка и подписи разделов. У карты, квиза и хронологии собственные контейнеры. */
+body .artist-head, body .post-topbar + .post-layout { margin-top: 0; }
+body .artist-head, body .timeline-container, body.museums-page .museums-hero {
+  padding-top: var(--page-gap);
+}
+body.timeline-page .timeline-container, body.museums-page :is(.museums-hero,.museums-toolbar,.museums-layout) {
+  max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-edge);
+}
+body.passport-page .passport-main {
+  width: 100%; max-width: none; padding: var(--page-gap) 0 0;
+}
+body.passport-page .passport-header { align-items: flex-start; padding-bottom: var(--s4); }
+body.passport-page .passport-header h1 { margin: 0 0 var(--s3); }
+body .quiz-head {
+  margin: 0 max(var(--page-edge), calc((100% - var(--page-width)) / 2 + var(--page-edge)));
+}
+body.quiz-page .quiz-wrapper { padding-top: var(--s4); min-height: 0; }
+body.quiz-page .quiz-head h1 { margin: 0; }
+body.quiz-page .quiz-btn { border-radius: 3px; min-height: 44px; }
+body.quiz-page .quiz-painting { border-radius: 2px; }
+body.quiz-page .quiz-buttons :is(.random-btn,.quiz-reset-btn), .error-box a.random-btn {
+  border-radius: 2rem; min-height: 40px; padding: 10px 18px;
+}
+body.quiz-page .quiz-score, body.timeline-page .timeline-current { font-family: var(--display); }
+body .timeline-current { font-size: clamp(28px, 3vw, 40px); }
+body .timeline-grid { gap: clamp(16px, 2vw, 26px); }
+body .timeline-card img, .visits-page .visit-card .card-img { border-radius: 2px; }
+body .timeline-grid .timeline-card-artist, .visits-page .grid:not(.list) .card-artist,
+body .near-grid .near-artist {
+  font: bold clamp(16px, 1.35vw, 19px)/1.24 var(--display); letter-spacing: -.018em;
+}
+body .timeline-grid .timeline-card-title, .visits-page .grid:not(.list) .card-title,
+body .near-grid .near-title { font: 15px/1.4 var(--sans); }
+body .museums-hero .eyebrow, .timeline-container .eyebrow, .tag-page > .eyebrow {
+  margin: 0 0 var(--s2); display: flex; align-items: center; gap: 11px;
+  font: 600 clamp(11px,.92vw,13px)/1.25 var(--sans);
+  letter-spacing: .18em; color: var(--gold); text-transform: uppercase;
+}
+:is(.museums-hero,.timeline-container,.tag-page) > .eyebrow::before {
+  content: ""; height: 1px; width: 25px; background: currentColor;
+}
+.tag-page > .eyebrow { margin-top: var(--page-gap); }
+.tag-page > .eyebrow + h1, .museums-page .museums-hero h1 { margin-top: 0; }
+body .artist-head :is(.idx-lede,.doc-lede), body.passport-page .passport-intro {
+  font: clamp(15px,1.2vw,17px)/1.55 var(--sans); color: var(--muted);
+}
+body .site-footer {
+  max-width: none; padding-inline: 0;
+  font: 14px/1.7 var(--sans); letter-spacing: normal;
+}
+:is(.quiz-page,.timeline-page,.museums-page) .site-footer {
+  margin-inline: max(var(--page-edge), calc((100% - var(--page-width)) / 2 + var(--page-edge)));
+}
+body .site-footer .footer-links { line-height: 2; }
+body .site-footer .footer-links a { white-space: nowrap; }
+body .site-footer a:hover { text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  body .site-footer { font-size: 13px; }
+  body .site-footer .footer-links a { display: inline-block; }
+  body.doc-page .artist-head h1 { font-size: clamp(22px,6.8vw,32px); }
+}
+@media print {
+  .map-topbar, .timeline-topbar, .quiz-topbar { display: none; }
 }
 
 .tag-page > h1, .tag-page .artist-head h1, .passport-page .passport-header h1,
 .museums-page .museums-hero h1, .timeline-container .timeline-h1,
-.quiz-page .quiz-container h1, .error-page .error-box h1, .post-page .post-head h1 {
+.quiz-page .quiz-head h1, .error-page .error-box h1, .post-page .post-head h1 {
   font: normal clamp(30px, 4vw, 54px)/1.08 var(--display);
   letter-spacing: -.02em;
   color: var(--text);
@@ -2776,7 +2903,7 @@ body .opa-passport-actionbar :is(a, button):hover { border-color: var(--active);
   letter-spacing: -.015em;
 }
 .museums-page .museum-card.active .museum-badge { color: var(--on-active); }
-.quiz-page .quiz-container h1 { font-size: clamp(24px, 3vw, 40px); }
+
 @media (max-width: 768px) {
   .quiz-page .quiz-wrapper { padding-top: var(--s4); }
 }
@@ -3229,47 +3356,6 @@ body .opa-passport-actionbar :is(a, button):hover { border-color: var(--active);
    Every status button has its OWN complete border: no disappearing outlines
    at the boundary between wrapped flex rows. */
 @media (max-width: 700px) {
-  /* Keep navigation labels on one line: links form a compact left-hand column,
-     while theme and account actions sit beside them. */
-  .afisha-page .tag-topbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto auto;
-    column-gap: .5rem;
-    row-gap: .1rem;
-    align-items: center;
-    padding: .55rem 0;
-  }
-  .afisha-page .tag-topbar > a.back {
-    grid-column: 1;
-    white-space: nowrap;
-    width: max-content;
-    max-width: 100%;
-    font-size: var(--fs-xs);
-    line-height: 1.3;
-    min-height: 30px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .afisha-page .tag-topbar > a.back:first-of-type { grid-row: 1; }
-  .afisha-page .tag-topbar > a.back:nth-of-type(2) { grid-row: 2; }
-  .afisha-page .tag-topbar > button:not(#auth-btn) {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: center;
-    margin: 0;
-  }
-  .afisha-page .tag-topbar > #auth-btn {
-    grid-column: 3;
-    grid-row: 1 / 3;
-    align-self: center;
-    min-width: 0;
-    max-width: 38vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   /* Reduce empty vertical space, but preserve the FULL introductory text. */
   .afisha-page .artist-head {
     padding-top: 1rem;

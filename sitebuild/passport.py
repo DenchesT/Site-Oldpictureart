@@ -4,7 +4,7 @@ import logging
 import os
 
 from .safety import write_generated
-from site_common import (AUTH_JS, BASE_URL, COMMON_JS, SCROLL_TOP_JS, TOAST_JS,
+from site_common import (gallery_brand, AUTH_JS, BASE_URL, COMMON_JS, SCROLL_TOP_JS, TOAST_JS,
                          head_common, script_json, scroll_top_button, MAP_LAYERS_JS,
                          site_footer, theme_button, museum_page)
 from .catalog import stamp_for
@@ -85,7 +85,7 @@ def render_passport_page(posts, visits, exhibitions=None):
 </head><body class="tag-page passport-page">
 <a href="#passport-main" class="skip-link">К паспорту</a>
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> Галерея</a>
+  {gallery_brand()}
   <a href="afisha.html" class="back">Афиша</a>
   {theme_button('theme-toggle-inline')}
   <button type="button" id="auth-btn" class="topbar-btn ym-hide-content" title="Войти">Войти</button>

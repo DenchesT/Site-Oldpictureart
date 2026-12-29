@@ -12,7 +12,7 @@ from urllib.parse import quote
 from html import escape as h
 from .safety import write_generated
 from site_common import (
-    head_common, scroll_top_button, theme_button, site_footer, hires_url, COMMON_JS,
+    gallery_brand, head_common, scroll_top_button, theme_button, site_footer, hires_url, COMMON_JS,
     SCROLL_TOP_JS, LUPA_JS, TOAST_JS, SHARE_JS, BASE_URL, place_parts, visit_organizers,
     visit_kind_label,
 )
@@ -359,7 +359,7 @@ def render_visits_page(visits, all_posts=None):
 {head}
 </head><body class="tag-page visits-page">
 <div class="tag-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   <a href="museums.html" class="back">Карта собраний</a>
   <a href="passport.html" class="back">Мой арт-паспорт</a>
   {theme_button('theme-toggle-inline')}
@@ -637,6 +637,7 @@ def render_visit_page(visit, visits, all_posts=None, map_names=None, afisha=None
 </head><body class="post-page visit-page">
 <a href="#main" class="skip-link">К содержанию</a>
 <div class="post-topbar">
+  {gallery_brand(compact=True)}
   <a href="visits.html" class="topbar-back"><span class="icon-back" aria-hidden="true"></span> Посещения</a>
   <div class="post-topbar-right">
     <button type="button" data-share-btn onclick="sharePage(this)" class="topbar-btn" aria-label="Поделиться" title="Поделиться" aria-haspopup="menu"><span class="icon-share" aria-hidden="true"></span></button>

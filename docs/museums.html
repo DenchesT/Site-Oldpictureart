@@ -24,7 +24,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-serif-cyrillic-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-sans-cyrillic-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=pt1">
-<link rel="stylesheet" href="style.css?v=15d662bb">
+<link rel="stylesheet" href="style.css?v=0102e6dd">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet.markercluster/MarkerCluster.css">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -351,12 +351,13 @@
 </style>
 </head><body class="museums-page">
 <div class="map-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  <a href="./" class="back site-brand" aria-label="Old Picture Art — в галерею"><span class="icon-logo" aria-hidden="true"></span><span class="work-brand">Old Picture Art</span><span class="work-back"><span class="icon-back" aria-hidden="true"></span> Галерея</span></a>
   <button type="button" class="theme-toggle theme-toggle-inline" data-theme-toggle onclick="toggleTheme()" aria-label="Переключить тему" title="Светлая / тёмная тема"><span class="icon-theme-toggle" aria-hidden="true"></span></button>
 </div>
 
 <header class="museums-hero">
-  <h1><span class="icon-map-header" aria-hidden="true"></span> Карта собраний</h1>
+  <p class="eyebrow">География</p>
+  <h1>Карта собраний</h1>
   <p class="museums-stats"><b>87</b> мест · <b>141</b> картина · <b>25</b> посещений · <b>19</b> стран · 80 на карте</p>
 </header>
 

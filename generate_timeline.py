@@ -9,7 +9,7 @@ import os
 from collections import defaultdict
 
 from sitebuild.safety import write_generated
-from site_common import head_common, theme_button, site_footer, COMMON_JS, BASE_URL, script_json
+from site_common import gallery_brand, head_common, theme_button, site_footer, COMMON_JS, BASE_URL, script_json
 
 META_FILE = "posts_meta.json"
 OUTPUT_DIR = "docs"
@@ -117,10 +117,11 @@ def generate_timeline_page():
 </style>
 </head><body class="timeline-page">
 <div class="timeline-topbar">
-  <a href="./" class="back"><span class="icon-back" aria-hidden="true"></span> На главную</a>
+  {gallery_brand()}
   {theme_button('theme-toggle-inline')}
 </div>
 <div class="timeline-container">
+  <p class="eyebrow">Собрание</p>
   <h1 class="timeline-h1">Хронология картин</h1>
   <div class="timeline-labels"><span>{min_year}</span><span>{max_year}</span></div>
   <label class="visually-hidden" for="timeline-slider">Десятилетие</label>
