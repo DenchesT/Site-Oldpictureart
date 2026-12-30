@@ -1,6 +1,6 @@
 {
   "_как": "Архив завершившихся выставок Old Picture Art. Записи сохраняются целиком и не публикуются в текущей афише.",
-  "updated": "2026-12-22",
+  "updated": "2026-12-30",
   "exhibitions": [
     {
       "title": "Хрупкое искусство. Пастель из фондов графики XVIII — начала XX века",
@@ -822,6 +822,26 @@
       "lat": 51.7460455,
       "lon": 36.1907173,
       "coordinates_source": "https://www.openstreetmap.org/way/62283925"
+    },
+    {
+      "title": "Никола Пуссен. «Пейзаж с Полифемом». К завершению реставрации",
+      "venue": "Эрмитаж, Двенадцатиколонный зал",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "start": "2026-10-14",
+      "end": "2026-12-27",
+      "url": "https://www.hermitagemuseum.org/panorama/pano_86/?lng=ru",
+      "note": "Выставка одной картины: «Пейзаж с Полифемом» (1649), купленный для Эрмитажа в 1772 году, после реставрации",
+      "tags": [
+        "old"
+      ],
+      "museum": "Государственный Эрмитаж",
+      "source": "https://www.kp.ru/afisha/spb/vistavki/vystavka-nikolya-pussen-pejzazh-s-polifemom-k-zaversheniyu-restavraczii-v-sankt-peterburge-2026/",
+      "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "lat": 59.9415943,
+      "lon": 30.3165121,
+      "coordinates_source": "https://www.openstreetmap.org/relation/1202918"
     }
   ]
 }

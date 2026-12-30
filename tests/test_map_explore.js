@@ -112,7 +112,16 @@ async function run() {
     assert.equal(await page.locator('.map-distance').count(),0);
     console.log('OK location denied, cancelled, nearest first, destination-only route');
 
+    // The map closes any open sheet on a breakpoint change. Let that event
+    // finish before simulating a marker click in the mobile layout.
+    await page.evaluate(() => {
+      const mq = matchMedia('(max-width: 1000px)');
+      window.mobileLayoutReady = new Promise(resolve => {
+        mq.addEventListener('change', () => resolve(mq.matches), {once:true});
+      });
+    });
     await page.setViewportSize({width:360,height:720});
+    await page.waitForFunction(async () => await window.mobileLayoutReady);
     await page.evaluate(id=>markers[id].fire('click'),first.id);
     const sheet=page.locator('#museum-sheet[open]');
     assert.ok(await sheet.isVisible());

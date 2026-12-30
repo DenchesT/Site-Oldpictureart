@@ -469,9 +469,17 @@ long_note = "Описание выставки. " * 100 + "Последняя с
 long_item = item("Выставка", note=long_note)
 long_item["id"] = af.afisha_id(long_item)
 ok("длинная заметка отображается целиком", long_note in af.afisha_item(long_item, ()))
-ok("выставки не длиннее двух лет (опечатка в годе?)",
-   all((date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days < 730 for x in items),
-   ", ".join(x["title"] for x in items if (date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days >= 730))
+# В календаре Эрмитажа портрет Жозефины выставлен до июня 2030 года.
+# Сверяем обе даты и источник, чтобы опечатка в любой из дат по-прежнему выявлялась.
+confirmed_periods = {
+    ("https://www.hermitagemuseum.org/what-s-on/josephine?lng=ru", "2026-09-28", "2030-06-30"),
+}
+unverified_periods = [
+    x["title"] for x in items
+    if (date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days >= 730
+    and (x["url"], x["start"], x["end"]) not in confirmed_periods
+]
+ok("сроки от двух лет подтверждены по календарю музея", not unverified_periods, ", ".join(unverified_periods))
 names = set(bs.museum_names(json.load(open("posts_meta.json", encoding="utf-8")),
                             json.load(open("visits_meta.json", encoding="utf-8")) if os.path.exists("visits_meta.json") else []))
 lost = [x["museum"] for x in items if x.get("museum") and x["museum"] not in names]

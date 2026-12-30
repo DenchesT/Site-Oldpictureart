@@ -6151,5 +6151,62 @@
         "still-life": -0.747
       }
     }
+  },
+  {
+    "id": 663,
+    "date": "2026-12-30",
+    "filename": "jacobsen-prodazha-rozhdestvenskih-elok-1853.html",
+    "images": [
+      "images/jacobsen-prodazha-rozhdestvenskih-elok-1853-1.jpg"
+    ],
+    "hires": [
+      "images/jacobsen-prodazha-rozhdestvenskih-elok-1853-hires-1.jpg"
+    ],
+    "thumbs": [
+      "images/thumbs/jacobsen-prodazha-rozhdestvenskih-elok-1853.jpg"
+    ],
+    "links": [],
+    "artist": "Давид Якоб Якобсен",
+    "title": "Selling Christmas Trees (Продажа рождественских ёлок), 1853",
+    "medium": "Холст, масло",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "",
+    "museum": "Частная коллекция",
+    "history": [],
+    "description": "",
+    "urls": [],
+    "tags": [
+      "jacobsen",
+      "pc",
+      "картина"
+    ],
+    "raw": "Давид Якоб Якобсен\n⸻\nSelling Christmas Trees (Продажа рождественских ёлок), 1853\n⸻\nХолст, масло\n⸻\nЧастная коллекция\n⸻\n#jacobsen@oldpictureart \n#pc@oldpictureart \n#картина@oldpictureart\n",
+    "creation_year": 1853,
+    "views": [
+      "images/views/jacobsen-prodazha-rozhdestvenskih-elok-1853-1.jpg"
+    ],
+    "card": "images/cards/jacobsen-prodazha-rozhdestvenskih-elok-1853.jpg",
+    "auto_topics": {
+      "model": "clip-vit-b32-q8-v1",
+      "image": "f06a29a3186c94c026ebf656d84e85e6455ad4cc0a1006922b8889ad9e26b864",
+      "scores": {
+        "landscape": -0.961,
+        "people": 1.734,
+        "city": 1.616,
+        "night": -2.556,
+        "water": -3.245,
+        "winter": 3.341,
+        "portrait": -2.612,
+        "animals": -0.219,
+        "mountains": -1.847,
+        "interior": 1.193,
+        "bridges": -0.339,
+        "paris": 3.779,
+        "still-life": 0.117
+      }
+    }
   }
 ]

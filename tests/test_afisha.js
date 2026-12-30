@@ -227,10 +227,16 @@ const state = page => page.evaluate(() => {
     await page.selectOption('#afisha-country', 'all');
   }
   ok('вкладка «Мир» переключает список', st.pressed === 'world' && st.running.length && st.running.every(r => r.region === 'world'));
-  const lastDays = st.running.find(r => r.last);
-  const inWeek = data.find(x => x.country !== 'Россия' && x.start <= DAY && x.end >= DAY &&
-                               (new Date(x.end) - new Date(DAY)) / 864e5 <= 7);
-  if (inWeek) ok('закрывается в ближайшую неделю — «последние дни»', lastDays && /^последние дни — до/.test(lastDays.when), lastDays && lastDays.when);
+  const closing = data.filter(x => x.country !== 'Россия' && x.start <= DAY &&
+    x.end >= DAY && x.end <= plusDays(DAY, 7));
+  const marked = st.running.filter(r => r.last);
+  ok('все закрытия в ближайшую неделю отмечены по дате',
+     marked.length === closing.length && marked.every(r => r.end >= DAY && r.end <= plusDays(DAY, 7)),
+     marked.length + ' из ' + closing.length);
+  for (const r of marked) {
+    ok('подпись срока закрытия — ' + r.title,
+       r.end === DAY ? r.when === 'последний день' : /^последние дни — до /.test(r.when), r.when);
+  }
   await page.reload();
   await page.waitForTimeout(200);
   st = await state(page);

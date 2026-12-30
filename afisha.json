@@ -1,6 +1,6 @@
 {
   "_как": "Афиша сайта: крупные выставки искусства до 1940 года в России и в мире. Страница afisha.html и блок на главной собираются отсюда. Закончившиеся выставки сайт прячет сам (по сегодняшней дате), сборка подсказывает, какие можно убрать и когда пора добавить новые. Поля: title — название по-русски, title_orig — оригинальное (по желанию), venue — музей, city, country (\"Россия\" — вкладка «Россия», остальное — «Мир»), start и end — ГГГГ-ММ-ДД, url — страница выставки на сайте музея, note — одна строка о том, что показывают, museum — как музей называется на карте собраний, если он там есть (тогда будет ссылка на его страницу), source — где проверены даты, если не на странице url. Дополнительные музеи для мониторинга перечислены в поле sources этого файла; отдельный afisha_sources.json не нужен.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "exhibitions": [
     {
       "title": "Айвазовский",
@@ -1181,34 +1181,15 @@
       "country": "Россия",
       "start": "2026-10-28",
       "end": "2027-02-28",
-      "url": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026",
+      "url": "https://www.hermitagemuseum.org/what-s-on/switzerland_drawings?lng=ru",
       "note": "Около 50 рисунков для витражей мастеров Цюриха, Базеля и Берна (Штиммер, Мурер), большей частью впервые",
       "tags": [
         "old"
       ],
       "museum": "Государственный Эрмитаж",
       "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
-      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus"
-    },
-    {
-      "title": "Никола Пуссен. «Пейзаж с Полифемом». К завершению реставрации",
-      "venue": "Эрмитаж, Двенадцатиколонный зал",
-      "city": "Санкт-Петербург",
-      "country": "Россия",
-      "start": "2026-10-14",
-      "end": "2027-12-27",
-      "url": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026",
-      "note": "Выставка одной картины: «Пейзаж с Полифемом» (1649), купленный для Эрмитажа в 1772 году, после реставрации",
-      "tags": [
-        "old"
-      ],
-      "museum": "Государственный Эрмитаж",
-      "source": "https://www.kp.ru/afisha/spb/vistavki/vystavka-nikolya-pussen-pejzazh-s-polifemom-k-zaversheniyu-restavraczii-v-sankt-peterburge-2026/",
-      "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
       "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
-      "lat": 59.9415943,
-      "lon": 30.3165121,
-      "coordinates_source": "https://www.openstreetmap.org/relation/1202918"
+      "source": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026"
     },
     {
       "title": "Fiat pax. Часы «Битва римлян с сабинянами». К завершению реставрации",
@@ -1217,14 +1198,15 @@
       "country": "Россия",
       "start": "2026-10-24",
       "end": "2027-02-07",
-      "url": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026",
+      "url": "https://www.hermitagemuseum.org/what-s-on/fiat_pax?lng=ru",
       "note": "Французский ампир начала XIX века, в том числе часы по картине Давида, после реставрации",
       "tags": [
         "xix"
       ],
       "museum": "Государственный Эрмитаж",
       "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
-      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus"
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "source": "https://vk.ru/@hermitage_museum-novye-vystavki-ermitazha-oktyabr-2026"
     },
     {
       "title": "«Новая» Голландия",
@@ -1268,18 +1250,18 @@
       "country": "Россия",
       "start": "2026-02-11",
       "end": "2026-12-31",
-      "url": "https://www.kp.ru/afisha/spb/vistavki/vystavka-leda-i-lebed-mikelandzhelo-krug-iz-chastnoj-kollekczii-v-sankt-peterburge-2026/",
-      "note": "Крупнейшая известная копия утраченной «Леды» Микеланджело, XVI век; продлена до 31 декабря",
+      "url": "https://www.hermitagemuseum.org/what-s-on/leda?lng=ru",
+      "note": "Крупнейшая известная копия утраченной «Леды» Микеланджело, XVI век. В описании и календаре Эрмитажа расходятся сроки. Перед визитом уточните дату окончания.",
       "tags": [
         "old"
       ],
       "museum": "Государственный Эрмитаж",
-      "source": "https://t.me/s/hermitage_museum",
       "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
       "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
       "lat": 59.9415943,
       "lon": 30.3165121,
-      "coordinates_source": "https://www.openstreetmap.org/relation/1202918"
+      "coordinates_source": "https://www.openstreetmap.org/relation/1202918",
+      "source": "https://t.me/s/hermitage_museum"
     },
     {
       "title": "Серов и Коровин",
@@ -1305,7 +1287,7 @@
       "city": "Санкт-Петербург",
       "country": "Россия",
       "start": "2026-05-27",
-      "end": "2027-01-11",
+      "end": "2027-01-25",
       "url": "https://rusmuseum.ru/exhibitions/current/villa-russkogo-metsenata/",
       "note": "Около 100 работ: виды дач, интерьеры, мебель XVIII–XIX веков; Строганов, Шувалов, Мамонтов, Тенишева",
       "tags": [
@@ -2483,7 +2465,7 @@
       "country": "Россия",
       "start": "2026-10-27",
       "end": "2027-02-05",
-      "url": "https://artsacademymuseum.org/exhibitions/exhibitions/",
+      "url": "https://artsacademymuseum.org/exhibition/nikolai-gritsenko-ofitser-khudozhnik-put/",
       "note": "Выставка художника-путешественника Николая Гриценко (1856–1900) в мемориальном музее-квартире Куинджи.",
       "tags": [
         "xix",
@@ -2876,8 +2858,8 @@
       "country": "Россия",
       "start": "2026-11-26",
       "end": "2027-04-18",
-      "url": "https://rusmuseum.ru/exhibitions/traveling-expo/priglashenie-k-obedu-2026/",
-      "note": "44 работы из Русского музея и музея Машкова: натюрморты, жанровая живопись и скульптура XIX — первой трети XX века.",
+      "url": "https://mashkovmuseum.ru/vystavka-priglasheniye-k-obedu",
+      "note": "Натюрморты, жанровая живопись и скульптура из Русского музея и музея Машкова рассказывают о традициях русского застолья.",
       "tags": [
         "xix",
         "russian",
@@ -2990,7 +2972,7 @@
       "start": "2026-10-30",
       "end": "2027-01-04",
       "url": "https://artmnt.ru/news.php?id=2266",
-      "note": "Реставрационное наследие Антонины Наседкиной: произведения русской и западноевропейской живописи XVIII–XIX веков и искусства XX века.",
+      "note": "Реставрационное наследие Антонины Наседкиной: произведения русской и западноевропейской живописи XVIII–XIX веков и искусства XX века. В описании и календаре музея расходятся сроки. Перед визитом уточните дату окончания.",
       "tags": [
         "old",
         "xix",
@@ -3653,6 +3635,1666 @@
       ],
       "address": "Проспект Ленина, 33, Иваново",
       "address_source": "http://ivartmuseum.ru/about.php"
+    },
+    {
+      "title": "Елена Киселёва. Балканская история",
+      "venue": "Дом русского зарубежья им. А. Солженицына",
+      "city": "Москва",
+      "country": "Россия",
+      "address": "ул. Нижняя Радищевская, 2, Москва",
+      "lat": 55.7431,
+      "lon": 37.65155,
+      "start": "2026-11-14",
+      "end": "2027-03-08",
+      "url": "https://www.domrz.ru/exhibition/70643_elena_kiseleva_balkanskaya_istoriya/",
+      "note": "33 работы из собрания Воронежского художественного музея и документы о жизни художницы до и после эмиграции.",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "address_source": "https://www.domrz.ru/exhibition/70643_elena_kiseleva_balkanskaya_istoriya/"
+    },
+    {
+      "title": "Под покровом Боголюбской. Путь надежды",
+      "venue": "Музей-заповедник «Коломенское», выставочные залы Сытного двора",
+      "city": "Москва",
+      "country": "Россия",
+      "address": "Проспект Андропова, 39, стр. 6, Москва",
+      "start": "2026-07-16",
+      "end": "2027-01-31",
+      "url": "https://www.mgomz.ru/ru/exhibition/pod-pokrovom-bogolubskoi",
+      "note": "Иконы и произведения церковного искусства из собрания «Коломенского» к столетию начала реставрации Боголюбской иконы.",
+      "tags": [
+        "old",
+        "russian"
+      ],
+      "address_source": "https://www.mgomz.ru/ru/exhibition/pod-pokrovom-bogolubskoi"
+    },
+    {
+      "title": "На императорском столе. Царская трапеза",
+      "venue": "Государственный исторический музей, вход № 2",
+      "city": "Москва",
+      "country": "Россия",
+      "address": "Красная площадь, 1, Москва",
+      "start": "2026-12-02",
+      "end": "2027-03-29",
+      "url": "https://shm.ru/shows/vystavka-na-imperatorskom-stole-tsarskaya-trapeza/",
+      "note": "Парадная сервировка, придворные меню и предметы декоративно-прикладного искусства из истории царских трапез.",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "address_source": "https://shm.ru/shows/vystavka-na-imperatorskom-stole-tsarskaya-trapeza/"
+    },
+    {
+      "title": "Маленькие Романовы",
+      "venue": "Музей истории Санкт-Петербурга, Петропавловская крепость, Инженерный дом",
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "address": "Петропавловская крепость, Инженерный дом, Санкт-Петербург",
+      "start": "2026-11-26",
+      "end": "2027-10-19",
+      "url": "https://spbmuseum.ru/exhibits_and_exhibitions/temporary_exhibitions/56852/",
+      "note": "Фотографии и открытки рубежа XIX и XX веков из музейных и частных собраний рассказывают о детях Николая II.",
+      "tags": [
+        "russian",
+        "modern"
+      ],
+      "address_source": "https://spbmuseum.ru/exhibits_and_exhibitions/temporary_exhibitions/56852/"
+    },
+    {
+      "title": "Купеческий портрет XVIII–XIX веков",
+      "venue": "Музей ростовского купечества, усадьба Кекиных",
+      "city": "Ростов Великий",
+      "country": "Россия",
+      "address": "Улица Ленинская, 32, Ростов Великий",
+      "address_source": "https://www.rostmuseum.ru/museum/strukturnie-podrazdeleniya/muzey-rostovskogo-kupechestva/",
+      "start": "2026-11-13",
+      "end": "2027-04-04",
+      "url": "https://www.rostmuseum.ru/events/vystavki/vystavka-kupecheskiy-portret-xviii-xix-vekov/",
+      "note": "Более двадцати портретов ростовских купцов из собрания музея-заповедника «Ростовский кремль».",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ]
+    },
+    {
+      "title": "Иван Барщевский. Точка отсчёта. От Ростовского кремля к русской старине",
+      "venue": "Ростовский кремль, Государские хоромы, Красная палата",
+      "city": "Ростов Великий",
+      "country": "Россия",
+      "address": "Кремль, Красная палата, 2-й этаж, Ростов Великий",
+      "start": "2026-12-24",
+      "end": "2027-02-23",
+      "url": "https://www.rostmuseum.ru/events/vystavki/vystavka-ivan-barshchevskiy-tochka-otscheta-ot-rostovskogo-kremlya-k-russkoy-starine/",
+      "note": "Более тридцати подлинных фотографий мастера. Среди них снимки Ростовского кремля до начала реставрации.",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "address_source": "https://www.rostmuseum.ru/events/vystavki/vystavka-ivan-barshchevskiy-tochka-otscheta-ot-rostovskogo-kremlya-k-russkoy-starine/"
+    },
+    {
+      "title": "Император и святой. Пётр I и Димитрий Ростовский",
+      "venue": "Ростовский кремль",
+      "city": "Ростов Великий",
+      "country": "Россия",
+      "address": "Кремль, Ростов, Ярославская область",
+      "address_source": "https://www.rostmuseum.ru",
+      "museum": "Музей-заповедник «Ростовский кремль», Ростов Великий",
+      "start": "2026-11-10",
+      "end": "2027-11-10",
+      "url": "https://www.rostmuseum.ru/events/vystavki/vystavka-imperator-i-svyatoy-petr-i-i-dimitriy-rostovskiy/",
+      "note": "Более двухсот предметов о петровской эпохе, среди которых житийная икона святителя Димитрия Ростовского.",
+      "tags": [
+        "old",
+        "russian"
+      ]
+    },
+    {
+      "title": "Очарования Делакруа",
+      "venue": "Иркутский областной художественный музей, усадьба В. П. Сукачёва",
+      "city": "Иркутск",
+      "country": "Россия",
+      "address": "Улица Декабрьских Событий, 112, Иркутск",
+      "start": "2026-11-20",
+      "end": "2027-02-28",
+      "url": "https://www.museum.irk.ru/afisha/ocharovaniya-delakrua.html",
+      "note": "Сто литографий и гравюр по рисункам Эжена Делакруа, выпущенных в Париже и Лейпциге в 1864, 1913 и 1928 годах.",
+      "tags": [
+        "xix"
+      ],
+      "address_source": "https://www.museum.irk.ru/afisha/ocharovaniya-delakrua.html"
+    },
+    {
+      "title": "Русская икона конца XVIII — начала XX века",
+      "venue": "Новокузнецкий художественный музей",
+      "city": "Новокузнецк",
+      "country": "Россия",
+      "address": "Улица Кирова, 62, Новокузнецк",
+      "address_source": "https://artkuznetsk.ru/exhibition-modern/",
+      "start": "2026-01-01",
+      "end": "2027-01-31",
+      "url": "https://artkuznetsk.ru/exhibition/russkaya-ikona-konca-xviii-nachala-xx-vv/?back=ago",
+      "note": "Поздняя русская иконопись из собрания музея и история бытования икон в Западной Сибири.",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ]
+    },
+    {
+      "title": "Йинка Шонибаре и Томас Гейнсборо. Диалог",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2026-10-15",
+      "end": "2027-02-07",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/yinka-shonibare-and-thomas-gainsborough-a-conversation",
+      "note": "«Мистер и миссис Эндрюс» Гейнсборо и современный взгляд Шонибаре на английский двойной портрет.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Yinka Shonibare and Thomas Gainsborough: A Conversation",
+      "free": true,
+      "source": "https://www.nationalgallery.org.uk/about-us/press-and-media/press-releases-archive/yinka-shonibare-and-thomas-gainsborough-a-conversation"
+    },
+    {
+      "title": "Катарина ван Хемессен. Подписанные работы",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2027-03-04",
+      "end": "2027-05-30",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/catharina-van-hemessen",
+      "note": "Камерные картины фламандской художницы XVI века и её авторская подпись как ключ к атрибуции работ.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Catharina van Hemessen: Signature Works",
+      "free": true
+    },
+    {
+      "title": "Немецкий экспрессионизм. Живопись 1900–1918 годов",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2027-03-18",
+      "end": "2027-08-01",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/german-expressionism-modern-painting-1900-1918",
+      "note": "Художники групп «Мост» и «Синий всадник», среди которых Василий Кандинский и Габриеле Мюнтер.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "German Expressionism: Modern Painting 1900–1918"
+    },
+    {
+      "title": "Из частных собраний в музеи Британии",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2027-05-22",
+      "end": "2027-09-05",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/collected",
+      "note": "Живопись Рембрандта и Ренуара, керамика Пикассо и редкие предметы, перешедшие в публичные коллекции.",
+      "tags": [
+        "old",
+        "impr",
+        "modern"
+      ],
+      "title_orig": "Collected",
+      "free": true
+    },
+    {
+      "title": "Франкенталер и Бассано",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2027-06-17",
+      "end": "2027-09-05",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/frankenthaler-and-bassano",
+      "note": "«Бегство в Египет» Якопо Бассано 1544–1545 годов и абстрактный отклик Хелен Франкенталер на эту картину.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Frankenthaler and Bassano",
+      "free": true
+    },
+    {
+      "title": "Пьеро делла Франческа",
+      "venue": "Лондонская национальная галерея",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "address": "Trafalgar Square, London WC2N 5DN",
+      "address_source": "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
+      "lat": 51.5089,
+      "lon": -0.1283,
+      "start": "2027-10-02",
+      "end": "2028-01-30",
+      "url": "https://www.nationalgallery.org.uk/exhibitions/piero-della-francesca",
+      "note": "Алтарные композиции итальянского Возрождения и парный портрет Федерико да Монтефельтро и Баттисты Сфорца.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Piero della Francesca"
+    },
+    {
+      "title": "Тёрнер в январе",
+      "venue": "Национальная галерея Шотландии",
+      "city": "Эдинбург",
+      "country": "Великобритания",
+      "address": "The Mound, Edinburgh EH2 2EL",
+      "start": "2027-01-01",
+      "end": "2027-01-31",
+      "url": "https://www.nationalgalleries.org/exhibition/turner-january",
+      "note": "Ежегодная январская выставка акварелей Уильяма Тёрнера из завещанной Генри Воном коллекции.",
+      "tags": [
+        "xix"
+      ],
+      "address_source": "https://www.nationalgalleries.org/exhibition/turner-january",
+      "title_orig": "Turner in January",
+      "free": true
+    },
+    {
+      "title": "Ева Гонсалес. Новый взгляд",
+      "venue": "Музей Ван Гога",
+      "city": "Амстердам",
+      "country": "Нидерланды",
+      "address": "Paulus Potterstraat 7, Amsterdam",
+      "address_source": "https://www.openstreetmap.org/relation/6577680",
+      "lat": 52.3583673,
+      "lon": 4.88109,
+      "coordinates_source": "https://www.openstreetmap.org/relation/6577680",
+      "start": "2027-02-12",
+      "end": "2027-06-20",
+      "url": "https://www.vangoghmuseum.nl/nl/bezoek/tentoonstellingen/eva-gonzales",
+      "note": "Живопись французской современницы импрессионистов Евы Гонсалес.",
+      "tags": [
+        "impr",
+        "xix"
+      ],
+      "title_orig": "Eva Gonzalès. Een nieuwe blik"
+    },
+    {
+      "title": "Капризы Герара. Французский взгляд на Японию",
+      "venue": "Музей Ван Гога",
+      "city": "Амстердам",
+      "country": "Нидерланды",
+      "address": "Paulus Potterstraat 7, Amsterdam",
+      "address_source": "https://www.openstreetmap.org/relation/6577680",
+      "lat": 52.3583673,
+      "lon": 4.88109,
+      "coordinates_source": "https://www.openstreetmap.org/relation/6577680",
+      "start": "2027-01-22",
+      "end": "2027-06-27",
+      "url": "https://www.vangoghmuseum.nl/nl/bezoek/tentoonstellingen/henri-guerard",
+      "note": "Японские мотивы в творчестве французского художника и гравёра Анри Герара.",
+      "tags": [
+        "xix",
+        "east"
+      ],
+      "title_orig": "De grillen van Guérard: een Franse blik op Japan"
+    },
+    {
+      "title": "Ёситоси. Мастер луны",
+      "venue": "Музей Ван Гога",
+      "city": "Амстердам",
+      "country": "Нидерланды",
+      "address": "Paulus Potterstraat 7, Amsterdam",
+      "address_source": "https://www.openstreetmap.org/relation/6577680",
+      "lat": 52.3583673,
+      "lon": 4.88109,
+      "coordinates_source": "https://www.openstreetmap.org/relation/6577680",
+      "start": "2026-10-01",
+      "end": "2027-01-04",
+      "url": "https://www.vangoghmuseum.nl/nl/bezoek/tentoonstellingen/yoshitoshi-meester-van-de-maan",
+      "note": "Все сто листов серии «Сто видов луны» японского мастера ксилографии Цукиоки Ёситоси.",
+      "tags": [
+        "east",
+        "xix"
+      ],
+      "title_orig": "Yoshitoshi. Meester van de maan"
+    },
+    {
+      "title": "Даниэль Ходовецкий. Образы берлинского Просвещения",
+      "venue": "Берлинская картинная галерея",
+      "city": "Берлин",
+      "country": "Германия",
+      "address": "Johanna-und-Eduard-Arnhold-Platz / Matthäikirchplatz, Berlin",
+      "address_source": "https://www.smb.museum/museen-einrichtungen/gemaeldegalerie/ausstellungen/detail/portraets/",
+      "lat": 52.5086,
+      "lon": 13.3647,
+      "start": "2026-09-15",
+      "end": "2027-01-10",
+      "url": "https://www.smb.museum/en/exhibitions/detail/daniel-chodowiecki-1726-1801/",
+      "note": "Берлин XVIII века в произведениях художника и гравёра Даниэля Ходовецкого.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Daniel Chodowiecki, 1726–1801. Images of the Enlightenment in Berlin"
+    },
+    {
+      "title": "На тихих реках. Рыбаки и одинокие лодки в китайской живописи",
+      "venue": "Гумбольдт-форум",
+      "city": "Берлин",
+      "country": "Германия",
+      "address": "Schlossplatz, 10178 Berlin",
+      "address_source": "https://www.humboldtforum.org/de/besuch/",
+      "start": "2026-09-30",
+      "end": "2027-03-29",
+      "url": "https://www.smb.museum/en/exhibitions/detail/escaping-the-tumultuous-world-on-tranquil-rivers/",
+      "note": "Образ рыбака в традиционной китайской живописи к 120-летию берлинского собрания восточноазиатского искусства.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "Escaping the Tumultuous World on Tranquil Rivers"
+    },
+    {
+      "title": "Абстракция — творчество. Парижский круг 1931–1937 годов",
+      "venue": "Нижний Бельведер",
+      "city": "Вена",
+      "country": "Австрия",
+      "address": "Rennweg 6, Wien",
+      "address_source": "https://www.belvedere.at/en/erika-giovanna-klien",
+      "lat": 48.19674,
+      "lon": 16.37985,
+      "start": "2027-02-19",
+      "end": "2027-06-13",
+      "url": "https://www.belvedere.at/abstraction-creation",
+      "note": "Международное объединение Abstraction-Création и развитие беспредметного искусства в Париже 1930-х.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "Abstraction-Création. Der Pariser Kreis 1931–1937"
+    },
+    {
+      "title": "Мориц фон Швинд",
+      "venue": "Нижний Бельведер",
+      "city": "Вена",
+      "country": "Австрия",
+      "address": "Rennweg 6, Wien",
+      "address_source": "https://www.belvedere.at/en/erika-giovanna-klien",
+      "lat": 48.19674,
+      "lon": 16.37985,
+      "start": "2027-09-17",
+      "end": "2028-01-16",
+      "url": "https://www.belvedere.at/moritz-von-schwind",
+      "note": "Поздний романтизм в акварелях Морица фон Швинда, включая цикл «Прекрасная Мелюзина» 1869 года.",
+      "tags": [
+        "xix"
+      ],
+      "title_orig": "Moritz von Schwind"
+    },
+    {
+      "title": "1927. Обретённое время",
+      "venue": "Музей Оранжери",
+      "city": "Париж",
+      "country": "Франция",
+      "address": "Jardin des Tuileries, quai des Tuileries, Paris",
+      "address_source": "https://www.openstreetmap.org/way/54188996",
+      "lat": 48.8637655,
+      "lon": 2.3226602,
+      "coordinates_source": "https://www.openstreetmap.org/way/54188996",
+      "start": "2027-03-31",
+      "end": "2027-08-02",
+      "url": "https://www.musee-orangerie.fr/fr/agenda/expositions/1927-le-temps-retrouve",
+      "note": "Искусство 1927 года в совместном проекте музея Оранжери и Центра Помпиду.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "1927, le temps retrouvé"
+    },
+    {
+      "title": "Феликс Валлоттон. Человеческая комедия",
+      "venue": "Музей Жакмар-Андре",
+      "city": "Париж",
+      "country": "Франция",
+      "address": "153 boulevard Haussmann, Paris",
+      "address_source": "https://www.musee-jacquemart-andre.com/en/timeless-tintoretto",
+      "lat": 48.87543,
+      "lon": 2.31051,
+      "start": "2027-02-26",
+      "end": "2027-08-01",
+      "url": "https://www.musee-jacquemart-andre.com/en/vallotton",
+      "note": "Картины и печатная графика франко-швейцарского художника рубежа XIX и XX веков.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Félix Vallotton. La Comédie humaine"
+    },
+    {
+      "title": "Гарлемский ренессанс. Чёрные модернизмы",
+      "venue": "Национальный музей Пикассо",
+      "city": "Париж",
+      "country": "Франция",
+      "address": "5 rue de Thorigny, 75003 Paris",
+      "start": "2027-03-31",
+      "end": "2027-08-29",
+      "url": "https://www.museepicassoparis.fr/en/agenda/harlem-renaissancemodernites-noires/",
+      "note": "Визуальная культура Гарлемского ренессанса и её место в искусстве первой половины XX века.",
+      "tags": [
+        "modern"
+      ],
+      "address_source": "https://www.museepicassoparis.fr/en/agenda/harlem-renaissancemodernites-noires/",
+      "title_orig": "Harlem Renaissance – Modernités noires"
+    },
+    {
+      "title": "Элин Даниельсон-Гамбоджи",
+      "venue": "Художественный музей Атенеум",
+      "city": "Хельсинки",
+      "country": "Финляндия",
+      "address": "Kaivokatu 2, 00100 Helsinki",
+      "start": "2027-04-09",
+      "end": "2027-09-19",
+      "url": "https://ateneum.fi/en/exhibitions/elin-danielson-gambogi/",
+      "note": "Портреты и другие работы финской художницы, в том числе произведения, которые прежде не показывали в Финляндии.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "address_source": "https://ateneum.fi/en/exhibitions/elin-danielson-gambogi/",
+      "title_orig": "Elin Danielson-Gambogi"
+    },
+    {
+      "title": "Скандал! Гермина фон Пройшен и «Mors Imperator»",
+      "venue": "Старая национальная галерея",
+      "city": "Берлин",
+      "country": "Германия",
+      "address": "Bodestraße, 10178 Berlin",
+      "start": "2026-03-22",
+      "end": "2027-02-21",
+      "url": "https://www.smb.museum/en/exhibitions/detail/scandal/",
+      "note": "История картины Гермины фон Пройшен и спора, который она вызвала в Германии конца XIX века.",
+      "tags": [
+        "xix"
+      ],
+      "address_source": "https://www.smb.museum/en/exhibitions/detail/scandal/",
+      "title_orig": "Scandal! Hermione von Preuschen and the “Mors Imperator”"
+    },
+    {
+      "title": "Судьба в звёздах. Истоки зодиака",
+      "venue": "Новый музей",
+      "city": "Берлин",
+      "country": "Германия",
+      "address": "Bodestraße, 10178 Berlin",
+      "start": "2026-03-21",
+      "end": "2027-04-04",
+      "url": "https://www.smb.museum/en/exhibitions/detail/destiny-in-the-stars/",
+      "note": "Древние изображения созвездий и история знаков зодиака от Вавилона до античного мира.",
+      "tags": [
+        "old",
+        "east"
+      ],
+      "address_source": "https://www.smb.museum/en/exhibitions/detail/destiny-in-the-stars/",
+      "title_orig": "Destiny in the Stars. The Beginnings of the Zodiac"
+    },
+    {
+      "title": "Эдгар Дега. Портреты",
+      "venue": "Штедель",
+      "city": "Франкфурт-на-Майне",
+      "country": "Германия",
+      "address": "Schaumainkai 63, Frankfurt am Main",
+      "address_source": "https://www.staedelmuseum.de",
+      "museum": "Штеделевский художественный институт, Франкфурт-на-Майне",
+      "start": "2028-02-23",
+      "end": "2028-06-18",
+      "url": "https://www.staedelmuseum.de/de/edgar-degas",
+      "note": "Портретное творчество Эдгара Дега и его наблюдения за моделями.",
+      "tags": [
+        "xix",
+        "impr"
+      ],
+      "title_orig": "Edgar Degas. Die Porträts"
+    },
+    {
+      "title": "Гвен Джон. Странная красота",
+      "venue": "Шотландская национальная галерея современного искусства, Modern Two",
+      "city": "Эдинбург",
+      "country": "Великобритания",
+      "address": "73 Belford Road, Edinburgh EH4 3DR",
+      "start": "2026-08-01",
+      "end": "2027-01-04",
+      "url": "https://www.nationalgalleries.org/exhibition/gwen-john-strange-beauties",
+      "note": "Живопись Гвен Джон, валлийской художницы, работавшей в Британии и Франции на рубеже XIX и XX веков.",
+      "tags": [
+        "modern"
+      ],
+      "address_source": "https://www.nationalgalleries.org/exhibition/gwen-john-strange-beauties",
+      "title_orig": "Gwen John: Strange Beauties",
+      "source": "https://www.nationalgalleries.org/visit/modern-two"
+    },
+    {
+      "title": "Сурбаран. Божественный свет",
+      "venue": "Чикагский институт искусств",
+      "city": "Чикаго",
+      "country": "США",
+      "address": "111 S Michigan Ave, Chicago",
+      "address_source": "https://www.artic.edu",
+      "museum": "Чикагский институт искусств, Чикаго",
+      "start": "2027-02-28",
+      "end": "2027-06-20",
+      "url": "https://www.artic.edu/exhibitions/10208/zurbaran-divine-light",
+      "note": "Живопись испанского Золотого века, в том числе «Святая Аполлония» из Лувра.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Zurbarán: Divine Light"
+    },
+    {
+      "title": "Вильгельм Хаммерсхёй. Картины дома",
+      "venue": "Чикагский институт искусств",
+      "city": "Чикаго",
+      "country": "США",
+      "address": "111 S Michigan Ave, Chicago",
+      "address_source": "https://www.artic.edu",
+      "museum": "Чикагский институт искусств, Чикаго",
+      "start": "2027-06-19",
+      "end": "2027-10-03",
+      "url": "https://www.artic.edu/exhibitions/10458/vilhelm-hammershoi-pictures-from-home",
+      "note": "Тихие интерьеры и свет в работах датского художника, включая вид музыкальной комнаты на Страннегаде.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Vilhelm Hammershøi: Pictures from Home"
+    },
+    {
+      "title": "Шедевры импрессионистов из музея Нортона Саймона",
+      "venue": "Кливлендский музей искусств",
+      "city": "Кливленд",
+      "country": "США",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "start": "2027-10-24",
+      "end": "2028-03-12",
+      "url": "https://www.clevelandart.org/exhibitions/masterworks-impressionists-norton-simon-museum",
+      "note": "Произведения импрессионистов из калифорнийского собрания Нортона Саймона в Кливленде.",
+      "tags": [
+        "impr",
+        "xix"
+      ],
+      "title_orig": "Masterworks by Impressionists from the Norton Simon Museum",
+      "free": true
+    },
+    {
+      "title": "Великолепие двора. Филипп Добрый и Изабелла Португальская",
+      "venue": "Кливлендский музей искусств",
+      "city": "Кливленд",
+      "country": "США",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "start": "2027-10-24",
+      "end": "2028-02-06",
+      "url": "https://www.clevelandart.org/exhibitions/courtly-magnificence-philip-good-burgundy-and-isabella-portugal-1419-1467",
+      "note": "Искусство бургундского двора времён Филиппа Доброго и Изабеллы Португальской, 1419–1467 годы.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Courtly Magnificence: Philip the Good of Burgundy and Isabella of Portugal, 1419–1467..."
+    },
+    {
+      "title": "Известные и безымянные. Парадокс древнегреческого художника",
+      "venue": "Кливлендский музей искусств",
+      "city": "Кливленд",
+      "country": "США",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "start": "2027-09-05",
+      "end": "2028-01-09",
+      "url": "https://www.clevelandart.org/exhibitions/named-and-unnamed-paradox-ancient-greek-artist",
+      "note": "Подписные и анонимные произведения искусства Древней Греции и вопрос об их авторстве.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Named and Unnamed: The Paradox of the Ancient Greek Artist"
+    },
+    {
+      "title": "Disegno. Итальянский рисунок до 1700 года",
+      "venue": "Кливлендский музей искусств",
+      "city": "Кливленд",
+      "country": "США",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "start": "2027-10-03",
+      "end": "2028-02-13",
+      "url": "https://www.clevelandart.org/exhibitions/disegno-italian-drawing-1700",
+      "note": "Традиция итальянского рисунка до начала XVIII века в залах печатной графики и рисунка.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Disegno: Italian Drawing Before 1700",
+      "free": true
+    },
+    {
+      "title": "Революции печати. Китайская графика 1630–1960-х годов",
+      "venue": "Кливлендский музей искусств",
+      "city": "Кливленд",
+      "country": "США",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "start": "2026-11-15",
+      "end": "2027-04-04",
+      "url": "https://www.clevelandart.org/exhibitions/print-revolutions-chinese-impressions-1630s-1960s",
+      "note": "Три столетия истории китайской печатной графики, от поздней эпохи Мин до XX века.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "Print Revolutions: Chinese Impressions, 1630s–1960s",
+      "free": true
+    },
+    {
+      "title": "1910. Портрет года",
+      "venue": "Новая галерея (Neue Galerie)",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "1048 Fifth Avenue, New York",
+      "address_source": "https://www.neuegalerie.org/exhibitions/25thanniversary",
+      "lat": 40.7813,
+      "lon": -73.9603,
+      "start": "2027-02-18",
+      "end": "2027-05-24",
+      "url": "https://www.neuegalerie.org/exhibitions/1910",
+      "note": "Экспрессионизм и новый классицизм в искусстве 1910 года. Среди художников — Эрнст Людвиг Кирхнер.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "1910: Portrait of a Year"
+    },
+    {
+      "title": "Сюрреалистическая книга. Завтра живёт в зеркалах",
+      "venue": "Музей современного искусства (MoMA)",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "11 West 53rd Street, New York",
+      "address_source": "https://www.moma.org/calendar/exhibitions/5910",
+      "lat": 40.7617,
+      "lon": -73.9775,
+      "start": "2026-10-04",
+      "end": "2027-01-23",
+      "url": "https://press.moma.org/exhibition/the-surrealist-book/",
+      "note": "Книги как самостоятельные произведения искусства в экспериментах художников и писателей-сюрреалистов.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "The Surrealist Book: Tomorrow Lives in Mirrors"
+    },
+    {
+      "title": "Вюйар и театр",
+      "venue": "Коллекция Филлипса",
+      "city": "Вашингтон",
+      "country": "США",
+      "address": "1600 21st Street NW, Washington, DC 20009",
+      "start": "2027-10-16",
+      "end": "2028-01-23",
+      "url": "https://www.phillipscollection.org/event/2027-10-16-vuillard-and-theater",
+      "note": "Театр в творчестве Эдуара Вюйара, одного из участников группы «Наби».",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "address_source": "https://www.phillipscollection.org/event/2027-10-16-vuillard-and-theater",
+      "title_orig": "Vuillard and the Theater"
+    },
+    {
+      "title": "По винноцветным морям. Искусство за пределами Древней Греции",
+      "venue": "Метрополитен-музей",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "1000 5th Ave, New York",
+      "address_source": "https://www.metmuseum.org",
+      "museum": "Метрополитен-музей, Нью-Йорк",
+      "start": "2026-12-20",
+      "end": "2027-04-11",
+      "url": "https://www.metmuseum.org/fr/exhibitions/across-wine-dark-seas-art-and-identity-beyond-ancient-greece",
+      "note": "Античное искусство и обмен художественными традициями между греками и их соседями.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Across Wine-Dark Seas: Art and Identity beyond Ancient Greece",
+      "source": "https://store.metmuseum.org/blog/new-designs-inspired-by-ancient-art-from-greece-and-beyond"
+    },
+    {
+      "title": "Рисунки мастерских Луиса Комфорта Тиффани",
+      "venue": "Метрополитен-музей",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "1000 5th Ave, New York",
+      "address_source": "https://www.metmuseum.org",
+      "museum": "Метрополитен-музей, Нью-Йорк",
+      "start": "2026-10-22",
+      "end": "2027-02-07",
+      "url": "https://www.metmuseum.org/fr/exhibitions/designing-the-gilded-age-drawings-from-the-studios-of-louis-c-tiffany",
+      "note": "Проектная графика мастерских Тиффани эпохи американского Позолоченного века.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Designing the Gilded Age: Drawings from the Studios of Louis C. Tiffany",
+      "source": "https://www.metmuseum.org/zh/press-releases/designing-gilded-age"
+    },
+    {
+      "title": "Город памяти. Нанкин в XVII веке",
+      "venue": "Метрополитен-музей",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "1000 5th Ave, New York",
+      "address_source": "https://www.metmuseum.org",
+      "museum": "Метрополитен-музей, Нью-Йорк",
+      "start": "2026-06-27",
+      "end": "2027-01-03",
+      "url": "https://www.metmuseum.org/fr/exhibitions/city-of-memory-nanjing-in-the-17th-century",
+      "note": "Нанкин XVII века глазами китайских художников.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "City of Memory: Nanjing in the Seventeenth Century",
+      "source": "https://www.metmuseum.org/de/press-releases/city-of-memory"
+    },
+    {
+      "title": "Открывая заново делла Роббиа",
+      "venue": "Метрополитен-музей",
+      "city": "Нью-Йорк",
+      "country": "США",
+      "address": "1000 5th Ave, New York",
+      "address_source": "https://www.metmuseum.org",
+      "museum": "Метрополитен-музей, Нью-Йорк",
+      "start": "2026-08-10",
+      "end": "2028-01-17",
+      "url": "https://www.metmuseum.org/fr/exhibitions/rediscovering-della-robbia-at-the-met",
+      "note": "Флорентийская скульптура эпохи Возрождения и техника глазурованной терракоты мастеров семьи делла Роббиа.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Rediscovering Della Robbia at The Met",
+      "source": "https://www.metmuseum.org/pt/press-releases/rediscovering-della-robbia"
+    },
+    {
+      "title": "Искусство Великих Моголов в Индии и Китае эпохи Цин",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "start": "2026-12-19",
+      "end": "2027-11-28",
+      "url": "https://new.artsmia.org/exhibition/layered-splendor-mughal-art-india-qing-china",
+      "note": "Индийская миниатюра и предметы роскоши в сопоставлении с китайскими изделиями из нефрита.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "Layered Splendor: Mughal Art Across India and Qing China",
+      "free": true
+    },
+    {
+      "title": "Овидий",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "start": "2026-12-12",
+      "end": "2027-06-06",
+      "url": "https://new.artsmia.org/exhibition/ovid",
+      "note": "Сюжеты «Метаморфоз» Овидия в европейском изобразительном искусстве, в зале гравюр и рисунков.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Ovid",
+      "free": true
+    },
+    {
+      "title": "Возвращение из преисподней. Отреставрированная шпалера о Данте",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "start": "2026-07-11",
+      "end": "2027-01-31",
+      "url": "https://new.artsmia.org/exhibition/back-from-the-underworld-mias-dante-tapestry-restored",
+      "note": "Шпалера Франческо Сальвиати со сценой встречи Данте и Вергилия возвращается к зрителям после реставрации.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Back from the Underworld: Mia’s Dante Tapestry Restored",
+      "free": true
+    },
+    {
+      "title": "Голландское искусство от Ван Гога до Ван Бреды",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "start": "2027-01-09",
+      "end": "2027-08-15",
+      "url": "https://new.artsmia.org/exhibition/dutch-art-van-gogh-van-breda",
+      "note": "Рисунки, гравюры и картины голландских художников конца XIX и начала XX века.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Dutch Art from Van Gogh to Van Breda",
+      "free": true
+    },
+    {
+      "title": "Художницы-импрессионистки и пейзаж",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "start": "2027-03-06",
+      "end": "2027-06-20",
+      "url": "https://new.artsmia.org/exhibition/women-impressionists",
+      "note": "Пейзаж в творчестве Берты Моризо и других художниц, участвовавших в развитии импрессионизма.",
+      "tags": [
+        "impr",
+        "xix"
+      ],
+      "title_orig": "Women Impressionists and the Land"
+    },
+    {
+      "title": "Сокровища Средневековья и Возрождения из Музея Виктории и Альберта",
+      "venue": "Художественная галерея Южной Австралии",
+      "city": "Аделаида",
+      "country": "Австралия",
+      "address": "490 North Terrace, Adelaide SA 5000",
+      "start": "2027-06-05",
+      "end": "2027-09-12",
+      "url": "https://www.agsa.sa.gov.au/whats-on/exhibitions/medieval-and-renaissance-treasures/",
+      "note": "Тысячелетие художественных ремёсел в предметах из лондонского собрания.",
+      "tags": [
+        "old"
+      ],
+      "address_source": "https://www.agsa.sa.gov.au/whats-on/exhibitions/medieval-and-renaissance-treasures/",
+      "title_orig": "Medieval and Renaissance Treasures from the V&A"
+    },
+    {
+      "title": "Миры укиё-э. Гравюры Осаки и Киото",
+      "venue": "Художественная галерея Южной Австралии",
+      "city": "Аделаида",
+      "country": "Австралия",
+      "address": "490 North Terrace, Adelaide SA 5000",
+      "start": "2027-01-30",
+      "end": "2027-04-18",
+      "url": "https://www.agsa.sa.gov.au/whats-on/exhibitions/floating-worlds-prints-from-osaka-and-kyoto/",
+      "note": "Японская печатная графика о моде, развлечениях и городской культуре Киото и Осаки.",
+      "tags": [
+        "east"
+      ],
+      "address_source": "https://www.agsa.sa.gov.au/whats-on/exhibitions/floating-worlds-prints-from-osaka-and-kyoto/",
+      "title_orig": "Floating Worlds: Prints from Osaka & Kyoto"
+    },
+    {
+      "title": "Мода и фотография 1850–1920-х годов",
+      "venue": "Художественная галерея Южной Австралии",
+      "city": "Аделаида",
+      "country": "Австралия",
+      "address": "490 North Terrace, Adelaide SA 5000",
+      "start": "2026-12-05",
+      "end": "2027-03-21",
+      "url": "https://www.agsa.sa.gov.au/whats-on/exhibitions/dressed-up-fashion-photography/",
+      "note": "Костюм и фотография в жизни Южной Австралии со второй половины XIX века до 1920-х.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "address_source": "https://www.agsa.sa.gov.au/whats-on/exhibitions/dressed-up-fashion-photography/",
+      "title_orig": "Dressed Up: Fashion & Photography 1850s to 1920s",
+      "free": true
+    },
+    {
+      "title": "Рауль Дюфи во всех проявлениях",
+      "venue": "Токийский столичный художественный музей",
+      "city": "Токио",
+      "country": "Япония",
+      "address": "8-36 Ueno Park, Taito-ku, Tokyo",
+      "address_source": "https://www.tobikan.jp/en/guide/index.html",
+      "lat": 35.717106,
+      "lon": 139.7731456,
+      "coordinates_source": "https://www.openstreetmap.org/way/33440458",
+      "start": "2027-04-24",
+      "end": "2027-08-22",
+      "url": "https://www.tobikan.jp/en/exhibition/2027_dufy.html",
+      "note": "Цвет и свет в искусстве Рауля Дюфи, одного из представителей французского модернизма.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "Raoul Dufy Dans Tous Ses États"
+    },
+    {
+      "title": "От Рембрандта до Моне и Ван Гога. Шедевры Музея Хаммера",
+      "venue": "Токийский столичный художественный музей",
+      "city": "Токио",
+      "country": "Япония",
+      "address": "8-36 Ueno Park, Taito-ku, Tokyo",
+      "address_source": "https://www.tobikan.jp/en/guide/index.html",
+      "lat": 35.717106,
+      "lon": 139.7731456,
+      "coordinates_source": "https://www.openstreetmap.org/way/33440458",
+      "start": "2027-09-11",
+      "end": "2027-12-12",
+      "url": "https://www.tobikan.jp/en/exhibition/2027_hammer.html",
+      "note": "Европейские мастера из собрания Музея Хаммера в Лос-Анджелесе.",
+      "tags": [
+        "old",
+        "xix",
+        "impr"
+      ],
+      "title_orig": "From Rembrandt to Monet and Van Gogh－Masterpieces from the Hammer Museum"
+    },
+    {
+      "title": "Барт ван дер Лек и Шарли Тороп",
+      "venue": "Музей Крёллер-Мюллер",
+      "city": "Оттерло",
+      "country": "Нидерланды",
+      "address": "Houtkampweg 6, Otterlo",
+      "address_source": "https://krollermuller.nl",
+      "museum": "Музей Крёллер-Мюллер, Оттерло",
+      "start": "2026-09-26",
+      "end": "2027-09-01",
+      "url": "https://www.krollermuller.nl/en/what-s-on/exhibitions/bart-van-der-leck-charley-toorop",
+      "note": "Групповой портрет 1936–1938 годов объединяет двух друзей-художников. Рядом с реалистическими портретами Тороп показаны геометрические композиции ван дер Лека.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "Bart van der Leck / Charley Toorop"
+    },
+    {
+      "title": "Устрицы и лимоны",
+      "venue": "Музей Франса Халса",
+      "city": "Харлем",
+      "country": "Нидерланды",
+      "address": "Groot Heiligland 62, Haarlem",
+      "address_source": "https://www.openstreetmap.org/node/34050774",
+      "lat": 52.3766062,
+      "lon": 4.6336897,
+      "coordinates_source": "https://www.openstreetmap.org/node/34050774",
+      "start": "2027-03-25",
+      "end": "2027-08-29",
+      "url": "https://franshalsmuseum.nl/en/see-and-do/oysters-and-lemons",
+      "note": "Кулинарная история Нидерландов в живописи. В центре выставки — отреставрированная кухонная сцена Корнелиса ван Харлема 1596 года.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Oysters & lemons"
+    },
+    {
+      "title": "За океаном. Художники-путешественники из коллекции Патрисии Фелпс де Сиснерос",
+      "venue": "Музей изящных искусств Бильбао",
+      "city": "Бильбао",
+      "country": "Испания",
+      "address": "Museo Plaza 2, Bilbao",
+      "address_source": "https://shop.bilbaomuseoa.eus/es/tienda",
+      "start": "2026-10-06",
+      "end": "2027-01-21",
+      "url": "https://www.coleccioncisneros.org/blog/details/exhibition-announcement-museo-de-bellas-artes-de-bilbao",
+      "note": "Более 150 работ о природе и жителях Латинской Америки глазами путешественников. Выставка проходит на нулевом этаже современного корпуса.",
+      "tags": [
+        "xix"
+      ],
+      "title_orig": "Visiones de Ultramar. Artistas viajeros en la Colección Patricia Phelps de Cisneros",
+      "source": "https://www.fbbva.es/eventos/visiones-de-ultramarartistas-viajeros-en-la-coleccion-patricia-phelps-de-cisneros/"
+    },
+    {
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "museum": "Государственный Эрмитаж",
+      "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "lat": 59.9412641,
+      "lon": 30.3159709,
+      "coordinates_source": "https://www.openstreetmap.org/relation/1067948",
+      "title": "Дороге быть! К 175-летию железной дороги Санкт-Петербург — Москва",
+      "venue": "Эрмитаж",
+      "start": "2026-11-07",
+      "end": "2027-01-24",
+      "url": "https://www.hermitagemuseum.org/what-s-on/let_there_be_road?lng=ru",
+      "tags": [
+        "russian",
+        "xix"
+      ],
+      "note": "Арапский зал, № 155. Первые российские железные дороги в живописи, графике, медалях и прикладном искусстве XIX века."
+    },
+    {
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "museum": "Государственный Эрмитаж",
+      "address": "Дворцовая площадь, 2, Санкт-Петербург (вход в музейный комплекс)",
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "lat": 59.9412641,
+      "lon": 30.3159709,
+      "coordinates_source": "https://www.openstreetmap.org/relation/1067948",
+      "title": "Любимец Галантного века. Картины Филипса Ваувермана в собрании Эрмитажа",
+      "venue": "Эрмитаж",
+      "start": "2026-12-05",
+      "end": "2027-03-14",
+      "url": "https://www.hermitagemuseum.org/what-s-on/Wouwerman?lng=ru",
+      "tags": [
+        "old"
+      ],
+      "note": "Пикетный зал, № 196. Пейзажи, охотничьи и батальные сцены голландского живописца XVII века."
+    },
+    {
+      "city": "Санкт-Петербург",
+      "country": "Россия",
+      "museum": "Государственный Эрмитаж",
+      "address": "Дворцовая площадь, 6–8, Санкт-Петербург",
+      "address_source": "https://www.hermitagemuseum.org/wps/portal/hermitage/visitus",
+      "lat": 59.937547,
+      "lon": 30.3155873,
+      "coordinates_source": "https://www.openstreetmap.org/relation/1453436",
+      "title": "Послание о мире и дружбе. Портрет Жозефины де Богарне работы Аппиани",
+      "venue": "Эрмитаж, Главный штаб",
+      "start": "2026-09-28",
+      "end": "2030-06-30",
+      "url": "https://www.hermitagemuseum.org/what-s-on/josephine?lng=ru",
+      "tags": [
+        "xix"
+      ],
+      "note": "Розовая гостиная Главного штаба. Свадебный портрет Жозефины из собрания герцогини Оливы Сальвиати рядом с портретом Наполеона из Эрмитажа."
+    },
+    {
+      "title": "А. Дейнека. Не то, чем кажется",
+      "venue": "Курская картинная галерея имени А. А. Дейнеки, выставочный зал",
+      "address": "Улица Радищева, 85, Курск",
+      "address_source": "https://www.deinekagallery.ru/news/4849/",
+      "city": "Курск",
+      "country": "Россия",
+      "start": "2027-01-02",
+      "end": "2027-02-28",
+      "url": "https://deinekagallery.ru/news/4924/",
+      "note": "Произведения Дейнеки из курского собрания, в том числе портрет 1930-х годов.",
+      "tags": [
+        "modern",
+        "russian"
+      ]
+    },
+    {
+      "title": "Голый король",
+      "venue": "Курская картинная галерея имени А. А. Дейнеки, выставочный зал",
+      "address": "Улица Радищева, 85, Курск",
+      "address_source": "https://www.deinekagallery.ru/news/4849/",
+      "city": "Курск",
+      "country": "Россия",
+      "start": "2027-01-02",
+      "end": "2027-02-28",
+      "url": "https://deinekagallery.ru/news/4923/",
+      "note": "Пустые картинные рамы как самостоятельные произведения декоративного искусства, от барокко и ампира до ар-деко.",
+      "tags": [
+        "old",
+        "xix",
+        "modern"
+      ]
+    },
+    {
+      "title": "Не то, чем кажется",
+      "venue": "Курская картинная галерея имени А. А. Дейнеки, выставочный зал",
+      "address": "Улица Радищева, 85, Курск",
+      "address_source": "https://www.deinekagallery.ru/news/4849/",
+      "city": "Курск",
+      "country": "Россия",
+      "start": "2027-01-02",
+      "end": "2027-02-28",
+      "url": "https://deinekagallery.ru/news/4922/",
+      "note": "Предметы искусства с неожиданным назначением и скрытыми деталями из собрания галереи.",
+      "tags": [
+        "xix"
+      ]
+    },
+    {
+      "title": "Три карты генерала Чернышёва",
+      "venue": "Музей военной формы",
+      "city": "Москва",
+      "address": "Большая Никитская улица, 46/17, стр. 1, Москва",
+      "country": "Россия",
+      "address_source": "https://njerusalem.ru/vystavki-i-ekspozicii/exhibit/tri-karty-generala-chernyshyeva9705/",
+      "start": "2026-11-20",
+      "end": "2027-04-11",
+      "url": "https://njerusalem.ru/vystavki-i-ekspozicii/exhibit/tri-karty-generala-chernyshyeva9705/",
+      "note": "Три главы биографии Александра Чернышёва в портретах, документах и предметах первой половины XIX века.",
+      "tags": [
+        "russian",
+        "xix"
+      ]
+    },
+    {
+      "title": "Портрет века. Век портрета",
+      "venue": "Галерея зарубежного искусства им. М. Ф. Габышева",
+      "city": "Якутск",
+      "address": "Улица Петровского, 4, Якутск",
+      "country": "Россия",
+      "address_source": "https://sakhamuseum.ru/vystavki-i-sobytiya/tekushchie-vystavki/portret-veka-vek-portreta/",
+      "start": "2026-12-02",
+      "end": "2027-04-04",
+      "url": "https://sakhamuseum.ru/vystavki-i-sobytiya/tekushchie-vystavki/portret-veka-vek-portreta/",
+      "note": "История европейского портрета с XVII века в собрании Национального художественного музея Якутии.",
+      "tags": [
+        "old",
+        "xix"
+      ]
+    },
+    {
+      "title": "Балет русского зарубежья. Анна Павлова",
+      "venue": "Дом русского зарубежья им. А. Солженицына",
+      "address": "ул. Нижняя Радищевская, 2, Москва",
+      "city": "Москва",
+      "country": "Россия",
+      "lat": 55.7431,
+      "lon": 37.65155,
+      "start": "2026-12-23",
+      "end": "2027-03-14",
+      "url": "https://www.domrz.ru/exhibition/balet_russkogo_zarubezhya_anna_pavlova/",
+      "note": "Фотографии и документы из новых поступлений Дома русского зарубежья рассказывают о жизни балерины.",
+      "tags": [
+        "modern",
+        "russian"
+      ]
+    },
+    {
+      "title": "Магия хрупких материй",
+      "venue": "Музей-усадьба «Кусково», Большая каменная оранжерея",
+      "city": "Москва",
+      "address": "Улица Юности, 2, Москва",
+      "country": "Россия",
+      "address_source": "https://kuskovo.ru/our-events/exhibitions/magic-material/",
+      "start": "2027-01-02",
+      "end": "2027-04-11",
+      "url": "https://kuskovo.ru/our-events/exhibitions/magic-material/",
+      "note": "Зима в фарфоре, керамике и стекле XVIII–XXI веков.",
+      "tags": [
+        "old",
+        "xix"
+      ]
+    },
+    {
+      "title": "Граф С. Д. Шереметев. Страницы жизни",
+      "venue": "Музей-усадьба «Кусково», Швейцарский домик",
+      "city": "Москва",
+      "address": "Улица Юности, 2, Москва",
+      "country": "Россия",
+      "address_source": "https://kuskovo.ru/our-events/exhibitions/graf/",
+      "start": "2026-07-15",
+      "end": "2027-06-27",
+      "url": "https://kuskovo.ru/our-events/exhibitions/graf/",
+      "note": "История владельца Кускова, историка и мемуариста Сергея Шереметева.",
+      "tags": [
+        "russian",
+        "xix"
+      ]
+    },
+    {
+      "title": "В поисках рая…",
+      "venue": "Серпуховский историко-художественный музей, Покровская церковь",
+      "city": "Серпухов",
+      "address": "Улица Чехова, 81б, Серпухов",
+      "country": "Россия",
+      "address_source": "https://serpuhov-museum.ru/kontakty/",
+      "start": "2026-11-18",
+      "end": "2027-02-14",
+      "url": "https://serpuhov-museum.ru/vistavki/v-poiskah-raya/",
+      "note": "Растительные мотивы в храмовом искусстве XVIII–XX веков. Посещение церкви только с экскурсией, касса в основном здании на Чехова, 87.",
+      "tags": [
+        "russian",
+        "xix"
+      ]
+    },
+    {
+      "title": "#ВремяВперёд. Урало-Кузбасс 90 лет спустя",
+      "venue": "Государственный исторический музей Южного Урала, Западная башня",
+      "city": "Челябинск",
+      "address": "Улица Труда, 100, Челябинск",
+      "country": "Россия",
+      "address_source": "https://chelmuseum.ru/exhibitions/vremyavpered-uralo-kuzbass-90-let-spustya/",
+      "start": "2026-10-03",
+      "end": "2027-02-15",
+      "url": "https://chelmuseum.ru/exhibitions/vremyavpered-uralo-kuzbass-90-let-spustya/",
+      "note": "История индустриального Урала и выставки 1936 года. Фойе второго этажа.",
+      "tags": [
+        "modern",
+        "russian"
+      ]
+    },
+    {
+      "title": "Когда зажигались свечи. Рождество до 1917 года",
+      "venue": "Государственный исторический музей Южного Урала, Дом Общественного собрания",
+      "city": "Челябинск",
+      "address": "Улица Труда, 98, Челябинск",
+      "country": "Россия",
+      "address_source": "https://chelmuseum.ru/exhibitions/kogda-zazhigalis-svechi-rozhdestvo-do-1917-goda/",
+      "start": "2026-12-09",
+      "end": "2027-01-18",
+      "url": "https://chelmuseum.ru/exhibitions/kogda-zazhigalis-svechi-rozhdestvo-do-1917-goda/",
+      "note": "Рождественские традиции дореволюционной России.",
+      "tags": [
+        "russian",
+        "xix"
+      ]
+    },
+    {
+      "title": "Без лака. Реставрация голландского группового портрета",
+      "venue": "Музей изящных искусств Бостона",
+      "address": "465 Huntington Avenue, Boston, MA 02115",
+      "address_source": "https://www.mfa.org/visit",
+      "city": "Бостон",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/relation/63938",
+      "lat": 42.3394573,
+      "lon": -71.093897,
+      "start": "2026-12-09",
+      "end": "2028-02-14",
+      "url": "https://www.mfa.org/exhibition/unvarnished-conserving-a-dutch-group-portrait",
+      "note": "Посетители могут наблюдать за работой реставраторов над портретом основателей амстердамской гильдии виноторговцев 1625 года.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Unvarnished: Conserving a Dutch Group Portrait"
+    },
+    {
+      "title": "В кадре. Венская студийная фотография",
+      "venue": "Альбертина",
+      "address": "Albertinaplatz 1, Wien",
+      "address_source": "https://www.albertina.at/en/visit/",
+      "city": "Вена",
+      "country": "Австрия",
+      "start": "2027-09-22",
+      "end": "2028-01-09",
+      "url": "https://www.albertina.at/en/exhibitions/studio-photography/",
+      "note": "Как менялся постановочный портрет в венских фотоателье со второй половины XIX века.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Staged"
+    },
+    {
+      "title": "Первозданные воды. Уроки Месопотамии",
+      "venue": "Лувр",
+      "address": "Cour Napoléon, musée du Louvre, Paris",
+      "address_source": "https://www.louvre.fr/en/visit/hours-admission",
+      "city": "Париж",
+      "country": "Франция",
+      "lat": 48.86106,
+      "lon": 2.33584,
+      "start": "2026-05-20",
+      "end": "2027-03-15",
+      "url": "https://www.louvre.fr/en/what-s-on/exhibitions/primeval-waters",
+      "note": "Вода в искусстве и культуре Древней Месопотамии.",
+      "tags": [
+        "old",
+        "east"
+      ],
+      "title_orig": "Primeval Waters. Lessons from Mesopotamia"
+    },
+    {
+      "title": "Брюссель 1900",
+      "venue": "Пти-Пале",
+      "address": "Avenue Winston Churchill, Paris",
+      "address_source": "https://www.petitpalais.paris.fr",
+      "city": "Париж",
+      "country": "Франция",
+      "museum": "Малый дворец, музей изящных искусств города Парижа, Париж",
+      "start": "2026-11-10",
+      "end": "2027-04-25",
+      "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/bruxelles-1900",
+      "note": "Художественная жизнь Брюсселя на рубеже XIX и XX веков.",
+      "tags": [
+        "modern",
+        "xix"
+      ],
+      "title_orig": "Bruxelles 1900"
+    },
+    {
+      "title": "Жюльетта Курбе",
+      "venue": "Пти-Пале",
+      "address": "Avenue Winston Churchill, Paris",
+      "address_source": "https://www.petitpalais.paris.fr",
+      "city": "Париж",
+      "country": "Франция",
+      "museum": "Малый дворец, музей изящных искусств города Парижа, Париж",
+      "start": "2027-02-23",
+      "end": "2027-06-06",
+      "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/juliette-courbet",
+      "note": "Роль сестры Гюстава Курбе в сохранении наследия художника. К 150-летию со дня его смерти.",
+      "tags": [
+        "xix"
+      ],
+      "title_orig": "Juliette Courbet"
+    },
+    {
+      "title": "Рембрандт. Новатор гравюры",
+      "venue": "Королевская академия художеств",
+      "address": "Burlington House, Piccadilly, London W1J 0BD",
+      "address_source": "https://www.royalacademy.org.uk/plan-your-visit",
+      "city": "Лондон",
+      "country": "Великобритания",
+      "lat": 51.50917,
+      "lon": -0.13944,
+      "start": "2027-04-09",
+      "end": "2027-09-19",
+      "url": "https://www.royalacademy.org.uk/exhibition/rembrandt",
+      "note": "Эксперименты Рембрандта в печатной графике. Выставка в Берлингтон-хаусе.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Rembrandt: Radical Printmaker"
+    },
+    {
+      "title": "Самюэл ван Хогстратен",
+      "venue": "Маурицхёйс",
+      "address": "Plein 29, Den Haag",
+      "address_source": "https://www.openstreetmap.org/node/2718100253",
+      "city": "Гаага",
+      "country": "Нидерланды",
+      "coordinates_source": "https://www.openstreetmap.org/node/2718100253",
+      "lat": 52.0804395,
+      "lon": 4.3144629,
+      "start": "2027-09-16",
+      "end": "2028-01-09",
+      "url": "https://www.mauritshuis.nl/nu-te-doen/tentoonstellingen/van-hoogstraten",
+      "note": "К 400-летию со дня рождения голландского живописца, ученика Рембрандта.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Samuel van Hoogstraten"
+    },
+    {
+      "title": "Вагнер и его след в живописи",
+      "venue": "Музей Тиссен-Борнемиса",
+      "address": "Paseo del Prado 8, Madrid",
+      "address_source": "https://www.museothyssen.org/en/exhibitions/thyssen-bornemisza-mauritshuis",
+      "city": "Мадрид",
+      "country": "Испания",
+      "lat": 40.41604,
+      "lon": -3.69493,
+      "start": "2027-02-16",
+      "end": "2027-05-23",
+      "url": "https://www.museothyssen.org/exposiciones/wagner-su-huella-pintura",
+      "note": "Как музыка и идеи Рихарда Вагнера повлияли на европейскую живопись до Первой мировой войны.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "title_orig": "Wagner y su huella en la pintura"
+    },
+    {
+      "title": "Ренессанс Альбрехта Дюрера",
+      "venue": "Чикагский институт искусств",
+      "address": "111 S Michigan Ave, Chicago",
+      "address_source": "https://www.artic.edu",
+      "city": "Чикаго",
+      "country": "США",
+      "museum": "Чикагский институт искусств, Чикаго",
+      "start": "2027-04-03",
+      "end": "2027-07-05",
+      "url": "https://www.artic.edu/exhibitions/10778/albrecht-durers-renaissance",
+      "note": "Графика Дюрера, в том числе «Адам и Ева» 1504 года. Даты указаны для широкой публики.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Albrecht Dürer’s Renaissance"
+    },
+    {
+      "title": "Тело и бытие в африканском искусстве",
+      "venue": "Чикагский институт искусств",
+      "address": "111 S Michigan Ave, Chicago",
+      "address_source": "https://www.artic.edu",
+      "city": "Чикаго",
+      "country": "США",
+      "museum": "Чикагский институт искусств, Чикаго",
+      "start": "2026-11-02",
+      "end": "2028-03-01",
+      "url": "https://www.artic.edu/exhibitions/10833/body-and-being-in-african-art",
+      "note": "Образ человека в произведениях африканского искусства из музейной коллекции.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "Body and Being in African Art"
+    },
+    {
+      "title": "Портрет Маи кисти Джошуа Рейнольдса и портретная живопись XVIII века",
+      "venue": "Центр Гетти",
+      "address": "1200 Getty Center Dr, Los Angeles",
+      "address_source": "https://www.getty.edu",
+      "city": "Лос-Анджелес",
+      "country": "США",
+      "museum": "Музей Гетти, Лос-Анджелес",
+      "start": "2026-09-15",
+      "end": "2027-03-14",
+      "url": "https://www.getty.edu/exhibitions/highlights-portrait-of-mai",
+      "note": "Портрет Маи в контексте искусства XVIII века.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Joshua Reynolds's Portrait of Mai and 18th-Century Portraiture"
+    },
+    {
+      "title": "Как создавалась средневековая рукопись",
+      "venue": "Центр Гетти",
+      "address": "1200 Getty Center Dr, Los Angeles",
+      "address_source": "https://www.getty.edu",
+      "city": "Лос-Анджелес",
+      "country": "США",
+      "museum": "Музей Гетти, Лос-Анджелес",
+      "start": "2026-08-04",
+      "end": "2027-03-14",
+      "url": "https://www.getty.edu/exhibitions/making-medieval-manuscript",
+      "note": "Этапы создания рукописной книги в Средние века.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "The Making of a Medieval Manuscript"
+    },
+    {
+      "title": "Алис Байи. Опыты с цветом",
+      "venue": "Художественный музей Базеля",
+      "address": "St. Alban-Graben 16, Basel",
+      "address_source": "https://kunstmuseumbasel.ch",
+      "city": "Базель",
+      "country": "Швейцария",
+      "museum": "Базельский художественный музей, Базель",
+      "start": "2026-12-08",
+      "end": "2027-04-25",
+      "url": "https://kunstmuseumbasel.ch/en/exhibitions/2026/alice-bailly",
+      "note": "Девятнадцать эстампов швейцарской художницы в кабинетах графики главного корпуса.",
+      "tags": [
+        "modern"
+      ],
+      "title_orig": "Alice Bailly. Experiments in Color"
+    },
+    {
+      "title": "Бёклин. За пределами мифа",
+      "venue": "Художественный музей Базеля, Новый корпус",
+      "city": "Базель",
+      "address": "St. Alban-Graben 20, Basel",
+      "country": "Швейцария",
+      "address_source": "https://kunstmuseumbasel.ch/en/museum/our-three-venues",
+      "start": "2027-09-04",
+      "end": "2028-01-23",
+      "url": "https://kunstmuseumbasel.ch/en/exhibitions/2027/boecklin",
+      "note": "Творчество швейцарского художника Арнольда Бёклина.",
+      "tags": [
+        "xix"
+      ],
+      "title_orig": "Böcklin. Beyond the Myth"
+    },
+    {
+      "title": "Дом и власть. Женщины в Нидерландах XVII века",
+      "venue": "Художественный музей Синебрюхова",
+      "address": "Bulevardi 40, Helsinki",
+      "address_source": "https://www.openstreetmap.org/way/495923233",
+      "city": "Хельсинки",
+      "country": "Финляндия",
+      "coordinates_source": "https://www.openstreetmap.org/way/495923233",
+      "lat": 60.1625184,
+      "lon": 24.932535,
+      "start": "2027-10-07",
+      "end": "2028-05-07",
+      "url": "https://sinebrychoffintaidemuseo.fi/en/exhibitions/home-and-power-women-in-17th-century-netherlands/",
+      "note": "Женские образы и повседневная жизнь в Нидерландах XVII столетия.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Home and Power – Women in 17th Century Netherlands"
+    },
+    {
+      "title": "Жюст-Орель Мейсонье. Ювелир рококо",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-10-25",
+      "end": "2027-03-14",
+      "url": "https://www.clevelandart.org/exhibitions/juste-aurele-meissonnier-rococo-goldsmith-focus-0",
+      "note": "Проекты и искусство французского мастера рококо. Зал 010.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Juste-Aurèle Meissonnier: Rococo Goldsmith in Focus",
+      "free": true
+    },
+    {
+      "title": "На обороте портретной миниатюры",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-02-20",
+      "end": "2027-02-14",
+      "url": "https://www.clevelandart.org/exhibitions/hidden-insights-looking-backs-portrait-miniatures",
+      "note": "Надписи и детали на обратной стороне миниатюр. Зал 203B.",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "title_orig": "Hidden Insights: Looking at the Backs of Portrait Miniatures",
+      "free": true
+    },
+    {
+      "title": "Пути корейского искусства",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-05-10",
+      "end": "2027-04-25",
+      "url": "https://www.clevelandart.org/exhibitions/provenance-journeys-korean-art",
+      "note": "Истории поступления произведений из Кореи в коллекцию музея. Зал 236.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "Provenance: Journeys of Korean Art",
+      "free": true
+    },
+    {
+      "title": "Бундзин в японском искусстве",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-06-21",
+      "end": "2027-06-20",
+      "url": "https://www.clevelandart.org/exhibitions/bunjin-japanese-art",
+      "note": "Художники и литераторы Японии. Зал 235A.",
+      "tags": [
+        "east"
+      ],
+      "title_orig": "“Bunjin” in Japanese Art",
+      "free": true
+    },
+    {
+      "title": "Родословное древо Христа в искусстве Средневековья",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-09-06",
+      "end": "2027-08-08",
+      "url": "https://www.clevelandart.org/exhibitions/roots-divinity-christs-family-tree-northern-european-medieval-art",
+      "note": "Генеалогия Христа в искусстве Северной Европы. Зал 115.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Roots of Divinity: Christ’s Family Tree in Northern European Medieval Art",
+      "free": true
+    },
+    {
+      "title": "Древние ткани Анд",
+      "venue": "Кливлендский музей искусств",
+      "address": "11150 East Boulevard, Cleveland",
+      "address_source": "https://www.openstreetmap.org/way/109114109",
+      "city": "Кливленд",
+      "country": "США",
+      "coordinates_source": "https://www.openstreetmap.org/way/109114109",
+      "lat": 41.5090438,
+      "lon": -81.6117367,
+      "start": "2026-12-20",
+      "end": "2027-12-05",
+      "url": "https://www.clevelandart.org/exhibitions/ancient-andean-textiles-4",
+      "note": "Искусство ткачества народов Анд. Зал 232.",
+      "tags": [
+        "old"
+      ],
+      "title_orig": "Ancient Andean Textiles",
+      "free": true
     }
   ],
   "sources": [
