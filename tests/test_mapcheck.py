@@ -35,6 +35,7 @@ import socket
 import ssl
 import logging
 import os
+from urllib.parse import urlsplit
 import sys
 import urllib.error
 
@@ -341,7 +342,7 @@ def fake_net(reverse=REVERSE, entity=ENTITY, fail=False):
         calls.append(url)
         if fail:
             raise OSError("нет сети")
-        return entity if "wikidata.org" in url else reverse
+        return entity if urlsplit(url).hostname == "www.wikidata.org" else reverse
     gm._get_json = get
     gm.time.sleep = lambda *_: None
 

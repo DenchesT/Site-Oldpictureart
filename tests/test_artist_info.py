@@ -16,6 +16,7 @@
 import datetime
 import json
 import os
+from urllib.parse import urlsplit
 import shutil
 import sys
 import tempfile
@@ -76,7 +77,7 @@ try:
     today = datetime.date(2026, 10, 17)
     got = ai.resolve({"Клод Моне": 1880, "Эдгар Дега": 1875, "Никто Неизвестный": 1900}, today=today, quiz=quiz, log=lambda *_: None)
     ok("найденный художник — годы и статья", got["Клод Моне"]["born"] == 1840 and got["Клод Моне"]["died"] == 1926
-       and "ru.wikipedia.org" in got["Клод Моне"]["wikipedia"], str(got["Клод Моне"]))
+       and urlsplit(got["Клод Моне"]["wikipedia"]).hostname == "ru.wikipedia.org", str(got["Клод Моне"]))
     ok("номер из artist_schools.json — без поиска", ("find", "Эдгар Дега") not in quiz.calls
        and ("wd", "Q46373") in quiz.calls)
     ok("ненайденный — пустая запись с датой проверки",

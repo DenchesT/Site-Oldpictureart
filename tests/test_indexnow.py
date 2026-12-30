@@ -91,8 +91,8 @@ try:
     logs = []
     ok("200 — адреса приняты", ix.submit(urls, base=BASE, post=post_200, log=logs.append))
     endpoints = [u for u, _ in sent]
-    ok("отправка — Яндексу и в общий IndexNow", any("yandex" in u for u in endpoints)
-       and any("indexnow.org" in u for u in endpoints), str(endpoints))
+    ok("отправка — Яндексу и в общий IndexNow", sorted(endpoints) ==
+       ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"], str(endpoints))
     body = sent[0][1]
     ok("в запросе host, key, keyLocation и urlList", body.get("host") == "oldpictureart.ru" and body.get("key") == KEY
        and body.get("keyLocation") == f"{BASE}/{KEY}.txt" and body.get("urlList") == urls, str(body))

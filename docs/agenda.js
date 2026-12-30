@@ -67,6 +67,15 @@ window.createAgenda = function (items, state, show, fits) {
   panel.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{
     month.setMonth(month.getMonth()+Number(b.dataset.month));draw();
   });
+  // Не показываем устаревшие автоматические отметки, если сайт долго не пересобирали.
+  for (const li of items) {
+    if (!li.dataset.checked) continue;
+    const days=(Date.parse(today)-Date.parse(li.dataset.checked))/86400000;
+    if (!(days>=0 && days<7)) {
+      delete li.dataset.free;
+      li.querySelector('.admission')?.remove();
+    }
+  }
   const filters=panel.querySelectorAll('[data-extra]');
   for(const b of filters) {
     const k=b.dataset.extra;
@@ -116,7 +125,16 @@ window.createAgenda = function (items, state, show, fits) {
   let loading=false;
   function update(){
     draw();
-    panel.querySelector('output').textContent=flags.has('taste')?'По художникам из арт-паспорта и любимых картин.':'';
+    const tips=[];
+    if (flags.has('taste')) tips.push('По художникам из арт-паспорта и любимых картин.');
+    if (flags.has('free')) {
+      const other = state.reg==='russia'?'world':'russia';
+      const count = document.querySelector('.afisha-switch [data-region="'+other+'"] .visit-count');
+      if (!items.some(li=>!li.hidden) && Number(count?.textContent)>0) {
+        tips.push('Бесплатные выставки есть в разделе «'+(other==='world'?'Мир':'Россия')+'».');
+      } else tips.push('Только подтверждённый свободный вход. Перед поездкой проверьте условия на сайте выставки.');
+    }
+    panel.querySelector('output').textContent=tips.join(' ');
     for(const li of items) {
       if(li.hidden) continue;
       if (!li.querySelector('.save-date')) {

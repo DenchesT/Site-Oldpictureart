@@ -33,6 +33,7 @@ from site_common import (
     BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS, script_json,
 )
 from .config import OUTPUT_DIR
+from .admission import manual_free, prepare_admission
 from .passport_ids import get_passport_id
 from .gallery import asset
 from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for, valid_url
@@ -510,9 +511,15 @@ def afisha_item(item, known, coords=None, works=None, visit=None, deferred=None)
     keys = [get_passport_id('artists', a) for a, _, _ in (works or [])]
     keys.extend(str(p["id"]) for _, _, ps in (works or []) for p in ps if p.get("id"))
     attrs += f' data-follow="{h(" ".join(keys))}"'
-    if item.get('free') is True or (item.get('free') is None and
-            re.fullmatch(r'(?:вход (?:бесплатный|свободный)|бесплатный вход)[.!]?', note.strip(), re.I)):
+    admission = ""
+    if manual_free(item):
         attrs += ' data-free="1"'
+        admission = '<span class="admission">Вход свободный</span>'
+    elif item.get('free') is None and (checked := _iso(item.get('_free_checked'))):
+        attrs += f' data-free="1" data-checked="{checked.isoformat()}"'
+        admission = (f'<span class="admission">Вход свободный · '
+                     f'<a href="{h(item["url"])}" target="_blank" rel="noopener noreferrer">'
+                     f'проверено {checked:%d.%m.%Y} ↗</a></span>')
     details = been + works_html(works or []) + (f'<p class="afisha-links">{links}</p>' if links else "")
     if deferred is not None:
         deferred[item['id']] = address + details
@@ -528,7 +535,7 @@ def afisha_item(item, known, coords=None, works=None, visit=None, deferred=None)
         + (f'<p class="afisha-orig">{h(orig)}</p>' if orig and orig != item["title"] else "")
         + f'<p class="afisha-where"><span class="afisha-place">{h(where_line(item))}</span>'
         + ('<button type="button" class="afisha-pin">на карте</button>' if coords else '') + '</p>'
-        + address
+        + address + admission
         + f'<p class="afisha-dates"><span class="afisha-range">Сроки: {h(date_range(item))}</span>'
         f'<span class="now-when afisha-when" role="status"></span></p>'
         + (f'<p class="afisha-note">{h(note)}</p>' if note else "")
@@ -1659,6 +1666,10 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
     data = load_json(path, {})
     sources = data.get("sources", []) if isinstance(data, dict) else []
     supplement(items, sources, coords, places, offline=offline, today=today)
+    try:
+        prepare_admission(items, path, today, offline=offline or "--offline" in sys.argv)
+    except Exception as exc:
+        logger.warning("Проверка условий входа пропущена (%s). Сборка продолжается.", type(exc).__name__)
     index = works_index(all_posts)
     visited = match_visits(items, visits)  # include historical visits in archive
     deferred = {}

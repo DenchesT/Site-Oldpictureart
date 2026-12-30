@@ -86,7 +86,7 @@ class Page(HTMLParser):
                 self.label.append(part)
 
 
-def get_page(url, timeout=9):
+def get_page(url, timeout=9, *, include_html=False):
     result = dict(url=url, status='не проверено', final='', title='', text='', links=[],
                   when=datetime.now().astimezone().isoformat(timespec='seconds'))
     try:
@@ -118,6 +118,8 @@ def get_page(url, timeout=9):
             result['status'] = 'другой домен'
         else:
             result['status'] = 'доступна'
+            if include_html:
+                result['html'] = data.decode(charset, 'replace')
     except HTTPError as exc:
         result['status'] = 'HTTP ' + str(exc.code)
     except URLError as exc:

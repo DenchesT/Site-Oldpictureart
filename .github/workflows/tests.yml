@@ -2,7 +2,9 @@ name: Проверки
 
 on:
   push:
+    branches-ignore: ["dependabot/**"]
   pull_request:
+  merge_group:
   workflow_dispatch:
 
 concurrency:
@@ -40,6 +42,18 @@ jobs:
           python -m pip install -r requirements-dev.txt
           npm ci
           npx playwright install --with-deps chromium
+      - name: Проверить зависимости локальной модели и облачной функции
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: |
+          python -m pip check
+          python -m venv "$RUNNER_TEMP/topics"
+          "$RUNNER_TEMP/topics/bin/python" -m pip install -r requirements-topics.txt
+          "$RUNNER_TEMP/topics/bin/python" -m pip check
+          "$RUNNER_TEMP/topics/bin/python" -c "import numpy, onnxruntime, tokenizers, PIL.Image"
+          python -m venv "$RUNNER_TEMP/auth"
+          "$RUNNER_TEMP/auth/bin/python" -m pip install -r cloud/auth/requirements.txt
+          "$RUNNER_TEMP/auth/bin/python" -m pip check
+          "$RUNNER_TEMP/auth/bin/python" -c "import ydb"
       - name: Пересобрать и проверить страницы
         run: |
           python rebuild_pages.py --offline

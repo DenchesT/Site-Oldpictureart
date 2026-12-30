@@ -154,3 +154,5 @@
 .agenda-month { justify-content:space-between; margin:.65rem 0; }
 .save-date { font: .9rem var(--sans); padding:.38rem .75rem; margin:.25rem 0; }
 #agenda output { display:block; margin-top:.4rem; }
+.afisha-item .admission { display:block; font: 1rem/1.45 var(--sans); color:var(--active); margin:.35rem 0; }
+.afisha-item .admission a { font-size:.9rem; color:inherit; }
