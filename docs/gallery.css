@@ -436,3 +436,14 @@ body:has(#art-preview[open]) { overflow: hidden; }
   #gallery-pages, .page-arrows, .daily-expand { display: none !important; }
   #cards:not(.list) .off-page:not([hidden]) { display: flex; }
 }
+
+.discovery { font: 1rem/1.45 var(--sans); margin: .9rem 0; color: var(--active); }
+.discovery summary { cursor: pointer; width: fit-content; }
+.discovery form { display:flex; flex-wrap:wrap; gap:.55rem; margin:.8rem 0; align-items:center; }
+.discovery :is(input,button,select) { font: inherit; max-width:100%; min-width:0; color:inherit; background:var(--bg); border:1px solid var(--border); padding:.45rem .7rem; border-radius:.4rem; }
+.discovery input[name=scene] { flex:1 1 14rem; }
+.discovery label { min-width:0; }
+.discovery button { cursor:pointer; }
+.discovery form button:first-of-type, .discovery button:hover { background:var(--active); color:var(--on-active); }
+.discovery output { display:block; font-weight:bold; }
+#cards .card picture { display: contents; }

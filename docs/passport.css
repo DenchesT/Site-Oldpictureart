@@ -325,3 +325,10 @@ body.passport-map-is-fullscreen{overflow:hidden;}
   .passport-page .passport-calendar-day{min-height:40px;height:40px;}
   .passport-page .passport-date-popup{padding:.55rem;width:100%;}
 }
+
+.passport-insights { padding:clamp(.85rem,2vw,1.5rem); margin:1.2rem 0; border:1px solid var(--border); background:var(--panel); overflow-wrap:anywhere; }
+.passport-insights progress { width:100%; accent-color:var(--active); height:12px; }
+.passport-insights h3 { margin:1rem 0 .45rem; font:1.3rem var(--display); }
+.passport-insights p,.passport-insights output { display:block; margin:.6rem 0; }
+.passport-insights :is(button,select),.passport-map-year { font:1rem var(--sans); background:var(--bg); color:var(--active); border:1px solid var(--border); padding:.65rem .9rem; border-radius:2rem; cursor:pointer; margin:.25rem 0; }
+.passport-insights button:hover { color:var(--on-active); background:var(--active); }

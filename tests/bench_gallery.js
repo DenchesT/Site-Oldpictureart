@@ -86,12 +86,18 @@ async function measure(browser, size) {
 }
 
 (async () => {
-  const sizes = process.argv.length > 2 ? process.argv.slice(2).map(Number) : [cards.length, 1000, 3000];
+  const audit = process.argv[2] === '--audit';
+  const sizes = audit ? [cards.length] :
+    process.argv.length > 2 ? process.argv.slice(2).map(Number) : [cards.length, 1000, 3000];
   assert.ok(sizes.every(n => Number.isSafeInteger(n) && n > 0), 'Укажите целое число картин больше нуля');
   const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {});
   try {
     const results = [];
     for (const n of sizes) results.push(await measure(browser, n));
+    if (audit) {
+      console.log(JSON.stringify(results[0]));
+      return;
+    }
     console.log('Локальный Chromium. DOM — число элементов в галерее на старте. Время в мс.');
     console.table(results);
   } finally { await browser.close(); }

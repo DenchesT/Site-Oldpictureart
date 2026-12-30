@@ -187,6 +187,10 @@ async def main():
         build_cards(all_posts)
     prepare_topics(all_posts, OUTPUT_DIR, allow_install="--no-update" not in sys.argv)
     prepare_similar(all_posts, OUTPUT_DIR, allow_install="--no-update" not in sys.argv)
+    from sitebuild.media_variants import prepare_variants
+    prepare_variants(all_posts, all_visits)
+    from sitebuild.discovery import prepare_discovery
+    duplicates = prepare_discovery(all_posts, OUTPUT_DIR, allow_install="--no-update" not in sys.argv)
     prepare_museums(all_posts, all_visits)
     save_json(VISITS_FILE, all_visits)
     for post in all_posts:
@@ -211,11 +215,20 @@ async def main():
     logger.info("Квиз сгенерирован")
     subprocess.run([sys.executable, "generate_timeline.py"], check=True)
     logger.info("Хронология сгенерирована")
-    write_generated(os.path.join(OUTPUT_DIR, "index.html"), render_index(all_posts))
+    from time import perf_counter
+    started = perf_counter()
+    homepage = render_index(all_posts)
+    render_ms = (perf_counter() - started) * 1000
+    write_generated(os.path.join(OUTPUT_DIR, "index.html"), homepage)
     write_generated(os.path.join(OUTPUT_DIR, "404.html"), render_404())
     write_generated(os.path.join(OUTPUT_DIR, "privacy.html"), render_privacy())
     write_generated(os.path.join(OUTPUT_DIR, "auth.html"), render_auth_page())
     save_image_sizes()
+    try:
+        from sitebuild.audit import audit_site
+        audit_site(OUTPUT_DIR, all_posts + all_visits, duplicates, render_ms)
+    except Exception as exc:
+        logger.warning("Диагностика сайта не завершена: %s", exc)
     logger.info(f"Новых постов: {len(accepted)}. Всего: {len(all_posts)}")
     map_reminder(all_posts, all_visits)
     logger.info("Сайт собран локально.")

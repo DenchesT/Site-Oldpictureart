@@ -14,10 +14,21 @@ window.homeGallery = (() => {
   let displayed = new Set(ORDER);
 
   // В каталоге остаются ссылки, имена и данные фильтров. Сложное содержимое
-  // создаём один раз, когда до карточки остаётся примерно один экран.
+  // держим только рядом с видимой частью списка.
+  const skeletons = new WeakMap();
+  function release(card, height) {
+    const skeleton = skeletons.get(card);
+    if (!skeleton || card.contains(document.activeElement)) return;
+    if (height) card.style.blockSize = height + 'px';
+    card.dataset.pending = '';
+    card.replaceChildren(...skeleton);
+    skeletons.delete(card);
+  }
   const template = $('#card-template');
   function renderCard(card, likes) {
     if (!card.hasAttribute('data-pending')) return;
+    skeletons.set(card, Array.from(card.childNodes, node=>node.cloneNode(true)));
+    card.style.blockSize = '';
     const d = card.dataset;
     const link = card.querySelector('.card-link');
     const artist = link.firstElementChild.textContent;
@@ -28,6 +39,18 @@ window.homeGallery = (() => {
     const img = find('img');
     img.alt = artist + ' — ' + title;
     if (d.w && d.h) { img.width = +d.w; img.height = +d.h; }
+    if (d.avif || d.webp) {
+      const picture = document.createElement('picture');
+      img.replaceWith(picture);
+      for (const fmt of ['avif','webp']) if (d[fmt]) {
+        const source = document.createElement('source');
+        source.type = 'image/'+fmt;
+        source.srcset = d[fmt];
+        picture.append(source);
+      }
+      picture.append(img);
+      img.addEventListener('error',()=>picture.replaceWith(img),{once:true});
+    }
     if (d.thumb) img.src = d.thumb;
     for (const a of body.querySelectorAll('.card-img, .card-link, .opa-card-title-link, .tile-link')) {
       a.setAttribute('href', file);
@@ -69,9 +92,9 @@ window.homeGallery = (() => {
   const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
     const likes = readLocalLikes();
     for (const entry of entries) {
-      if (!entry.isIntersecting || !displayed.has(entry.target)) continue;
-      observer.unobserve(entry.target);
-      renderCard(entry.target, likes);
+      if (!displayed.has(entry.target)) continue;
+      if (entry.isIntersecting) renderCard(entry.target, likes);
+      else release(entry.target, entry.boundingClientRect.height);
     }
   }, {rootMargin: '1000px 0px'});
   grid.addEventListener('focusin', event => {
@@ -83,13 +106,23 @@ window.homeGallery = (() => {
     for (const card of matches) renderCard(card, likes);
   });
 
+  window.addEventListener('afterprint', () => paginate());
   // hidden принадлежит фильтрам. Перелистывание не меняет ни их результат,
   // ни счётчик, ни исходный порядок картин в подробном списке.
+  let lastList = grid.classList.contains('list');
+  function forgetSizes() {
+    for (const card of grid.querySelectorAll('[data-pending][style]')) card.style.blockSize = '';
+  }
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    if (width !== innerWidth) { width = innerWidth; forgetSizes(); }
+  });
   function paginate(reset = false, filtered) {
     if (reset) page = 0;
     if (filtered) matches = filtered;
     const count = Math.ceil(matches.length / pageSize);
     const list = grid.classList.contains('list');
+    if (list !== lastList) { lastList = list; forgetSizes(); }
     const paged = !list && !showAll;
     if (page >= count) page = 0;
     const start = paged ? page * pageSize : 0;
@@ -99,11 +132,10 @@ window.homeGallery = (() => {
     const likes = readLocalLikes();
     for (let i = start; i < end; i++) {
       const card = matches[i];
-      if (!card.hasAttribute('data-pending')) continue;
-      if (observer && i >= start + pageSize) observer.observe(card);
-      else renderCard(card, likes);
+      if (observer && !paged) observer.observe(card);
+      if (!observer || i < start + pageSize) renderCard(card, likes);
     }
-    for (const card of displayed) if (!next.has(card)) card.classList.add('off-page');
+    for (const card of displayed) if (!next.has(card)) { card.classList.add('off-page'); release(card); }
     for (const card of next) if (!displayed.has(card)) card.classList.remove('off-page');
     displayed = next;
     grid.classList.toggle('editorial', !list && page === 0 && $('#sort').value === 'curated'

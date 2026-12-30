@@ -903,6 +903,7 @@ MUSEUMS_CSS = """
 .museums-list-col { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
 
 .museum-card {
+  content-visibility:auto; contain-intrinsic-size:auto 270px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1154,6 +1155,10 @@ MUSEUMS_CSS = """
 #map-near[aria-pressed=true] { background:var(--active); }
 #map-reset { color:var(--reset-text); background:var(--reset-bg); }
 #map-notice:empty, #museum-found:empty { display:none; }
+#tour { padding:1rem; border:1px solid var(--border); margin-bottom:1rem; }
+#tour button { padding:.45rem; color:var(--active); font:inherit; border:0; background:none; cursor:pointer; }
+#tour li { overflow-wrap:anywhere; margin:.35rem 0; }
+#tour ol { padding-left:1.5rem; }
 #map-notice, #museum-found, #area-count { color:var(--muted); font-size:.92rem; }
 #museum-found { margin-left:auto; }
 .map-area { padding:.55rem .7rem; background:var(--card-bg); border-bottom:1px solid var(--border); }
@@ -1326,7 +1331,7 @@ function pinIcon(m) {
   var onlyVisit = !m.count && m.visits;
   return L.divIcon({
     className: 'opa-pin' + (m.onShow ? ' has-shows' : '') + (m.approx ? ' approx' : '') + (onlyVisit ? ' visit-only' : ''),
-    html: '<span class="pin-card">' + (m.count || m.visits || 0) + '</span>' +
+    html: '<span class="pin-card">' + (m.count || m.visits || m.currentCount || (MAP_EVENTS[m.id] || []).length || '•') + '</span>' +
           '<span class="pin-stem"></span><span class="pin-dot"></span>',
     iconSize: [46, 32],
     iconAnchor: [23, 32],
@@ -1391,7 +1396,7 @@ function addMarkers() {
         maxClusterRadius: 34,
         showCoverageOnHover: false,
         spiderfyOnMaxZoom: true,
-        disableClusteringAtZoom: 12,
+        // Совпадающие точки разных площадок раскрываются веером на максимальном масштабе.
         iconCreateFunction: clusterIcon,
         spiderLegPolylineOptions: {weight: 1, opacity: 0.55}
       })
@@ -1401,7 +1406,7 @@ function addMarkers() {
   MUSEUMS.forEach(function (m) {
     var marker = L.marker([m.lat, m.lon], {
       museum: m, icon: pinIcon(m),
-      title: m.name + (m.place ? ', ' + m.place : ''),
+      title: m.name + (m.place ? ', ' + m.place : '') + (m.venueOnly ? ' · Афиша' : ''),
       alt: m.name
     });
     clusterGroup.addLayer(marker);
@@ -1544,20 +1549,28 @@ function plural(n, one, few, many) {
 
 function applyMuseumFilter() {
   var query = document.getElementById('museum-search').value.toLowerCase().trim();
-  var shown = 0;
+  var shown = 0, add = [], remove = [];
   document.querySelectorAll('.museum-card').forEach(function (card) {
     var match = (!query || card.dataset.search.includes(query)) && explore.matches(card);
-    card.hidden = !match;
+    if (card.hidden !== !match) card.hidden = !match;
     if (match) shown++;
     // метки на карте фильтруются вместе со списком: убирать их надо из
     // группы скоплений, а не с карты — иначе счётчик на стопке соврёт
     var marker = markers[card.dataset.id];
     if (marker && clusterGroup) {
-      if (match && !clusterGroup.hasLayer(marker)) clusterGroup.addLayer(marker);
-      else if (!match && clusterGroup.hasLayer(marker)) clusterGroup.removeLayer(marker);
+      if (match && !clusterGroup.hasLayer(marker)) add.push(marker);
+      else if (!match && clusterGroup.hasLayer(marker)) remove.push(marker);
     }
   });
   var counter = document.getElementById('museum-found');
+  if (remove.length) {
+    if (clusterGroup.removeLayers) clusterGroup.removeLayers(remove);
+    else remove.forEach(function (m) {clusterGroup.removeLayer(m);});
+  }
+  if (add.length) {
+    if (clusterGroup.addLayers) clusterGroup.addLayers(add);
+    else add.forEach(function (m) {clusterGroup.addLayer(m);});
+  }
   explore.count(shown, counter, query);
   var empty = document.getElementById('museums-empty');
   if (empty) empty.hidden = shown !== 0;
@@ -1979,35 +1992,21 @@ def load_overrides(quiet=False):
     return overrides
 
 
-def map_exhibitions(museums, locations):
-    """Prefer explicit afisha links. Otherwise require a unique venue AND city."""
+def map_exhibitions(museums, offline=False):
+    """Карточки настоящих собраний и самостоятельные точки выставочных площадок."""
     from sitebuild.afisha import load_afisha_catalog, _afisha_favorite_key
-    def norm(text):
-        return " ".join(text.casefold().replace("ё", "е").split())
-
-    by_place = defaultdict(list)
-    for name in museums:
-        city = locations.get(name, {}).get("city")
-        if city:
-            short = strip_parens(name).split(",")[0]
-            by_place[norm(short), norm(city)].append(name)
+    from sitebuild.exhibition_map import prepare
+    rows = load_afisha_catalog()[0]
+    links, venues = prepare(rows, museums, offline=offline, remember=True)
     events = defaultdict(list)
-    for item in sorted(load_afisha_catalog()[0], key=lambda it: it["end"]):
-        name = (item.get("museum") or "").strip()
-        # A specific venue (including a named branch) with its own marker
-        # takes precedence over the parent museum. Never match by city alone.
-        venue = norm(item["venue"])
-        for label in dict.fromkeys([venue, venue.rsplit(",", 1)[-1].strip()]):
-            matches = by_place[label, norm(item["city"])]
-            if len(matches) == 1:
-                name = matches[0]
-                break
-        if name in museums:
+    for item in sorted(rows, key=lambda it: it["end"]):
+        name = links.get(item["id"])
+        if name:
             events[slugify(name)].append({
                 **{k: item[k] for k in ("id", "title", "venue", "start", "end")},
                 "key": _afisha_favorite_key(item["id"]),
             })
-    return events
+    return events, venues
 
 
 def generate_museums_page(retry_failed=False, offline=False):
@@ -2083,7 +2082,12 @@ def generate_museums_page(retry_failed=False, offline=False):
 
     # ---------------------------------------------------------- карточки
     from sitebuild.passport_ids import get_passport_id, registry_aliases
-    events = map_exhibitions(museums_dict, locations)
+    events, venues = map_exhibitions(museums_dict, offline)
+    # Не засоряем кэш музеев и не создаём ссылки на несуществующие страницы.
+    for key, venue in venues.items():
+        museums_dict[key] = []
+        locations[key] = venue
+        overrides[key] = venue
     cards = []
     map_data = []
     found_locations = 0
@@ -2094,7 +2098,7 @@ def generate_museums_page(retry_failed=False, offline=False):
     # карте не найти.
     def on_map(name):
         loc = locations.get(name, {})
-        return bool(loc.get('lat') and loc.get('lon'))
+        return loc.get('lat') is not None and loc.get('lon') is not None
     for museum, posts in sorted(museums_dict.items(),
                                 key=lambda kv: (not on_map(kv[0]), -len(kv[1]),
                                                 -len(visits_dict.get(kv[0], [])), kv[0].lower())):
@@ -2105,8 +2109,9 @@ def generate_museums_page(retry_failed=False, offline=False):
         lat, lon = loc.get('lat'), loc.get('lon')
         approx = loc.get('precision') == 'approx'
         museum_id = slugify(museum)
+        title = venues[museum]["name"] if museum in venues else museum
 
-        if lat and lon:
+        if on_map(museum):
             found_locations += 1
         if country:
             countries.add(country)
@@ -2115,12 +2120,13 @@ def generate_museums_page(retry_failed=False, offline=False):
 
         # Мозаика миниатюр — главное, что оживляет список: раньше карточка
         # музея была просто текстовым перечнем ссылок.
+        from sitebuild.media_variants import variant
         thumbs = []
         for post in posts_sorted:
             src = (post.get('thumbs') or post.get('images') or [None])[0]
             if src:
                 alt = f"{post.get('artist','')} — {post.get('title','')}"
-                thumbs.append((src, post['filename'], alt))
+                thumbs.append((variant(src, '.mini.webp') or src, post['filename'], alt))
             if len(thumbs) >= 6:
                 break
         extra = len(posts_sorted) - len(thumbs)
@@ -2144,7 +2150,7 @@ def generate_museums_page(retry_failed=False, offline=False):
             # «Париж — нет на карте» понятнее, чем просто «нет на карте».
             loc_line = museum_city(museum, overrides.get(museum))
 
-        if lat and lon:
+        if on_map(museum):
             approx_note = ' <span class="approx-note">(приблизительно)</span>' if approx else ""
             location_html = (f'<p class="museum-location"><span class="icon-location" aria-hidden="true"></span> '
                              f'{h(loc_line)}{approx_note}</p>')
@@ -2153,7 +2159,8 @@ def generate_museums_page(retry_failed=False, offline=False):
         else:
             location_html = '<p class="museum-location museum-nomap">Нет на карте</p>'
 
-        search_blob = " ".join([museum, city, country,
+        search_blob = " ".join([title, city, country,
+                                *[it["venue"] + " " + it["title"] for it in events.get(museum_id, [])],
                                 place_address(overrides.get(museum), cache.get(museum))]
                                + [(v.get("title") or v.get("place") or "") for v in been]).lower()
 
@@ -2164,7 +2171,7 @@ def generate_museums_page(retry_failed=False, offline=False):
         site = place_site(overrides.get(museum), cache.get(museum))
         site_html = (f'<p class="museum-site"><a href="{h(site)}" target="_blank" rel="noopener">'
                      f'Сайт музея ↗</a></p>') if site else ""
-        mapped = "1" if (lat and lon) else "0"
+        mapped = "1" if on_map(museum) else "0"
 
         # Необязательные строки (адрес, сайт, миниатюры) собираем списком и
         # пустые выбрасываем: иначе в разметку попадают строки из одних
@@ -2204,19 +2211,22 @@ def generate_museums_page(retry_failed=False, offline=False):
         # там картины, походы, адрес и кусок карты. Отдельной строкой, а не
         # ссылкой в названии: клик по карточке ведёт к метке на карте, и
         # название-ссылка уводило бы со страницы вместо этого.
-        page = "" if (overrides.get(museum) or {}).get('skip') else museum_page(museum)
+        page = "" if museum in venues or (overrides.get(museum) or {}).get('skip') else museum_page(museum)
         page_html = (f'<p class="museum-page-more"><a class="museum-page-link" href="{h(page)}">'
                      f'Страница музея →</a></p>') if page else ""
         passport = get_passport_id("museums", museum) if page else ""
+        if museum in venues:
+            passport = museum_id
+            badge, badge_title = "Афиша", "Выставочная площадка"
         works = " ".join(str(p["id"]) for p in posts if p.get("id"))
         card_lines = [
             f'<article class="museum-card" id="museum-{museum_id}" data-id="{museum_id}"',
             f'         data-search="{h(search_blob)}" data-count="{len(posts)}"',
             f'         data-passport="{h(passport)}" data-works="{h(works)}"'
             f'         data-visits="{len(been)}"',
-            f'         data-name="{h(museum.lower())}" data-country="{h(country.lower())}"',
+            f'         data-name="{h(title.lower())}" data-country="{h(country.lower())}"',
             f'         data-mapped="{mapped}">',
-            f'  <header class="museum-card-head"><h3>{h(typo_ru(museum))}</h3>'
+            f'  <header class="museum-card-head"><h3>{h(typo_ru(title))}</h3>'
             f'<span class="{badge_class}" title="{badge_title}">{badge}</span></header>',
             f'  {location_html}',
             f'  {address_html}' if address_html else "",
@@ -2229,12 +2239,13 @@ def generate_museums_page(retry_failed=False, offline=False):
         ]
         cards.append("\n".join(line for line in card_lines if line))
 
-        if lat and lon:
+        if on_map(museum):
             map_data.append({
-                'id': museum_id, 'name': typo_ru(museum), 'place': loc_line,
+                'id': museum_id, 'name': typo_ru(title), 'place': loc_line,
+                'venueOnly': museum in venues,
                 'lat': lat, 'lon': lon, 'count': len(posts),
                 'visits': len(been), 'approx': approx, 'page': page,
-                'photos': [{'src': v['thumbs'][0], 'href': v['filename'],
+                'photos': [{'src': variant(v['thumbs'][0], '.mini.webp') or v['thumbs'][0], 'href': v['filename'],
                             'alt': v.get('title') or museum} for v in been[:3]
                            if v.get('thumbs') and v.get('filename')] if not thumbs else [],
             })
@@ -2309,6 +2320,7 @@ def generate_museums_page(retry_failed=False, offline=False):
   <span id="museum-found" class="results-count" role="status" aria-live="polite"></span>
 </div>
 
+<section id="tour" class="ym-hide-content" aria-label="Маршрут по музеям" hidden></section>
 <div class="museums-layout">
   <div class="museums-map-col">
     <div class="map-shell">
@@ -2386,7 +2398,7 @@ const MUSEUMS = {script_json(map_data, ensure_ascii=False)};
     # Метки, которые стоит пересмотреть. Сеть для этого не нужна — судим
     # по тому, что уже записано, — поэтому проверяем на каждой сборке,
     # а не по особому ключу: молча кривая метка хуже лишней строчки.
-    doubts = map_warnings(museums_dict.keys(), cache, overrides)
+    doubts = map_warnings(museums_dict.keys() - venues.keys(), cache, overrides)
     if doubts:
         logger.warning(f"   Посмотрите на метки ({len(doubts)}) — "
                        f"подробности: python generate_map.py --check")

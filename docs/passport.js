@@ -223,6 +223,7 @@
       btn('+ Увиденный оригинал',function(){sightingDialog();}),
       btn('+ Коллекция',function(){collectionDialog();}),
       btn('Моя карта',function(){switchTab('map');}));append(panel,actions);
+    window.passportInsights?.(panel,data,d,likes());
     append(panel,heading('Последние впечатления'));
     if(recent.length)append(panel,historyList(recent.slice(0,5)));
     else append(panel,empty('Пока нет записей','Начните с посещённого музея или увиденного оригинала.'));
@@ -526,7 +527,19 @@
     append(panel,searchable(exhibitions,'Название выставки или музей',renderRow,40));
     append(panel,note('Звёздочки «Избранное» управляются афишей и синхронизируются отдельно от статусов «Хочу посетить» и «Посетил».'));
   }
+  var mapYear='';
   function mapSection(d){
+    var years=Array.from(new Set(d.visits.map(v=>v.date?.slice(0,4)).filter(Boolean))).sort().reverse();
+    if(!years.includes(mapYear))mapYear='';
+    var year=el('select','passport-map-year');
+    year.setAttribute('aria-label','Путешествия по годам');
+    year.add(new Option('Все годы',''));
+    years.forEach(y=>year.add(new Option(y,y)));
+    year.value=mapYear;
+    year.onchange=function(){mapYear=year.value;render();};
+    var trips=d.visits.filter(v=>v.date&&(!mapYear||v.date.startsWith(mapYear))).sort((a,b)=>a.date.localeCompare(b.date));
+    if(mapYear)d={...d,museums:[],visits:trips};
+    if(years.length)panel.append(year);
     append(panel,heading('Карта моих музеев'),text('Здесь только отмеченные вами музеи. Точные координаты берутся из справочника сайта.'));
     var chosen=Array.from(new Set(d.museums.concat(d.visits.map(function(v){return v.museum;}))));
     var points=chosen.map(findMuseum).filter(function(m){return Number.isFinite(m.lat)&&Number.isFinite(m.lon);});
@@ -549,6 +562,15 @@
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
           maxZoom:19,attribution:'&copy; OpenStreetMap contributors'
         }).addTo(map);
+      }
+      var path=trips.map(v=>findMuseum(v.museum)).filter(m=>!m.approx&&Number.isFinite(m.lat)&&Number.isFinite(m.lon));
+      if(path.length>1&&L.polyline){
+        var line=L.polyline(path.map(m=>[m.lat,m.lon]),{color:'#ac753b',weight:3,dashArray:'6 7',interactive:false});
+        var trace=btn('Связать посещения по датам',function(){
+          if(map.hasLayer(line)){map.removeLayer(line);trace.textContent='Связать посещения по датам';}
+          else{line.addTo(map);trace.textContent='Скрыть линии';}
+        });
+        toolbar.append(trace);
       }
       var bounds=[],markers=[];
       points.forEach(function(m){
@@ -605,14 +627,22 @@
     used.forEach(function(k){var m=findMuseum(k);if(m.city)byCity[m.city]=(byCity[m.city]||0)+1;
       if(m.country)byCountry[m.country]=(byCountry[m.country]||0)+1;
     });
-    works.forEach(function(w){if(!likes()[w.id])return;
+    var liked=likes(),byTopic=Object.create(null),byDecade=Object.create(null);
+    works.forEach(function(w){if(!liked[w.id])return;
+      (w.topics||[]).forEach(function(t){byTopic[t]=(byTopic[t]||0)+1;});
+      var period=Number.parseInt(w.year,10);
+      if(period>=1000&&period<=2100){
+        var label=Math.floor(period/10)*10+'-е';
+        byDecade[label]=(byDecade[label]||0)+1;
+      }
       if(w.artist)byArtist[w.artist]=(byArtist[w.artist]||0)+1;
       var y=Number(String(w.year).match(/\d{4}/)?.[0]);
       if(y>=1000&&y<=2100){var century=Math.floor((y-1)/100)+1,lab=century+' век';byCentury[lab]=(byCentury[lab]||0)+1;}
     });
     append(panel,chartBlock('Посещений по годам',byYear),chartBlock('Музеи по странам',byCountry),
       chartBlock('Музеи по городам',byCity),chartBlock('Художники среди любимых картин',byArtist),
-      chartBlock('Эпохи любимых картин',byCentury));
+      chartBlock('Эпохи любимых картин',byCentury),chartBlock('Любимые десятилетия',byDecade),
+      chartBlock('Любимые сюжеты',byTopic));
     append(panel,note('Эпоха определяется приблизительно по году создания картины. Это не классификация по художественным направлениям.'));
   }
   function syncStatus(){

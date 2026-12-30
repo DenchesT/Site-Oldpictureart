@@ -7,6 +7,7 @@
 """
 
 import os
+from pathlib import Path
 import re
 from collections import defaultdict
 from html import escape as h
@@ -217,6 +218,7 @@ def render_post_page(post, all_posts=None):
 {LUPA_JS}
 {TOAST_JS}
 {SHARE_JS}
+<script src="{gallery.asset('anticipate.js')}" defer></script>
 <script src="{gallery.asset('artwork.js')}" defer></script>
 <script>
 // ---------- Случайная картина ----------
@@ -650,6 +652,20 @@ def render_index(all_posts, visits=None):
 <div class="gallery-topics" role="group" aria-label="Подборки">
   {gallery.topics()}
 </div>
+<details id="discovery" class="discovery" data-index="{gallery.asset('discovery-data.js') if (Path(OUTPUT_DIR) / 'discovery-data.js').exists() else 'discovery-data.js'}">
+  <summary>Подбор по сюжету, фото и избранному</summary>
+  <form class="ym-hide-content">
+    <input name="scene" placeholder="Зимний вечер в деревне" aria-label="Сюжет картины">
+    <select name="time" aria-label="Время суток"><option value="">Время суток</option></select>
+    <select name="weather" aria-label="Погода"><option value="">Погода</option></select>
+    <select name="mood" aria-label="Настроение"><option value="">Настроение</option></select>
+    <button>Подобрать</button><button type="button" data-taste>По избранному</button>
+    <label>По фото <input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+    <button type="button" data-clear>Очистить подбор</button>
+  </form>
+  <small>Оценки нейросети приблизительны. Фото обрабатывается на устройстве.</small>
+  <output aria-live="polite"></output>
+</details>
 <div class="gallery-selection">
   <div class="active-filter-chips" id="opa-active-filters" aria-label="Выбранные фильтры" hidden></div>
   <button type="button" id="opa-reset-inline" class="opa-reset-inline" onclick="resetAllFilters()" hidden>Сбросить фильтры</button>
@@ -828,6 +844,7 @@ function showGallery() {{
 let activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked: false }};
 
 function resetAllFilters(liked = false) {{
+    if (window.artSelection?.active()) window.artSelection.clear();
     activeFilters = {{ search: '', type: null, val: null, year: null, from: null, to: null, topic: '', liked }};
     const searchBox = document.getElementById('search');
     if (searchBox) searchBox.value = '';
@@ -877,6 +894,7 @@ function setYearRange(from, to) {{
 const cardOrders = new Map([['new', ORDER]]);
 let sortedCards = ORDER;
 function orderFor(mode) {{
+    if (mode === 'discovery') return ORDER.slice().sort((a,b) => window.artSelection.rank(b.dataset.postId) - window.artSelection.rank(a.dataset.postId));
     if (cardOrders.has(mode)) return cardOrders.get(mode);
     const cards = ORDER.slice();
     const collator = new Intl.Collator('ru');
@@ -912,6 +930,7 @@ function sortCards(mode) {{
         sortedCards = cards;
     }}
     if (window.homeGallery) homeGallery.paginate(true, cards.filter(card => !card.hidden));
+    if (mode === 'discovery') return;
     try {{ localStorage.setItem('cardSort', mode); }} catch (e) {{}}
 }}
 
@@ -951,13 +970,14 @@ function applyFilters() {{
             else if (t === 'month') show = card.dataset.year === activeFilters.year && card.dataset.month === v;
         }}
         if (show && activeFilters.topic) show = (card.dataset.topics || '').split(' ').includes(activeFilters.topic);
+        if (show && window.artSelection) show = window.artSelection.has(card.dataset.postId);
         if (show && likes) show = !!likes[card.dataset.postId];
         if (card.hidden !== !show) card.hidden = !show;
         if (show) matches.push(card);
     }});
     const visible = matches.length;
 
-    const hasActive = !!(activeFilters.topic || activeFilters.liked || activeFilters.search || activeFilters.type ||
+    const hasActive = !!(window.artSelection?.active() || activeFilters.topic || activeFilters.liked || activeFilters.search || activeFilters.type ||
                          activeFilters.from !== null || activeFilters.to !== null);
     const resetBtn = document.getElementById('reset-filter');
     if (resetBtn) resetBtn.classList.toggle('visible', hasActive);
@@ -1124,7 +1144,9 @@ document.addEventListener('DOMContentLoaded', function() {{
 </script>
 {TOAST_JS}
 {CLOUD_JS}
+<script src="{gallery.asset('anticipate.js')}" defer></script>
 <script src="{gallery.asset('gallery.js')}"></script>
+<script src="{gallery.asset('discovery.js')}"></script>
 {_afisha_favorites_script(afisha_items)}
 <script>
 // Вошедшему в аккаунт — отметки из облака в список «Избранное».

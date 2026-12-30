@@ -2,6 +2,7 @@
 """Lightweight regression checks for Art Passport map, overview, and calendar."""
 from pathlib import Path
 import unittest
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = (ROOT / 'docs' / 'passport.js').read_text(encoding='utf-8')
@@ -31,8 +32,11 @@ class PassportMapUITest(unittest.TestCase):
         self.assertIn('overflow-y:auto;', CSS)
 
     def test_updated_asset_urls(self):
-        self.assertIn('passport.css?v=20261109-2', PY)
-        self.assertIn('passport.js?v=20261229-1', PY)
+        html = (ROOT / 'docs' / 'passport.html').read_text(encoding='utf-8')
+        for name in ('passport.css', 'passport.js', 'insights.js'):
+            self.assertIn("asset('" + name + "')", PY)
+            content = (ROOT / 'docs' / name).read_bytes().replace(b'\r\n', b'\n')
+            self.assertIn(name + '?v=' + hashlib.sha256(content).hexdigest()[:10], html)
 
 if __name__ == '__main__':
     unittest.main()

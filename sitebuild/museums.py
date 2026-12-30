@@ -271,9 +271,11 @@ def generate_museum_pages(all_posts, visits):
             if card and card != venue:
                 away[card].append((v, venue or "", museum_info(venue, directory)["city"] if venue else ""))
 
-    # Выставки из афиши по музеям (поле museum — точное название места).
+    from .exhibition_map import prepare
+    items = load_afisha()[0]
+    prepare(items, names)
     on_show = defaultdict(list)
-    for it in load_afisha()[0]:
+    for it in items:
         if it.get("museum"):
             on_show[it["museum"].strip()].append(it)
 

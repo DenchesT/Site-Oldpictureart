@@ -33,6 +33,8 @@ from site_common import (
     BASE_URL, museum_page, AFISHA_FILE, MAP_LAYERS_JS, AUTH_JS, script_json,
 )
 from .config import OUTPUT_DIR
+from .passport_ids import get_passport_id
+from .gallery import asset
 from .catalog import AREAS, EPOCHS, REQUIRED, problems, afisha_id, stamp_for, valid_url
 from .text import load_json, plural_ru, save_json
 from .html import jsonld_script, tidy
@@ -472,7 +474,7 @@ def museum_link(item, known):
             f'Картины этого музея на сайте</a>')
 
 
-def afisha_item(item, known, coords=None, works=None, visit=None):
+def afisha_item(item, known, coords=None, works=None, visit=None, deferred=None):
     """Запись на странице афиши.
 
     coords — (широта, долгота, приблизительно) для карты и «рядом со мной»;
@@ -481,6 +483,8 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
     orig = item.get("title_orig") or ""
     note = item.get("note") or ""
     link = museum_link(item, known)
+    if item.get("_venue"):
+        link = f'<a class="afisha-museum" href="museums.html#museum-{h(item["_venue"])}">Площадка на карте собраний</a>'
     # Exhibition venues may not have a page on the collections map.
     # Their official website and address come from verified afisha.json fields.
     museum_site = str(item.get("museum_site") or "").strip()
@@ -503,6 +507,17 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
         attrs += f' data-lat="{coords[0]:.5f}" data-lon="{coords[1]:.5f}"' + (" data-approx" if coords[2] else "")
     been = (f'<p class="afisha-been"><a href="{h(visit["filename"])}">Был — снимки и впечатления</a></p>'
             if visit else "")
+    keys = [get_passport_id('artists', a) for a, _, _ in (works or [])]
+    keys.extend(str(p["id"]) for _, _, ps in (works or []) for p in ps if p.get("id"))
+    attrs += f' data-follow="{h(" ".join(keys))}"'
+    if item.get('free') is True or (item.get('free') is None and
+            re.fullmatch(r'(?:вход (?:бесплатный|свободный)|бесплатный вход)[.!]?', note.strip(), re.I)):
+        attrs += ' data-free="1"'
+    details = been + works_html(works or []) + (f'<p class="afisha-links">{links}</p>' if links else "")
+    if deferred is not None:
+        deferred[item['id']] = address + details
+        address = ''
+        details = '<div data-archive-details></div>'
     return (
         f'<li class="afisha-item" id="{h(item["id"])}" data-start="{h(item["start"])}" '
         f'data-end="{h(item["end"])}" data-region="{region(item)}"'
@@ -517,9 +532,7 @@ def afisha_item(item, known, coords=None, works=None, visit=None):
         + f'<p class="afisha-dates"><span class="afisha-range">Сроки: {h(date_range(item))}</span>'
         f'<span class="now-when afisha-when" role="status"></span></p>'
         + (f'<p class="afisha-note">{h(note)}</p>' if note else "")
-        + been
-        + works_html(works or [])
-        + (f'<p class="afisha-links">{links}</p>' if links else "")
+        + details
         + '</li>')
 
 
@@ -802,7 +815,9 @@ AFISHA_JS = """<script>
     }
   });
   function tags(li) { return (' ' + (li.getAttribute('data-tags') || '') + ' '); }
+  var agenda = window.createAgenda && window.createAgenda(items, state, show, fits);
   function fits(li, s, skip) {
+    if (agenda && !agenda.matches(li)) return false;
     if (li.getAttribute('data-region') !== s.reg) return false;
     if (skip !== 'area' && s.reg === 'russia' && s.area !== 'all' && li.getAttribute('data-area') !== s.area) return false;
     if (skip !== 'country' && s.reg === 'world' && s.country !== 'all' && li.getAttribute('data-country') !== s.country) return false;
@@ -928,7 +943,7 @@ AFISHA_JS = """<script>
     if (state.opening !== 'all') chip('Открытие: ' + state.opening + ' дн.', function () { state.opening = 'all'; show(); });
     if (state.query) chip('Поиск: ' + state.query.slice(0, 30), function () { state.query = ''; show(); });
     var reset = document.getElementById('afisha-reset-inline');
-    reset.hidden = chips.childElementCount === 0;
+    reset.hidden = chips.childElementCount === 0 && !document.querySelector('#agenda [aria-pressed=true][data-extra]');
     var filterToggle = document.getElementById('afisha-mobile-filter-toggle');
     if (filterToggle) filterToggle.textContent = 'Фильтры' + (chips.childElementCount ? ' (' + chips.childElementCount + ')' : '');
   }
@@ -1007,6 +1022,7 @@ AFISHA_JS = """<script>
         sort: state.sort, favoritesOnly: state.favoritesOnly}));
     } catch (e) {}
     // Карта слушает это событие и показывает те же выставки, что и список.
+    if (agenda) agenda.update();
     page.dispatchEvent(new CustomEvent('afisha:shown', {detail: {near: state.near}}));
   }
   regionBtns.forEach(function (b) {
@@ -1059,6 +1075,7 @@ AFISHA_JS = """<script>
   favoritesOnly.addEventListener('change', function () { state.favoritesOnly = favoritesOnly.checked; show(); });
   document.getElementById('afisha-reset').addEventListener('click', function () {
     clearTimeout(searchTimer);
+    if (agenda) agenda.clear();
     state.area = state.country = state.epoch = state.venue = state.archiveYear = 'all';
     state.closing = state.opening = 'all'; state.sort = 'default';
     state.status = 'current'; state.query = state.artist = ''; state.favoritesOnly = false;
@@ -1189,7 +1206,7 @@ AFISHA_JS = """<script>
   window.addEventListener('hashchange', function () {
     var el = linkedItem();
     if (!el || !el.classList.contains('afisha-item')) return;
-    if (el.hidden) { state.reg = el.getAttribute('data-region'); state.area = state.country = state.epoch = 'all';
+    if (el.hidden) { if (agenda) agenda.clear(); state.reg = el.getAttribute('data-region'); state.area = state.country = state.epoch = 'all';
       state.status = el.getAttribute('data-phase'); state.archiveYear = state.venue = 'all';
       state.closing = state.opening = 'all'; state.query = state.artist = ''; state.favoritesOnly = false;
       show(); }
@@ -1325,6 +1342,14 @@ AFISHA_MAP_JS = """
     // Прокрутка — сразу, без плавности: пока страница плавно едет,
     // анимация приближения у группировки меток не всегда доходит до конца.
     el.scrollIntoView({block: 'center'});
+    // При совпадении координат маркер даже на максимальном масштабе
+    // остаётся в группе. Показываем нужную выставку прямо над зданием.
+    var point = m.getLatLng();
+    if (Object.values(byId).some(function (other) { return other !== m && other.getLatLng().equals(point); })) {
+      map.setView(point, 15, {animate: false});
+      map.openPopup(m.getPopup().getContent(), point, popupOptions());
+      return;
+    }
     var done = false;
     function openIt() { if (!done) { done = true; m.openPopup(); } }
     if (!cluster.zoomToShowLayer) { map.setView(m.getLatLng(), 13); openIt(); return; }
@@ -1352,7 +1377,7 @@ def _options(pairs, all_label):
 
 
 @tidy
-def render_afisha_page(items, updated="", known=(), today=None, coords=None, index=None, visited=None):
+def render_afisha_page(items, updated="", known=(), today=None, coords=None, index=None, visited=None, deferred=None):
     """Страница afisha.html.
 
     coords — {id: (широта, долгота, приблизительно)} для карты и «рядом со
@@ -1412,10 +1437,12 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
     index = index or {}
 
     def row(it):
-        return afisha_item(it, known, coords.get(it["id"]), site_works(it, index), visited.get(it["id"]))
+        return afisha_item(it, known, coords.get(it["id"]), site_works(it, index), visited.get(it["id"]),
+                           deferred if _iso(it["end"]) < today else None)
 
     return f"""<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
+<link rel="stylesheet" href="{asset('agenda.css')}">
 </head><body class="tag-page afisha-page">
 <div class="tag-topbar">
   {gallery_brand()}
@@ -1442,6 +1469,17 @@ def render_afisha_page(items, updated="", known=(), today=None, coords=None, ind
     <button type="button" data-status="favorites" aria-pressed="false">★ Избранное <span id="afisha-fav-total"></span></button>
     <button type="button" data-status="all" aria-pressed="false">Все периоды</button>
   </div>
+  <section id="agenda" data-archive="afisha-details.js" aria-label="Подбор выставок">
+    <div><button type="button" data-extra="end" aria-pressed="false">Заканчиваются на этой неделе</button>
+    <button type="button" data-extra="taste" aria-pressed="false">Любимые художники</button>
+    <button type="button" data-extra="free" aria-pressed="false">Бесплатно</button></div>
+    <output aria-live="polite"></output>
+    <details><summary>Календарь выставок</summary>
+      <div class="agenda-month"><button type="button" data-month="-1" aria-label="Предыдущий месяц">←</button>
+      <strong aria-live="polite"></strong><button type="button" data-month="1" aria-label="Следующий месяц">→</button></div>
+      <div class="agenda-days"></div><small>Под датой — число выставок по выбранным условиям без учёта выходных музеев.</small>
+    </details>
+  </section>
   <div class="afisha-filter-panel">
     <label class="afisha-select afisha-search-label opa-afisha-unified-search">
       <span>Поиск выставок</span>
@@ -1521,6 +1559,8 @@ document.querySelectorAll('#afisha .afisha-item').forEach(function (li) {{
 }});
 </script>
 {AUTH_JS}
+<script src="{asset('passport-actions.js')}"></script>
+<script src="{asset('agenda.js')}"></script>
 {AFISHA_JS}
 {map_js}
 </body></html>"""
@@ -1601,6 +1641,8 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
         if os.path.exists(target):
             os.remove(target)
         return 0
+    from .exhibition_map import prepare
+    prepare(items, known, path=path, places=places, today=today, offline=offline)
     unknown = sorted({it["museum"] for it in items if it.get("museum") and it["museum"] not in set(known)})
     for name in unknown:
         logger.info(f"Афиша: музея «{name}» нет на карте собраний — ссылки на его страницу не будет")
@@ -1619,7 +1661,12 @@ def generate_afisha(known=(), today=None, path=AFISHA_FILE, offline=False, place
     supplement(items, sources, coords, places, offline=offline, today=today)
     index = works_index(all_posts)
     visited = match_visits(items, visits)  # include historical visits in archive
-    html = render_afisha_page(items, updated, known, today, coords, index, visited)
+    deferred = {}
+    html = render_afisha_page(items, updated, known, today, coords, index, visited, deferred)
+    payload = 'window.OPA_ARCHIVE=' + script_json(deferred, ensure_ascii=False, separators=(",", ":")) + ';'
+    write_generated(Path(target).with_name("afisha-details.js"), payload)
+    html = html.replace('data-archive="afisha-details.js"', 'data-archive="afisha-details.js?v=' +
+                        hashlib.sha256(payload.encode()).hexdigest()[:10] + '"')
     html = html.replace("</head>", stamp_for(path) + "\n</head>", 1)
     write_generated(target, html)
     afisha_report(load_afisha(path)[0], errors, updated, today)

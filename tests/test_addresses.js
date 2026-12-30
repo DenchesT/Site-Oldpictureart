@@ -33,6 +33,18 @@ const AUTO_NAMES = fs.existsSync(CACHE_FILE)
     .filter(([, v]) => v && v.details && (v.details.address || '').trim()).map(([k]) => k)
   : [];
 
+// Площадки афиши могут получать адрес непосредственно из карточки события.
+const EVENT_ADDRESSES = new Set();
+for (const file of ['afisha.json','afisha_archive.json']) {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname,'..',file),'utf8'));
+  for (const row of [...(data.exhibitions || data), ...(data.sources || [])]) {
+    if (row.address) EVENT_ADDRESSES.add(row.address.trim());
+  }
+}
+const places = JSON.parse(fs.readFileSync(path.join(__dirname,'..','afisha_places.json'),'utf8'));
+for (const v of Object.values(places)) {
+  if (v?.details?.address) EVENT_ADDRESSES.add(v.details.address.trim());
+}
 (async () => {
   const browser = await chromium.launch(LAUNCH);
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 950 } });
@@ -50,7 +62,8 @@ const AUTO_NAMES = fs.existsSync(CACHE_FILE)
       withAddr: withAddr.length,
       // data-name — имя как в справочнике (строчными); в заголовке оно
       // показано с типографикой («ёлочки», «музей-заповедник»).
-      names: cards.map(c => [c.dataset.name || '', !!c.querySelector('.museum-address')]),
+      names: cards.map(c => [c.dataset.name || '', c.querySelector('.museum-address')?.textContent.trim(),
+        c.dataset.id.startsWith('venue-')]),
       empty: withAddr.filter(c => !c.querySelector('.museum-address').textContent.trim()).length,
       sample: withAddr[0] && withAddr[0].querySelector('.museum-address').textContent.trim(),
       // адрес должен стоять после строки с городом и до ссылки на сайт
@@ -71,7 +84,7 @@ const AUTO_NAMES = fs.existsSync(CACHE_FILE)
   const want = WANT_NAMES.map(low), auto = AUTO_NAMES.map(low);
   const onPage = new Set(info.names.map(([n]) => low(n)));
   const missing = want.filter(n => onPage.has(n) && !info.names.find(([m, a]) => low(m) === n && a));
-  const stray = info.names.filter(([n, a]) => a && !want.includes(low(n)) && !auto.includes(low(n))).map(([n]) => n);
+  const stray = info.names.filter(([n, a, venue]) => a && (venue ? !EVENT_ADDRESSES.has(a) : !want.includes(low(n)) && !auto.includes(low(n)))).map(([n]) => n);
   ok('адреса отрисованы: у всех мест справочника с адресом он есть', info.withAddr >= WANT_ADDR - want.filter(n => !onPage.has(n)).length && !missing.length,
     `${info.withAddr} из ${info.cards} карточек, в справочнике ${WANT_ADDR}; без адреса: ${missing.join(', ')}`);
   ok('…и каждый показанный адрес — из справочника или найден поиском', !stray.length, stray.join(', '));
@@ -90,7 +103,7 @@ const AUTO_NAMES = fs.existsSync(CACHE_FILE)
 
   await page.fill('#museum-search', 'Волхонка');
   await page.waitForTimeout(400);
-  const volh = await page.evaluate(() => [...document.querySelectorAll('.museum-card')].filter(c => !c.hidden).length);
+  const volh = await page.evaluate(() => [...document.querySelectorAll('.museum-card:not([data-id^="venue-"])')].filter(c => !c.hidden).length);
   ok('поиск по русской улице находит оба музея на Волхонке', volh === 2, String(volh));
 
   await page.fill('#museum-search', '');

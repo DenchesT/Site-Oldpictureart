@@ -53,21 +53,34 @@ def _unit(a):
     return a / np.linalg.norm(a, axis=-1, keepdims=True).clip(min=1e-8)
 
 
-def _labels(folder):
+def _labels(folder, groups=_PROMPTS):
     import numpy as np
     from tokenizers import Tokenizer
 
+    stamp = hashlib.sha256(json.dumps([_FILES, groups], sort_keys=False).encode()).hexdigest()
+    cached = folder / ("prompts-" + stamp + ".npy")
+    try:
+        labels = np.load(cached, allow_pickle=False)
+        if labels.shape == (len(groups), 512) and labels.dtype == np.float32 and np.isfinite(labels).all():
+            return labels
+    except (OSError, EOFError, ValueError):
+        pass
     encoder = _session(folder / "text_model_quantized.onnx")
     tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
     labels = []
-    for prompts in _PROMPTS.values():
+    for prompts in groups.values():
         vectors = []
         for prompt in prompts:
             tokens = tokenizer.encode(prompt)
             inputs = {"input_ids": np.asarray([tokens.ids], dtype=np.int64)}
             vectors.append(encoder.run(["text_embeds"], inputs)[0][0])
         labels.append(_unit(_unit(np.array(vectors)).mean(axis=0)))
-    return np.array(labels)
+    labels = np.array(labels)
+    try:
+        np.save(cached, labels, allow_pickle=False)
+    except OSError:
+        pass
+    return labels
 
 
 def _image_vector(encoder, path):
@@ -210,9 +223,51 @@ def _neighbors(vectors):
     return result
 
 
+# Порядок трёх групп и словарь соответствуют docs/discovery.js.
+_SCENES = ("sunrise early morning", "daylight at noon", "evening sunset dusk", "night moonlit",
+           "sunny clear blue sky", "overcast cloudy sky", "rain wet street", "snowfall snow", "fog mist",
+           "peaceful quiet serene", "joyful cheerful happy", "sad melancholy lonely", "dramatic ominous",
+           "rural village cottages", "winter", "spring blossom", "summer", "autumn leaves",
+           "forest trees", "sea waves", "river lake", "mountain peaks", "city streets",
+           "portrait person", "flowers", "horses", "boats ships", "bridge", "church cathedral",
+           "indoor room interior", "children playing", "garden park", "fields meadows", "still life")
+
+
+def _discovery(paths):
+    import base64
+    import numpy as np
+    from PIL import Image, ImageOps
+
+    labels = _labels(_FOLDER, {s: ["a painting of a " + s + " scene", "fine art depicting " + s]
+                              for s in _SCENES})
+    vectors = list(_vectors(paths))
+    matrix = np.stack([v if v is not None else np.zeros(512, dtype=np.float32) for v in vectors])
+    scores = matrix @ labels.T
+    valid = scores[[v is not None for v in vectors]]
+    if not len(valid):
+        return [None] * len(paths)
+    z = (scores - valid.mean(axis=0)) / np.maximum(valid.std(axis=0), .008)
+    rows = []
+    for i, path in enumerate(paths):
+        if vectors[i] is None:
+            rows.append(None)
+            continue
+        with Image.open(path) as im:
+            pixels = ImageOps.exif_transpose(im).convert("RGB").resize((8, 8), Image.Resampling.BOX)
+        # Для изображения с устройства ищем опорные примеры по композиции и цвету.
+        rows.append(dict(rgb=base64.b64encode(pixels.tobytes()).decode(),
+                         v=base64.b64encode(np.clip(np.rint(matrix[i] * 260), -127, 127).astype("i1")).decode(),
+                         z=np.rint(z[i] * 10).astype(int).tolist(),
+                         tags=[a + int(np.argmax(scores[i, a:b])) for a, b in ((0, 4), (4, 9), (9, 13))],
+                         similar=np.flatnonzero(matrix[:i] @ matrix[i] > .965).tolist()))
+    return rows
+
+
 def _worker():
     paths = json.load(sys.stdin)
-    if sys.argv[1] == "neighbors":
+    if sys.argv[1] == "discovery":
+        result = _discovery(paths)
+    elif sys.argv[1] == "neighbors":
         result = _neighbors(list(_vectors(paths)))
     else:
         labels = _labels(_FOLDER)

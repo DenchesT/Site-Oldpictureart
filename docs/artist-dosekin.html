@@ -24,7 +24,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-serif-cyrillic-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/pt-sans-cyrillic-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=pt1">
-<link rel="stylesheet" href="style.css?v=0102e6dd">
+<link rel="stylesheet" href="style.css?v=790def25">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Николай Васильевич Досекин","url":"https://oldpictureart.ru/artist-dosekin.html","birthDate":"1863","deathDate":"1935","sameAs":["https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D1%81%D0%B5%D0%BA%D0%B8%D0%BD%2C_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%B5%D0%B2%D0%B8%D1%87","https://www.wikidata.org/wiki/Q4167144"]}</script>
 <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="passport.css">
@@ -166,6 +166,11 @@ function toggleTheme(){
   // На странице о данных свои кнопки — плашка там только мешала бы.
   else if (v !== 'no' && !document.getElementById('consent-controls')) banner();
 })();
+</script>
+<script>
+if (location.protocol === 'https:' && location.hostname === 'oldpictureart.ru' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./asset-cache.js').catch(() => {}));
+}
 </script>
 <script>
 var CLOUD = {api: 'https://functions.yandexcloud.net/d4e2jv2t457u5oldt269', yandex: '7a85cd4ed113494c82722380127c35f1', vk: '54785333',

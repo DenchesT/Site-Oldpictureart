@@ -1,0 +1,67 @@
+const {chromium}=require('playwright');
+const path=require('path'),fs=require('fs'),assert=require('assert/strict');
+const docs=path.resolve(__dirname,'../docs');
+const uri=name=>require('url').pathToFileURL(path.join(docs,name)).href;
+(async()=>{
+  const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
+  try {
+    const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
+    await p.addInitScript(()=>localStorage.setItem('consent-metrika','no'));
+    p.setDefaultTimeout(6000);
+    await p.goto(uri('index.html'));
+    assert.equal(await p.evaluate(()=>!!window.OPA_DISCOVERY),false);
+    await p.click('#discovery summary');
+    await p.fill('[name=scene]','зимний вечер в деревне');
+    await p.locator('#discovery button').first().click();
+    await p.waitForFunction(()=>window.artSelection.active());
+    const results=p.locator('#cards .card:not([hidden])');
+    assert.ok(await results.count()>0 && await results.count()<=24);
+    const top=results.first(),id=await top.getAttribute('data-post-id');
+    const original=await top.getAttribute('data-thumb');
+    await p.evaluate(id=>localStorage.setItem('likes',JSON.stringify({[id]:true})),id);
+    await p.click('[data-taste]');
+    await p.waitForFunction(id=>!window.artSelection.has(id),id);
+    await p.setInputFiles('[name=photo]',path.join(docs,original));
+    await p.waitForFunction(id=>document.querySelector('#cards .card:not([hidden])')?.dataset.postId===id,id);
+    await p.click('[data-clear]');
+    assert.equal(await p.evaluate(()=>window.artSelection.active()),false);
+    await p.locator('#gallery-pages .page-toggle').evaluate(b=>b.click());
+    await results.last().scrollIntoViewIfNeeded();
+    await results.last().locator('img').first().waitFor({state:'attached'});
+    await p.waitForFunction(()=>document.querySelectorAll('#cards img').length<36);
+    await p.goto(uri('afisha.html'));
+    assert.equal(await p.evaluate(()=>!!window.OPA_ARCHIVE),false);
+    await p.click('#agenda summary');
+    await p.locator('.agenda-days button').first().waitFor();
+    assert.ok(await p.locator('.agenda-days button').count()>=28);
+    await p.locator('[data-status="all"]').click();
+    const card=p.locator('.afisha-item:not([hidden])').first();
+    const end=await card.getAttribute('data-end');
+    const next=new Date(end+'T00:00:00Z');
+    next.setUTCDate(next.getUTCDate()+1);
+    const [download]=await Promise.all([p.waitForEvent('download'),card.locator('.save-date').click()]);
+    const contents=fs.readFileSync(await download.path(),'utf8');
+    assert.ok(contents.includes('DTEND;VALUE=DATE:'+next.toISOString().slice(0,10).replaceAll('-','')));
+    assert.ok(contents.split('\r\n').every(l=>Buffer.byteLength(l)<=75));
+    await p.goto(uri('museums.html'));
+    const controls=p.locator('article [data-tour]');
+    for(let i=0;i<2;i++) await controls.nth(i).evaluate(b=>b.click());
+    assert.match(await p.locator('#tour a').getAttribute('href'),/rtext=[\d.,-]+~[\d.,-]+/);
+    await p.goto(uri('passport.html'));
+    await p.evaluate(()=>{
+      const a=window.OPA_PASSPORT_DATA;
+      localStorage.setItem('opaPassport:v1:guest',JSON.stringify({originals:[a.works[0].id],
+        visits:[{id:'sample1',museum:a.museums[0].id,date:'2025-03-19'}]}));
+    });
+    await p.reload();
+    await p.selectOption('.passport-insights select','2025');
+    assert.match(await p.locator('.passport-insights').innerText(),/Посещений — 1/);
+    const [png]=await Promise.all([p.waitForEvent('download'),p.locator('.passport-insights button').first().click()]);
+    assert.equal(fs.readFileSync(await png.path()).toString('ascii',1,4),'PNG');
+    assert.deepEqual(errors,[]);
+    console.log('OK: подбор, фото, виртуализация, календарь, маршрут, паспорт и PNG');
+  } finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

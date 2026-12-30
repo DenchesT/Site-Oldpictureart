@@ -39,17 +39,22 @@ const explore = (function () {
     if (mapPopup) map.closePopup();
     today = day;
     for (const m of MUSEUMS) {
-      const current = (MAP_EVENTS[m.id] || []).filter(e => e.start <= day && day <= e.end);
+      const events = MAP_EVENTS[m.id] || [];
+      const current = events.filter(e => e.start <= day && day <= e.end);
+      m.currentCount = current.length;
       m.onShow = current.length > 0;
+      const upcoming = events.filter(e => e.start > day);
+      const rows = current.length || !m.venueOnly ? current : (upcoming.length ? upcoming : events);
+      const caption = current.length ? 'Сейчас в афише' : upcoming.length ? 'Скоро' : 'Прошедшие выставки';
       const card = cardOf(m);
       card.querySelector('.map-events')?.remove();
-      if (current.length) {
+      if (rows.length) {
         const box = node('details', 'map-events');
-        box.append(node('summary', '', 'Сейчас в афише · ' + current.length));
-        for (const e of current) {
+        box.append(node('summary', '', caption + ' · ' + rows.length));
+        for (const e of rows) {
           const a = link(e.title, 'afisha.html#' + encodeURIComponent(e.id));
-          const end = new Date(e.end + 'T12:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
-          a.append(node('small', '', e.venue + ' · до ' + end));
+          const end = new Date((e.start > day ? e.start : e.end) + 'T12:00:00').toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+          a.append(node('small', '', (m.venueOnly ? '' : e.venue + ' · ') + (e.start > day ? 'Открытие ' : e.end < day ? 'Завершилась ' : 'До ') + end));
           box.append(a);
         }
         card.querySelector('.museum-tools').before(box);
@@ -59,6 +64,42 @@ const explore = (function () {
     if (clusterGroup?.refreshClusters) clusterGroup.refreshClusters();
   }
 
+  const tour = [];
+  function itinerary() {
+    const panel = byId('tour');
+    panel.hidden = !tour.length;
+    const steps = node('ol');
+    panel.replaceChildren(node('strong','','Маршрут по музеям'),steps);
+    function control(label, title, action) {
+      const button = node('button','',label);
+      button.type = 'button';
+      button.setAttribute('aria-label', title);
+      button.onclick = action;
+      return button;
+    }
+    tour.forEach((m,i)=>{
+      const li = node('li','',m.name);
+      if (i) li.append(control('↑','Выше · '+m.name,()=>{
+        [tour[i-1],tour[i]]=[tour[i],tour[i-1]];
+        itinerary();
+      }));
+      li.append(control('×','Удалить · '+m.name,()=>{tour.splice(i,1);itinerary();}));
+      steps.append(li);
+    });
+    if (tour.length>1) {
+      const href='https://yandex.ru/maps/?rtext='+tour.map(m=>m.lat+','+m.lon).join('~')+'&rtt=pd';
+      const go=link('Пешком в Яндекс Картах ↗',href,'map-route');
+      go.target='_blank';
+      go.rel='noopener noreferrer';
+      panel.append(go);
+    } else panel.append('Выберите ещё один музей. ');
+    panel.append(control('Очистить','Очистить маршрут',()=>{tour.length=0;itinerary();}));
+    document.querySelectorAll('[data-tour]').forEach(button=>{
+      const added=tour.some(m=>String(m.id)===button.dataset.tour);
+      press(button,added);
+      button.textContent=added?'✓ В маршруте':'В маршрут';
+    });
+  }
   function tools(m) {
     const box = node('div', 'museum-tools ym-hide-content');
     const key = cardOf(m).dataset.passport;
@@ -74,11 +115,23 @@ const explore = (function () {
     }
     if (!m.approx) {
       // Только пункт назначения. Текущие координаты остаются в памяти вкладки.
-      const route = link('Маршрут к музею ↗', 'https://yandex.ru/maps/?rtext=~' + m.lat + ',' + m.lon, 'map-route');
+      const route = link(m.venueOnly ? 'Маршрут к площадке ↗' : 'Маршрут к музею ↗', 'https://yandex.ru/maps/?rtext=~' + m.lat + ',' + m.lon, 'map-route');
       route.target = '_blank';
       route.rel = 'noopener noreferrer';
       route.title = 'Открыть маршрут в Яндекс Картах';
-      box.append(route);
+      const add = node('button','',tour.includes(m)?'✓ В маршруте':'В маршрут');
+      add.type='button';
+      add.dataset.tour=m.id;
+      press(add,tour.includes(m));
+      add.onclick=event=>{
+        event.stopPropagation();
+        const i=tour.indexOf(m);
+        if (i>=0) tour.splice(i,1); else tour.push(m);
+        itinerary();
+        if (sheet?.open) sheet.close();
+        if (tour.length) byId('tour').scrollIntoView({block:'nearest'});
+      };
+      box.append(route,add);
     }
     return box;
   }
@@ -258,6 +311,7 @@ const explore = (function () {
     list.type = 'button';
     list.onclick = () => { sheet.close(); focusCard(m.id); };
     if (m.page) links.append(link('Страница музея →', m.page));
+    else if (card.querySelector('.museum-site a')) links.append(card.querySelector('.museum-site a').cloneNode(true));
     links.append(list);
     body.append(links);
     sheet.dataset.id = m.id;

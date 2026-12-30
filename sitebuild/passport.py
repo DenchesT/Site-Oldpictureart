@@ -12,6 +12,8 @@ from .afisha import AFISHA_FILE, load_afisha_catalog, _afisha_favorites_script, 
 from .config import OUTPUT_DIR
 from .places import museum_names, museum_directory, museum_info, LEAFLET_CSS, LEAFLET_JS
 from .slugs import artist_slug
+from .gallery import asset
+from .topics import topics_for, TOPICS
 from .passport_ids import get_passport_id, registry_aliases, save_passport_registry
 
 logger = logging.getLogger('build_site')
@@ -30,6 +32,7 @@ def passport_catalog(posts, visits):
             'museum': str(p.get('museum') or ''),
             'year': str(p.get('creation_year') or ''),
             'href': p['filename'], 'thumb': thumb,
+            'topics': [TOPICS[k] for k in topics_for(p) if k in TOPICS],
         })
     artists = sorted({p['artist'].strip() for p in (posts or []) if p.get('artist')})
     names = museum_names(posts or [], visits or [])
@@ -57,6 +60,15 @@ def passport_catalog(posts, visits):
 def render_passport_page(posts, visits, exhibitions=None):
     catalog = passport_catalog(posts, visits)
     events = exhibitions if exhibitions is not None else load_afisha_catalog()[0]
+    if exhibitions is None:
+        from .exhibition_map import prepare
+        _, venues = prepare(events, [m['name'] for m in catalog['museums']])
+        for key, venue in venues.items():
+            catalog['museums'].append({
+                'id': key, 'name': venue['name'], 'href': 'museums.html#museum-' + key,
+                **{k: venue[k] for k in ('city', 'country', 'address', 'lat', 'lon')},
+                'approx': False,
+            })
     catalog['exhibitions'] = [{
         'id': str(it['id']), 'key': _afisha_favorite_key(it['id']),
         'title': str(it.get('title') or ''), 'venue': str(it.get('venue') or ''),
@@ -81,7 +93,7 @@ def render_passport_page(posts, visits, exhibitions=None):
     return f'''<!DOCTYPE html><html lang="ru" data-theme="light"><head>
 {head}
 {LEAFLET_CSS}
-<link rel="stylesheet" href="passport.css?v=20261109-2">
+<link rel="stylesheet" href="{asset('passport.css')}">
 </head><body class="tag-page passport-page">
 <a href="#passport-main" class="skip-link">К паспорту</a>
 <div class="tag-topbar">
@@ -129,7 +141,8 @@ def render_passport_page(posts, visits, exhibitions=None):
 {_afisha_favorites_script(events)}
 {AUTH_JS}
 <script src="passport-actions.js?v=20261229-1" defer></script>
-<script src="passport.js?v=20261229-1" defer></script>
+<script src="{asset('insights.js')}" defer></script>
+<script src="{asset('passport.js')}" defer></script>
 </body></html>'''
 
 

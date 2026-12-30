@@ -1,5 +1,6 @@
 """Подписи, тематические подборки и разметка главной страницы."""
 
+from functools import lru_cache
 import hashlib
 import re
 from html import escape
@@ -7,6 +8,7 @@ from pathlib import Path
 
 from site_common import split_title_date
 from .html import russian_title, short_artist
+from .media_variants import variant
 from .topics import TOPICS, topics_for
 
 # Первые две строки «Выбора редакции», затем идут свежие публикации.
@@ -33,8 +35,16 @@ _PATHS = {
 
 
 def asset(name):
-    """Версии только для главной, не меняем хеш общих стилей сайта."""
-    data = (Path(__file__).resolve().parents[1] / "docs" / name).read_bytes()
+    """За одну сборку один файл встречается на сотнях страниц."""
+    path = Path(__file__).resolve().parents[1] / "docs" / name
+    stat = path.stat()
+    return _version(name, path, stat.st_mtime_ns, stat.st_size)
+
+
+@lru_cache(maxsize=64)
+def _version(name, path, modified, size):
+    data = path.read_bytes()
+    data = data.replace(b"\r\n", b"\n")
     return f"{name}?v={hashlib.sha256(data).hexdigest()[:10]}"
 
 
@@ -64,6 +74,9 @@ def card_data(post):
         "image": (post.get("images") or [""])[0],
         "work-date": date,
     }
+    if post.get("thumbs"):
+        for fmt in ("webp", "avif"):
+            attrs[fmt] = variant(post["thumbs"][0], "." + fmt)
     if pid in _SELECTION:
         attrs["pick"] = _SELECTION.index(pid) + 1
     if pid in _FEATURES:
