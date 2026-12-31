@@ -10,7 +10,7 @@ import sys
 import hires_store
 import logging
 from .config import OUTPUT_DIR
-from .text import parse_post
+from .text import SEPARATOR_RE, parse_post
 from .slugs import visit_filename
 from .html import download_name
 from .visits import parse_visit
@@ -68,6 +68,13 @@ def refresh_posts(all_posts):
         raw = post.get("raw")
         if not raw:
             continue
+        # При --refresh из Telegram может вернуться старая дата. Меняем только
+        # исходный заголовок № 641, сохраняя провенанс и будущие правки автора.
+        # https://collections.discovernewfields.org/art/artwork/42892
+        if post.get("id") == 641:
+            parts = SEPARATOR_RE.split(raw, maxsplit=2)
+            if len(parts) == 3 and parts[1] == "The Fifth Plague of Egypt (Пятая казнь египетская), 1880":
+                raw = raw.replace(parts[1], parts[1][:-4] + "1800", 1)
         fresh = parse_post(raw)
         if not fresh:
             logger.warning(f"Пост {post.get('filename', '?')} не разобрался — "

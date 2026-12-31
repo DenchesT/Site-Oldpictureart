@@ -16,7 +16,7 @@
 import datetime
 import json
 import os
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import shutil
 import sys
 import tempfile
@@ -214,6 +214,18 @@ missing = [name for name in ai.artists_years(real_posts)
            if not real_info.get(name, {}).get('collective')
            and not (real_info.get(name, {}).get('born') and real_info.get(name, {}).get('died'))]
 ok('у всех индивидуальных художников каталога заполнены годы жизни', not missing, ', '.join(missing))
+with open(os.path.join(ROOT, 'artist_schools.json'), encoding='utf-8') as f:
+    schools = json.load(f)
+for name, qid, born, died, country, wiki in [
+    ('Давид Якоб Якобсен', 'Q12307811', 1821, 1871, 'Дания', 'https://da.wikipedia.org/wiki/David_Jacobsen'),
+    ('Джозеф Мэллорд Уильям Тёрнер', 'Q159758', 1775, 1851, 'Великобритания', 'https://ru.wikipedia.org/wiki/Тёрнер,_Уильям'),
+]:
+    info = real_info[name]
+    ok(name + ' не перепутан с однофамильцем',
+       (info['born'], info['died']) == (born, died)
+       and info['wikidata'] == schools[name]['wikidata'] == qid
+       and schools[name]['country'] == country and unquote(info['wikipedia']) == wiki)
+
 brun = real_info['Александр Жан-Батист Брюн']
 ok('Брюн не перепутан с Кристеном Брюном', (brun['born'], brun['died']) == (1853, 1941) and brun.get('wikidata') != 'Q23938114')
 

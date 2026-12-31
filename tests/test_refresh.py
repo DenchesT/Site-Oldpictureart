@@ -179,6 +179,19 @@ ok("пустой текст не затирает прежний", changed == 0 
 
 
 # ------------------------------------------------------------ перечитывание базы
+old_title = "The Fifth Plague of Egypt (Пятая казнь египетская), 1880"
+turner = post(641, "Джозеф Мэллорд Уильям Тёрнер", old_title, "turner-1880.html", tag="turner")
+turner["raw"] = raw_of(turner["artist"], old_title, tail="В 1880 году.\n⸻\n", tag="turner")
+other = dict(turner, id=642)
+bs.refresh_posts([turner, other])
+ok("№ 641 после загрузки старой подписи датирован 1800 годом",
+   turner["creation_year"] == 1800 and turner["title"].endswith(", 1800")
+   and turner["title"] in turner["raw"] and "В 1880 году." in turner["raw"]
+   and other["creation_year"] == 1880 and bs.refresh_posts([turner]) == 0)
+turner["raw"] = raw_of(turner["artist"], "Новая подпись, 1801", tag="turner")
+bs.refresh_posts([turner])
+ok("новая подпись № 641 не затирается", turner["creation_year"] == 1801)
+
 posts = base()
 ok("перечитывание ничего не трогает без правок", bs.refresh_posts(posts) == 0)
 
