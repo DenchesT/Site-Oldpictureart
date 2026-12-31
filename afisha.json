@@ -5780,6 +5780,774 @@
       "source": "https://kreml.ru/exhibitions",
       "free": true,
       "title_orig": "Treasures of the Kremlin: From Peter the Great to Catherine the Great"
+    },
+    {
+      "title": "Гюстав Ле Гре. Художник и фотограф",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/gustave-le-gray-peintre-photographe",
+      "start": "2026-11-10",
+      "end": "2027-02-07",
+      "note": "Работы одного из пионеров французской фотографии XIX века.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "Gustave Le Gray, peintre photographe"
+    },
+    {
+      "title": "Клод Моне. «Я провожу жизнь за живописью»",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/je-passe-ma-vie-peindre",
+      "start": "2026-09-30",
+      "end": "2027-01-24",
+      "note": "Тематический маршрут по произведениям Клода Моне в собрании Орсе.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "« Je passe ma vie à peindre » Claude Monet"
+    },
+    {
+      "title": "Мари и Феликс Бракмон. Рисунки для декоративного искусства",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/marie-et-felix-bracquemond-dessins-darts-decoratifs",
+      "start": "2026-09-22",
+      "end": "2027-01-03",
+      "note": "Эскизы французских художников для предметов декоративного искусства.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "Marie et Félix Bracquemond, dessins d’arts décoratifs"
+    },
+    {
+      "title": "Семейные истории",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/histoires-de-familles",
+      "start": "2027-03-16",
+      "end": "2027-07-18",
+      "note": "Семейные отношения в живописи, скульптуре и фотографии из коллекции Орсе.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "Histoires de familles"
+    },
+    {
+      "title": "Отголоски невидимого",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/echos-de-linvisible",
+      "start": "2026-10-13",
+      "end": "2027-01-03",
+      "note": "Камерный показ в Музее д’Орсе, в том числе работа «Одиночество» около 1893 года.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "Échos de l’Invisible"
+    },
+    {
+      "title": "Вюйар. Театры частной жизни",
+      "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/vuillard-theatres-intimes",
+      "start": "2027-03-23",
+      "end": "2027-07-25",
+      "note": "Эдуар Вюйар и театр на сцене и в повседневной жизни.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей д’Орсе",
+      "city": "Париж",
+      "address": "1 Rue de la Légion d'Honneur, Paris",
+      "country": "Франция",
+      "museum": "Музей д’Орсе, Париж",
+      "address_source": "https://www.musee-orsay.fr",
+      "title_orig": "Vuillard. Théâtres intimes"
+    },
+    {
+      "title": "Жаклин Марваль в Париже",
+      "url": "https://www.dulwichpicturegallery.org.uk/about-us/press/dulwich-picture-gallery-announces-2027-exhibition-programme/",
+      "start": "2027-02-02",
+      "end": "2027-05-09",
+      "note": "Живопись французской художницы начала XX века.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Далвичская картинная галерея",
+      "city": "Лондон",
+      "address": "14 Gallery Road, London SE21 7AD",
+      "country": "Великобритания",
+      "lat": 51.44611,
+      "lon": -0.08639,
+      "address_source": "https://www.dulwichpicturegallery.org.uk/whats-on/hokusai-thirty-six-views-of-mt-fuji-from-the-iuchi-collection/",
+      "title_orig": "Jacqueline Marval: When in Paris"
+    },
+    {
+      "title": "Под куполом чудес",
+      "url": "https://www.kirov-artmuzeum.ru/museum/hudozhestvennyij-muzej/events-mz/3140-pod-kupolom-chudes",
+      "start": "2026-11-27",
+      "end": "2027-02-14",
+      "note": "Цирк и балаган в искусстве XVII–XX веков. Среди экспонатов — графика Жака Калло и Феликса Бракмона.",
+      "tags": [
+        "old",
+        "xix",
+        "modern"
+      ],
+      "venue": "Вятский художественный музей имени В. М. и А. М. Васнецовых",
+      "city": "Киров",
+      "address": "ул. Владимирская, 70, Киров",
+      "country": "Россия"
+    },
+    {
+      "title": "Палитра кочевья. Художественные ремёсла Тувы",
+      "url": "https://artmuseumtomsk.ru/page/6/0/1161",
+      "start": "2026-12-25",
+      "end": "2027-02-07",
+      "note": "Акварели Софьи Просвиркиной из экспедиции 1917 года и резьба по камню и дереву начала XX века.",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "venue": "Томский областной художественный музей",
+      "city": "Томск",
+      "address": "Переулок Нахановича, 3, Томск",
+      "address_source": "https://artmuseumtomsk.ru/page/6/0/1161",
+      "country": "Россия"
+    },
+    {
+      "title": "Зимнія грезы. В кругу дамских сокровищ",
+      "url": "https://rybmuseum.ru/vystavka-zimniya-grezy-v-krugu-damskih-sokrovishh.html",
+      "start": "2026-12-18",
+      "end": "2027-01-25",
+      "note": "Женские аксессуары и предметы быта XIX века.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Рыбинский музей-заповедник, Новая хлебная биржа",
+      "city": "Рыбинск",
+      "address": "Волжская набережная, 2, Рыбинск",
+      "address_source": "https://rybmuseum.ru/vystavka-zimniya-grezy-v-krugu-damskih-sokrovishh.html",
+      "country": "Россия"
+    },
+    {
+      "title": "Русское искусство XIX — первой половины XX века",
+      "url": "https://artkuznetsk.ru/exhibition/russkoe-iskusstvo-xix-pervoj-poloviny-xx-vv/?back=ago",
+      "start": "2026-01-01",
+      "end": "2027-01-31",
+      "note": "Произведения русских художников из коллекции Новокузнецкого художественного музея. Указан период показа по текущему календарю музея.",
+      "tags": [
+        "xix",
+        "modern",
+        "russian"
+      ],
+      "venue": "Новокузнецкий художественный музей",
+      "city": "Новокузнецк",
+      "address": "Улица Кирова, 62, Новокузнецк",
+      "country": "Россия",
+      "address_source": "https://artkuznetsk.ru/exhibition-modern/"
+    },
+    {
+      "title": "Лувр в фотографиях",
+      "url": "https://www.louvre.fr/agenda/expositions/louvre-photo",
+      "start": "2026-11-04",
+      "end": "2027-05-03",
+      "note": "Более 300 снимков музея от первых фотографических видов до современности.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Лувр",
+      "city": "Париж",
+      "address": "Cour Napoléon, musée du Louvre, Paris",
+      "country": "Франция",
+      "lat": 48.86106,
+      "lon": 2.33584,
+      "address_source": "https://www.louvre.fr/en/visit/hours-admission",
+      "title_orig": "Louvre Photo"
+    },
+    {
+      "title": "Дар Мишеля Лакоста Лувру",
+      "url": "https://www.louvre.fr/agenda/expositions/la-donation-michel-lacoste-au-musee-du-louvre",
+      "start": "2026-06-26",
+      "end": "2027-01-11",
+      "note": "Французское художественное серебро XVII–XVIII веков из собрания Мишеля Лакоста.",
+      "tags": [
+        "old"
+      ],
+      "venue": "Лувр",
+      "city": "Париж",
+      "address": "Cour Napoléon, musée du Louvre, Paris",
+      "country": "Франция",
+      "lat": 48.86106,
+      "lon": 2.33584,
+      "address_source": "https://www.louvre.fr/en/visit/hours-admission",
+      "title_orig": "La donation Michel Lacoste au musée du Louvre"
+    },
+    {
+      "title": "Предмет. Лувр и Центр Помпиду",
+      "url": "https://www.louvre.fr/agenda/expositions/l-objet",
+      "start": "2027-02-17",
+      "end": "2027-08-30",
+      "note": "От натюрморта до предмета в искусстве авангарда первой четверти XX века и в дизайне.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Лувр",
+      "city": "Париж",
+      "address": "Cour Napoléon, musée du Louvre, Paris",
+      "country": "Франция",
+      "lat": 48.86106,
+      "lon": 2.33584,
+      "address_source": "https://www.louvre.fr/en/visit/hours-admission",
+      "title_orig": "L’Objet. Louvre × Centre Pompidou"
+    },
+    {
+      "title": "Время смелости",
+      "url": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/le-temps-de-laudace",
+      "start": "2027-03-31",
+      "end": "2027-09-12",
+      "note": "Живопись, скульптура, рисунок и печатная графика рубежа XIX и XX веков из собрания Пти-Пале.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Пти-Пале",
+      "city": "Париж",
+      "address": "Avenue Winston Churchill, Paris",
+      "country": "Франция",
+      "museum": "Малый дворец, музей изящных искусств города Парижа, Париж",
+      "address_source": "https://www.petitpalais.paris.fr",
+      "title_orig": "Le Temps de l’audace"
+    },
+    {
+      "title": "Классики модернизма. Алвар Кавен",
+      "url": "https://ateneum.fi/en/exhibitions/modern-classics-alvar-cawen/",
+      "start": "2027-08-31",
+      "end": "2028-04-23",
+      "note": "Работы финского художника Алвара Кавена в серии выставок Атенеума о мастерах XX века.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Художественный музей Атенеум",
+      "city": "Хельсинки",
+      "address": "Kaivokatu 2, 00100 Helsinki",
+      "country": "Финляндия",
+      "address_source": "https://ateneum.fi/en/exhibitions/elin-danielson-gambogi/",
+      "title_orig": "Modern Classics: Alvar Cawén"
+    },
+    {
+      "title": "Финляндия? Образ страны в искусстве",
+      "url": "https://ateneum.fi/en/exhibitions/finland-constructed-through-art/",
+      "start": "2027-10-29",
+      "end": "2028-04-16",
+      "note": "От Всемирной выставки 1900 года в Париже до ARS 1961. Как художники создавали образ Финляндии.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Художественный музей Атенеум",
+      "city": "Хельсинки",
+      "address": "Kaivokatu 2, 00100 Helsinki",
+      "country": "Финляндия",
+      "address_source": "https://ateneum.fi/en/exhibitions/elin-danielson-gambogi/",
+      "title_orig": "Finlandia? – Finland constructed through art"
+    },
+    {
+      "title": "Arcana Borealis. Женщины Севера и эзотерика",
+      "url": "https://ateneum.fi/en/exhibitions/arcana-borealis-northern-women-and-esotericism/",
+      "start": "2026-10-23",
+      "end": "2027-02-28",
+      "note": "Эзотерика в искусстве художниц Северной Европы с XIX века до наших дней. Среди участниц — Хильма аф Клинт и Эллен Теслефф.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Художественный музей Атенеум",
+      "city": "Хельсинки",
+      "address": "Kaivokatu 2, 00100 Helsinki",
+      "country": "Финляндия",
+      "address_source": "https://ateneum.fi/en/exhibitions/elin-danielson-gambogi/",
+      "title_orig": "Arcana Borealis – Northern Women and Esotericism"
+    },
+    {
+      "title": "Жужоль. 400 метров",
+      "url": "https://www.museunacional.cat/en/jujol-400-meters",
+      "start": "2026-12-16",
+      "end": "2027-04-11",
+      "note": "Проекты каталонского архитектора Жозепа Марии Жужоля в экспозиции художника Перажауме.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Национальный музей искусства Каталонии",
+      "city": "Барселона",
+      "address": "Palau Nacional, Parc de Montjuïc, Barcelona",
+      "address_source": "https://www.museunacional.cat/en/building",
+      "country": "Испания",
+      "title_orig": "Jujol 400 meters"
+    },
+    {
+      "title": "Хельга Анкер",
+      "url": "https://skagensmuseum.dk/udstillinger/helga-ancher/",
+      "start": "2027-02-13",
+      "end": "2027-12-30",
+      "note": "Жизнь и творчество датской художницы Хельги Анкер, дочери живописцев Анны и Микаэля Анкер.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Музей Скагена",
+      "city": "Скаген",
+      "address": "Brøndumsvej 4, Skagen",
+      "address_source": "https://skagensmuseum.dk/besoegssteder/skagens-museum/",
+      "country": "Дания",
+      "title_orig": "Helga Ancher"
+    },
+    {
+      "title": "Николай Акимов. К 125-летию со дня рождения",
+      "url": "https://rusmuseum.ru/exhibitions/coming/nikolay-akimov-k-125-letiyu-so-dnya-rozhdeniya/",
+      "start": "2026-09-02",
+      "end": "2027-01-11",
+      "note": "Театральная графика Николая Акимова, в том числе афиша спектакля БДТ «Продавцы славы».",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "venue": "Русский музей, Мраморный дворец",
+      "city": "Санкт-Петербург",
+      "address": "Миллионная улица, 5/1, Санкт-Петербург",
+      "address_source": "https://rusmuseum.ru/exhibitions/coming/nikolay-akimov-k-125-letiyu-so-dnya-rozhdeniya/",
+      "country": "Россия"
+    },
+    {
+      "title": "Наш Гёте и франкфуртская живопись его времени",
+      "url": "https://www.staedelmuseum.de/de/unser-goethe",
+      "start": "2027-05-05",
+      "end": "2027-09-26",
+      "note": "Как портрет Гёте работы Иоганна Генриха Вильгельма Тишбейна повлиял на представления о поэте.",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "venue": "Штедель",
+      "city": "Франкфурт-на-Майне",
+      "address": "Schaumainkai 63, Frankfurt am Main",
+      "country": "Германия",
+      "museum": "Штеделевский художественный институт, Франкфурт-на-Майне",
+      "address_source": "https://www.staedelmuseum.de",
+      "title_orig": "Unser Goethe und die Frankfurter Malerei seiner Zeit"
+    },
+    {
+      "title": "Иоганн Давид Пассавант. Как складывалась коллекция",
+      "url": "https://www.staedelmuseum.de/de/johann-david-passavant",
+      "start": "2027-12-01",
+      "end": "2028-03-05",
+      "note": "Более 110 картин, рисунков и гравюр, а также документы об истории собрания Штеделя.",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "venue": "Штедель",
+      "city": "Франкфурт-на-Майне",
+      "address": "Schaumainkai 63, Frankfurt am Main",
+      "country": "Германия",
+      "museum": "Штеделевский художественный институт, Франкфурт-на-Майне",
+      "address_source": "https://www.staedelmuseum.de",
+      "title_orig": "Johann David Passavant. Eine Sammlung gewinnt Profil"
+    },
+    {
+      "title": "Добро пожаловать в рай",
+      "url": "https://www.staedelmuseum.de/de/willkommen-im-paradies",
+      "start": "2027-02-24",
+      "end": "2027-06-27",
+      "note": "В центре выставки — «Райский садик», созданный около 1415–1417 годов.",
+      "tags": [
+        "old"
+      ],
+      "venue": "Штедель",
+      "city": "Франкфурт-на-Майне",
+      "address": "Schaumainkai 63, Frankfurt am Main",
+      "country": "Германия",
+      "museum": "Штеделевский художественный институт, Франкфурт-на-Майне",
+      "address_source": "https://www.staedelmuseum.de",
+      "title_orig": "Willkommen im Paradies"
+    },
+    {
+      "title": "SurFace. О коже",
+      "url": "https://www.staedelmuseum.de/de/surface",
+      "start": "2026-12-02",
+      "end": "2027-02-28",
+      "note": "Как художники передавали поверхность кожи от античности до наших дней. Около 70 работ из двух франкфуртских собраний.",
+      "tags": [
+        "old",
+        "xix",
+        "modern"
+      ],
+      "venue": "Штедель",
+      "city": "Франкфурт-на-Майне",
+      "address": "Schaumainkai 63, Frankfurt am Main",
+      "country": "Германия",
+      "museum": "Штеделевский художественный институт, Франкфурт-на-Майне",
+      "address_source": "https://www.staedelmuseum.de",
+      "title_orig": "SurFace. Über Haut"
+    },
+    {
+      "title": "Яркие и смелые. Расцвет афроамериканских журналов, 1930–1970",
+      "url": "https://www.mfah.org/art/exhibitions/bold-brilliant-the-rise-of-black-american-magazines",
+      "start": "2027-02-28",
+      "end": "2027-05-31",
+      "note": "Визуальная история афроамериканской культуры на страницах американских журналов четырёх десятилетий.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Музей изящных искусств Хьюстона, корпус Бек",
+      "city": "Хьюстон",
+      "address": "5601 Main Street, Houston",
+      "country": "США",
+      "address_source": "https://www.mfah.org/visit/accessibility-resources",
+      "title_orig": "Bold and Brilliant: The Rise of Black American Magazines, 1930–1970"
+    },
+    {
+      "title": "Эйвери, Готлиб и Ротко. У моря",
+      "url": "https://www.phillipscollection.org/event/2026-10-24-avery-gottlieb-rothko",
+      "start": "2026-10-24",
+      "end": "2027-01-24",
+      "note": "Около 90 картин, акварелей и рисунков с 1920-х до середины 1960-х годов рассказывают о дружбе трёх художников.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Коллекция Филлипса",
+      "city": "Вашингтон",
+      "address": "1600 21st Street NW, Washington, DC 20009",
+      "country": "США",
+      "address_source": "https://www.phillipscollection.org/event/2027-10-16-vuillard-and-theater",
+      "title_orig": "Avery, Gottlieb & Rothko: By the Sea"
+    },
+    {
+      "title": "Бофорд Делани. Столько любви и красоты",
+      "url": "https://www.phillipscollection.org/event/2027-02-27-beauford-delaney",
+      "start": "2027-02-27",
+      "end": "2027-05-23",
+      "note": "Рядом с пейзажами, портретами и абстракциями Делани представлены произведения вдохновлявших его художников, включая Клода Моне.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Коллекция Филлипса",
+      "city": "Вашингтон",
+      "address": "1600 21st Street NW, Washington, DC 20009",
+      "country": "США",
+      "address_source": "https://www.phillipscollection.org/event/2027-10-16-vuillard-and-theater",
+      "title_orig": "Beauford Delaney: So Much Love and Beauty"
+    },
+    {
+      "title": "Дарители",
+      "url": "https://gatchinapalace.ru/events/exhibitions/4848/",
+      "start": "2026-12-18",
+      "end": "2027-04-18",
+      "note": "Дары музею, среди которых «Лунная ночь в Крыму» Льва Лагорио и портрет великого князя Александра Александровича кисти Сергея Зарянко.",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "venue": "Гатчинский дворец",
+      "city": "Гатчина",
+      "address": "Красноармейский проспект, 1, Гатчина",
+      "address_source": "https://gatchinapalace.ru/events/exhibitions/4848/",
+      "country": "Россия"
+    },
+    {
+      "title": "Искусство — это завоевание! Андре Мальро и современное искусство",
+      "url": "https://www.muma-lehavre.fr/fr/expositions/lart-est-une-conquete-andre-malraux-et-lart-moderne-de-degas-zao-wou-ki",
+      "start": "2026-11-28",
+      "end": "2027-10-31",
+      "note": "От Эдгара Дега до Чжао Уцзи. Искусство XIX и XX веков глазами писателя Андре Мальро.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей современного искусства Андре Мальро",
+      "city": "Гавр",
+      "address": "2, boulevard Clemenceau, Le Havre",
+      "address_source": "https://www.muma-lehavre.fr/fr/pratique/informations/venir-au-musee",
+      "country": "Франция",
+      "title_orig": "L’art est une conquête ! André Malraux et l’art moderne, de Degas à Zao Wou-Ki"
+    },
+    {
+      "title": "Уистлер. Влюблённый в Нидерланды",
+      "url": "https://www.demesdagcollectie.nl/en/visit/whats-on/exhibition-whistler-loving-the-netherlands",
+      "start": "2026-10-16",
+      "end": "2027-01-10",
+      "note": "Голландские пейзажи Джеймса Макнила Уистлера в офортах, акварелях и небольших живописных работах.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Коллекция Месдага",
+      "city": "Гаага",
+      "address": "Laan van Meerdervoort 7-F, Den Haag",
+      "address_source": "https://www.demesdagcollectie.nl/nl/bezoek/adres-en-openingstijden?v=1",
+      "country": "Нидерланды",
+      "title_orig": "Whistler. Loving the Netherlands"
+    },
+    {
+      "title": "Гюстав Курбе",
+      "url": "https://www.demesdagcollectie.nl/en/visit/whats-on/exhibition-gustave-courbet",
+      "start": "2027-09-24",
+      "end": "2028-01-23",
+      "note": "Первая выставка в Нидерландах, целиком посвящённая творчеству французского живописца Гюстава Курбе.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Коллекция Месдага",
+      "city": "Гаага",
+      "address": "Laan van Meerdervoort 7-F, Den Haag",
+      "address_source": "https://www.demesdagcollectie.nl/nl/bezoek/adres-en-openingstijden?v=1",
+      "country": "Нидерланды",
+      "title_orig": "Gustave Courbet"
+    },
+    {
+      "title": "Бык",
+      "url": "https://www.mauritshuis.nl/en/what-s-on/exhibitions/the-bull",
+      "start": "2027-03-04",
+      "end": "2027-06-27",
+      "note": "«Бык» Паулюса Поттера после реставрации и образ быка в живописи, скульптуре и предметах быта.",
+      "tags": [
+        "old"
+      ],
+      "venue": "Маурицхёйс",
+      "city": "Гаага",
+      "address": "Plein 29, Den Haag",
+      "country": "Нидерланды",
+      "lat": 52.0804395,
+      "lon": 4.3144629,
+      "address_source": "https://www.openstreetmap.org/node/2718100253",
+      "coordinates_source": "https://www.openstreetmap.org/node/2718100253",
+      "title_orig": "The Bull"
+    },
+    {
+      "title": "Великая страна — великие люди",
+      "url": "https://nsartmuseum.ru/events/exhibitions/detail/velikaya-strana-velikie-lyudi/",
+      "start": "2026-12-05",
+      "end": "2027-01-24",
+      "note": "Более 170 произведений из собрания музея, включая работы Виктора Васнецова и Бориса Григорьева.",
+      "tags": [
+        "xix",
+        "modern",
+        "russian"
+      ],
+      "venue": "Новосибирский художественный музей",
+      "city": "Новосибирск",
+      "address": "Улица Свердлова, 10, Новосибирск",
+      "country": "Россия",
+      "museum": "Новосибирский государственный художественный музей",
+      "lat": 55.021978,
+      "lon": 82.920816,
+      "address_source": "https://nsartmuseum.ru/events/exhibitions/detail/rafael-versii/",
+      "coordinates_source": "https://nsartmuseum.ru/events/exhibitions/detail/rafael-versii/"
+    },
+    {
+      "title": "Модерновая Барселона. От Гауди до Пикассо",
+      "url": "https://www.museum-barberini.de/en/ausstellungen/25964/barcelona-moderna-from-gaudi-to-picasso",
+      "start": "2027-03-20",
+      "end": "2027-06-20",
+      "note": "Барселона на рубеже XIX и XX веков в произведениях каталонских мастеров. Показ в Потсдаме.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей Барберини",
+      "city": "Потсдам",
+      "address": "Humboldtstraße 5-6, Potsdam",
+      "country": "Германия",
+      "museum": "Музей Барберини, Потсдам",
+      "address_source": "https://www.museum-barberini.de",
+      "title_orig": "Barcelona Moderna: From Gaudí to Picasso"
+    },
+    {
+      "title": "Мари Лорансен. На сцене",
+      "url": "https://www.museum-barberini.de/en/ausstellungen/25968/marie-laurencin-setting-the-scene",
+      "start": "2027-07-24",
+      "end": "2027-10-24",
+      "note": "Искусство Мари Лорансен и художественная жизнь Парижа 1920-х годов.",
+      "tags": [
+        "modern"
+      ],
+      "venue": "Музей Барберини",
+      "city": "Потсдам",
+      "address": "Humboldtstraße 5-6, Potsdam",
+      "country": "Германия",
+      "museum": "Музей Барберини, Потсдам",
+      "address_source": "https://www.museum-barberini.de",
+      "title_orig": "Marie Laurencin: Setting the Scene"
+    },
+    {
+      "title": "Феликс Валлоттон. Желание и соблазн",
+      "url": "https://www.museum-barberini.de/en/ausstellungen/26038/felix-vallotton-longing-and-seduction",
+      "start": "2027-11-20",
+      "end": "2028-02-20",
+      "note": "Швейцарский художник и парижский авангард рубежа XIX и XX веков.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей Барберини",
+      "city": "Потсдам",
+      "address": "Humboldtstraße 5-6, Potsdam",
+      "country": "Германия",
+      "museum": "Музей Барберини, Потсдам",
+      "address_source": "https://www.museum-barberini.de",
+      "title_orig": "Félix Vallotton: Longing and Seduction"
+    },
+    {
+      "title": "Пастель, сангина, уголь. Из фондов музея",
+      "url": "https://artmuseum62.ru/exhibitions/pastel-sangina-ugol-iz-fondov-muzeia",
+      "start": "2026-09-24",
+      "end": "2027-01-24",
+      "note": "Графика XVIII века и последующих столетий, включая дворянские портреты рубежа XVIII и XIX веков.",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ],
+      "venue": "Рязанский художественный музей имени И. П. Пожалостина",
+      "city": "Рязань",
+      "address": "Улица Свободы, 57, Рязань",
+      "country": "Россия",
+      "address_source": "https://artmuseum62.ru/exhibitions/pozlacennyi-kovceg-religioznoe-iskusstvo"
+    },
+    {
+      "title": "Публикуется впервые. Фотографии Ивана Билибина",
+      "url": "https://www.lenoblmus.ru/tekushchie-vystavki/publikuetsya-vpervye-fotografii-ivana-bilibina",
+      "start": "2026-10-16",
+      "end": "2027-03-10",
+      "note": "Снимки из северных экспедиций и периода эмиграции художника. Многие отпечатаны с оригинальных негативов.",
+      "tags": [
+        "modern",
+        "russian"
+      ],
+      "venue": "Выставочный зал «Смольный»",
+      "city": "Санкт-Петербург",
+      "address": "Улица Смольного, 3, Санкт-Петербург",
+      "address_source": "https://www.lenoblmus.ru/tekushchie-vystavki/publikuetsya-vpervye-fotografii-ivana-bilibina",
+      "country": "Россия"
+    },
+    {
+      "title": "Небесные защитники героев",
+      "url": "https://www.mgomz.ru/ru/exhibition/nebesnye-zaschitniki-geroev",
+      "start": "2026-12-22",
+      "end": "2027-03-14",
+      "note": "Иконы из собрания музея-заповедника «Коломенское» в Музее космонавтики. Выставка дополняет проект «Герои».",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "venue": "Музей космонавтики",
+      "city": "Москва",
+      "address": "Проспект Мира, 111, Москва",
+      "address_source": "https://www.mgomz.ru/ru/exhibition/nebesnye-zaschitniki-geroev",
+      "country": "Россия"
+    },
+    {
+      "title": "Люди, львы, орлы и куропатки…",
+      "url": "https://arhangelskoe.su/events/exhibitions/lyudi_lvy_orly_i_kuropatki_dalnevostochnyy_farfor_iz_sobraniya_knyazey_yusupovykh/",
+      "start": "2026-04-29",
+      "end": "2028-04-16",
+      "note": "Дальневосточный фарфор второй половины XVII — начала XX века из собрания князей Юсуповых.",
+      "tags": [
+        "old",
+        "xix",
+        "east"
+      ],
+      "venue": "Музей-усадьба «Архангельское», «Каприз»",
+      "city": "Архангельское",
+      "address": "Садовая улица, усадьба «Архангельское», «Каприз»",
+      "address_source": "https://arhangelskoe.su/events/exhibitions/lyudi_lvy_orly_i_kuropatki_dalnevostochnyy_farfor_iz_sobraniya_knyazey_yusupovykh/",
+      "country": "Россия"
+    },
+    {
+      "title": "Оборотная сторона",
+      "url": "https://arhangelskoe.su/events/exhibitions/vystavka_oborotnaya_storona_marki_na_izdeliyakh_masterskoy_knyazya_n_b_yusupova_v_arkhangelskom_1818/",
+      "start": "2027-01-02",
+      "end": "2027-12-26",
+      "note": "Марки на фарфоре мастерской князя Николая Юсупова в Архангельском, 1818–1831 годы.",
+      "tags": [
+        "xix",
+        "russian"
+      ],
+      "venue": "Музей-усадьба «Архангельское», «Каприз»",
+      "city": "Архангельское",
+      "address": "Садовая улица, усадьба «Архангельское», «Каприз»",
+      "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_oborotnaya_storona_marki_na_izdeliyakh_masterskoy_knyazya_n_b_yusupova_v_arkhangelskom_1818/",
+      "country": "Россия"
+    },
+    {
+      "title": "Гимн декорациям",
+      "url": "https://arhangelskoe.su/events/exhibitions/vystavka_gimn_dekoratsiyam_6_/",
+      "start": "2027-01-02",
+      "end": "2027-12-26",
+      "note": "Театр князя Юсупова и сценография Пьетро Гонзаги. Выставка в зрительском фойе.",
+      "tags": [
+        "xix"
+      ],
+      "venue": "Музей-усадьба «Архангельское», Театр Гонзаги",
+      "city": "Архангельское",
+      "address": "Садовая улица, усадьба «Архангельское», Театр Гонзаги",
+      "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_gimn_dekoratsiyam_6_/",
+      "country": "Россия"
+    },
+    {
+      "title": "Отражая небеса. Воды юсуповских владений",
+      "url": "https://arhangelskoe.su/events/exhibitions/vystavka_otrazhaya_nebesa_vody_yusupovskikh_vladeniy_6_/",
+      "start": "2027-01-02",
+      "end": "2027-12-26",
+      "note": "Водные пути в истории владений Юсуповых. Среди экспонатов — карта XVIII века и раскрашенная гравюра с видом Ниагарского водопада.",
+      "tags": [
+        "old",
+        "xix",
+        "russian"
+      ],
+      "venue": "Музей-усадьба «Архангельское», Западный флигель Дворца",
+      "city": "Архангельское",
+      "address": "Садовая улица, усадьба «Архангельское», Западный флигель Дворца",
+      "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_otrazhaya_nebesa_vody_yusupovskikh_vladeniy_6_/",
+      "country": "Россия"
+    },
+    {
+      "title": "Сюжеты и символы. Герои Эллады. Часть 2",
+      "url": "https://arhangelskoe.su/events/exhibitions/vystavka_syuzhety_i_simvoly_geroi_ellady_chast_2_6_/",
+      "start": "2027-01-02",
+      "end": "2027-02-23",
+      "note": "Заключительный показ цикла о мифологических сюжетах в усадьбе. Вторая часть имеет собственные даты и отдельную карточку.",
+      "tags": [
+        "old",
+        "xix"
+      ],
+      "venue": "Музей-усадьба «Архангельское», «Колоннада»",
+      "city": "Архангельское",
+      "address": "Садовая улица, усадьба «Архангельское», «Колоннада»",
+      "country": "Россия",
+      "lat": 55.7846331,
+      "lon": 37.2891824,
+      "address_source": "https://www.openstreetmap.org/way/217873165",
+      "coordinates_source": "https://www.openstreetmap.org/way/217873165"
     }
   ],
   "sources": [
