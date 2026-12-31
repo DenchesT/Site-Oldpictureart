@@ -468,7 +468,7 @@
       "country": "Россия",
       "start": "2026-05-29",
       "end": "2026-11-26",
-      "url": "https://museumpskov.ru/expositions?slug=vystavka_sovsem_ne_tot_plyushkin",
+      "url": "https://museumpskov.ru/news/yubilejnaya_vystavka_o_fedore_plyushkine_otkrylas_v_pskovskom_muzee",
       "note": "Около 600 предметов собрания Ф. М. Плюшкина и музеев: иконы, лицевое шитьё, портреты из Русского музея, фарфор Эрмитажа",
       "tags": [
         "russian",
@@ -479,7 +479,7 @@
       "museum": "Картинная галерея Псковского музея-заповедника",
       "address": "Улица Некрасова, 7, Псков",
       "address_source": "https://pskovmuseum.ru/",
-      "source": "https://museumpskov.ru/expositions?slug=vystavka_sovsem_ne_tot_plyushkin"
+      "source": "https://museumpskov.ru/news/yubilejnaya_vystavka_o_fedore_plyushkine_otkrylas_v_pskovskom_muzee"
     },
     {
       "title": "Окрестности Санкт-Петербурга в гравюрах и литографиях XIX века",
@@ -698,15 +698,15 @@
       "country": "Абхазия",
       "start": "2026-10-01",
       "end": "2026-12-13",
-      "url": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "url": "https://minkult.apsny.land/novosti/pyat-rabot-ivana-ajvazovskogo-predstavyat-na-vystavke-more-ne-volnuetsya",
       "note": "35 работ из трёх музеев, включая полотна Ивана Айвазовского, Валентина Серова и Константина Богаевского.",
       "tags": [
         "xix",
         "russian"
       ],
-      "source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "source": "https://minkult.apsny.land/novosti/pyat-rabot-ivana-ajvazovskogo-predstavyat-na-vystavke-more-ne-volnuetsya",
       "address": "Сухум, ул. Лакоба, 31",
-      "address_source": "https://minkult.apsny.land/afisha/vystavka-more-ne-volnuetsya",
+      "address_source": "https://minkult.apsny.land/novosti/pyat-rabot-ivana-ajvazovskogo-predstavyat-na-vystavke-more-ne-volnuetsya",
       "lat": 43.000539,
       "lon": 41.024835,
       "coordinates_source": "https://yandex.com/maps/org/tsentralny_vystavochny_zal_soyuza_khudozhnikov_respubliki_abkhaziya/1753494584/panorama/"
