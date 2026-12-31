@@ -6480,7 +6480,10 @@
       "city": "Архангельское",
       "address": "Садовая улица, усадьба «Архангельское», «Каприз»",
       "address_source": "https://arhangelskoe.su/events/exhibitions/lyudi_lvy_orly_i_kuropatki_dalnevostochnyy_farfor_iz_sobraniya_knyazey_yusupovykh/",
-      "country": "Россия"
+      "country": "Россия",
+      "lat": 55.7855672,
+      "lon": 37.2817024,
+      "coordinates_source": "https://www.openstreetmap.org/way/93638131"
     },
     {
       "title": "Оборотная сторона",
@@ -6496,7 +6499,10 @@
       "city": "Архангельское",
       "address": "Садовая улица, усадьба «Архангельское», «Каприз»",
       "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_oborotnaya_storona_marki_na_izdeliyakh_masterskoy_knyazya_n_b_yusupova_v_arkhangelskom_1818/",
-      "country": "Россия"
+      "country": "Россия",
+      "lat": 55.7855672,
+      "lon": 37.2817024,
+      "coordinates_source": "https://www.openstreetmap.org/way/93638131"
     },
     {
       "title": "Гимн декорациям",
@@ -6511,7 +6517,10 @@
       "city": "Архангельское",
       "address": "Садовая улица, усадьба «Архангельское», Театр Гонзаги",
       "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_gimn_dekoratsiyam_6_/",
-      "country": "Россия"
+      "country": "Россия",
+      "lat": 55.7865233,
+      "lon": 37.2795419,
+      "coordinates_source": "https://www.openstreetmap.org/way/217170060"
     },
     {
       "title": "Отражая небеса. Воды юсуповских владений",
@@ -6528,7 +6537,10 @@
       "city": "Архангельское",
       "address": "Садовая улица, усадьба «Архангельское», Западный флигель Дворца",
       "address_source": "https://arhangelskoe.su/events/exhibitions/vystavka_otrazhaya_nebesa_vody_yusupovskikh_vladeniy_6_/",
-      "country": "Россия"
+      "country": "Россия",
+      "lat": 55.788182,
+      "lon": 37.284173,
+      "coordinates_source": "https://yandex.com/maps/org/zapadny_fligel_dvortsa_yusupovykh/2156489086/"
     },
     {
       "title": "Сюжеты и символы. Герои Эллады. Часть 2",
