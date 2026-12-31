@@ -472,6 +472,8 @@ ok("длинная заметка отображается целиком", long
 # В календаре Эрмитажа портрет Жозефины выставлен до июня 2030 года.
 # Сверяем обе даты и источник, чтобы опечатка в любой из дат по-прежнему выявлялась.
 confirmed_periods = {
+    # На 31.12.2026 карточка выставки и календарь https://serpuhov-museum.ru/vistavki/ совпадают.
+    ("https://serpuhov-museum.ru/vistavki/pravoslavnye-drevnosti-serpuhovskogo-kraya/", "2025-04-23", "2030-03-31"),
     ("https://www.hermitagemuseum.org/what-s-on/josephine?lng=ru", "2026-09-28", "2030-06-30"),
 }
 unverified_periods = [

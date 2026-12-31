@@ -890,5 +890,125 @@
       "address": "St. Alban-Graben 20, Базель",
       "country": "Швейцария"
     }
+  },
+  "Музей изящных искусств Хьюстона, корпус Бек, Хьюстон": {
+    "lat": 29.725082,
+    "lon": -95.3894815,
+    "display_name": "Audrey Jones Beck Building, 5601, Main Street, University Place, Хьюстон, Harris County, Техас, 77001, Соединённые Штаты Америки",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "5601 Main Street, Houston",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 29.725082,
+      "lon": -95.3894815,
+      "country": "Соединённые Штаты Америки"
+    }
+  },
+  "Музей изящных искусств Хьюстона, корпус Киндер, Хьюстон": {
+    "lat": 29.726547,
+    "lon": -95.3897532,
+    "display_name": "Nancy and Rich Kinder Building, 5500, Main Street, Museum District, Хьюстон, Harris County, Техас, 77004, Соединённые Штаты Америки",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "5500 Main Street, Houston",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 29.726547,
+      "lon": -95.3897532,
+      "address": "5500 Main Street, Хьюстон",
+      "country": "Соединённые Штаты Америки"
+    }
+  },
+  "Государственный музей Востока, главное здание, Москва": {
+    "lat": 55.7562613,
+    "lon": 37.600409,
+    "display_name": "12А с2, Никитский бульвар, 47, Пресненский район, Москва, Центральный федеральный округ, 119019, Россия",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "building=yes",
+    "query": "Никитский бульвар, 12А, Москва",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 55.7562613,
+      "lon": 37.600409,
+      "address": "Никитский бульвар, 12А с2, Москва",
+      "country": "Россия",
+      "site_candidate": "https://new.orientmuseum.ru/?lang=en"
+    }
+  },
+  "Серпуховский историко-художественный музей, усадьба Мараевых, Серпухов": {
+    "lat": 54.9036204,
+    "lon": 37.4248956,
+    "display_name": "Серпуховский историко-художественный музей, 87, улица Чехова, Серпухов, городской округ Серпухов, Московская область, Центральный федеральный округ, 142000, Россия",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "Улица Чехова, 87, Серпухов",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 54.9036204,
+      "lon": 37.4248956,
+      "address": "улица Чехова, 87, Серпухов",
+      "country": "Россия"
+    }
+  },
+  "Выставочный комплекс Государственного исторического музея, Москва": {
+    "lat": 55.756272,
+    "lon": 37.6186895,
+    "display_name": "Музей Отечественной войны 1812 года, 2/3, площадь Революции, 2, Тверской район, Москва, Центральный федеральный округ, 109012, Россия",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "Площадь Революции, 2/3, Москва",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 55.756272,
+      "lon": 37.6186895,
+      "address": "площадь Революции, 2/3, Москва",
+      "site": "https://shm.ru/museum/mov/",
+      "country": "Россия"
+    }
+  },
+  "Музей Гренобля, Гренобль": {
+    "lat": 45.1949735,
+    "lon": 5.732253,
+    "display_name": "Musée de Grenoble, 5, Place de Lavalette, Hyper Centre, Secteur 2, Гренобль, Grenoble, Изер, Овернь — Рона — Альпы, Метрополия Франции, 38000, Франция",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "5, place Lavalette, Grenoble",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 45.1949735,
+      "lon": 5.732253,
+      "country": "Франция"
+    }
+  },
+  "Музей Всемирной выставки, Шанхай": {
+    "lat": 31.1963683,
+    "lon": 121.4776707,
+    "display_name": "世博会博物馆, 818, 蒙自路, 五里桥, 五里桥街道, Шанхай, Хуанпу, Шанхай, 200023, Китай",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "tourism=museum",
+    "query": "818 Mengzi Road, Huangpu, Shanghai",
+    "hint": "",
+    "lookup_details": true,
+    "details": {
+      "lat": 31.1963683,
+      "lon": 121.4776707,
+      "address": "蒙自路 818, Шанхай",
+      "site": "http://www.expo-museum.cn/sbbwg/n55/index.html",
+      "country": "Китай"
+    }
   }
 }

@@ -5295,6 +5295,491 @@
       ],
       "title_orig": "Ancient Andean Textiles",
       "free": true
+    },
+    {
+      "title": "Тайны Иродиады. Расследование в музее Фабра",
+      "title_orig": "Les Mystères d’Hérodiade, enquête au musée Fabre",
+      "venue": "Музей Фабра",
+      "city": "Монпелье",
+      "address": "Boulevard Bonne Nouvelle, Montpellier",
+      "country": "Франция",
+      "address_source": "https://museefabre.fr/",
+      "start": "2026-12-18",
+      "end": "2027-04-18",
+      "url": "https://museefabre.fr/node/1619",
+      "note": "Картины и гравюры 1620-х годов помогают разобраться в истории авторства «Иродиады» из собрания музея.",
+      "tags": [
+        "old"
+      ]
+    },
+    {
+      "title": "Того Сэйдзи. К 130-летию со дня рождения",
+      "title_orig": "生誕130年 東郷青児展",
+      "venue": "Музей искусств SOMPO",
+      "city": "Токио",
+      "address": "1-26-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+      "country": "Япония",
+      "address_source": "https://www.sompo-museum.org/en/",
+      "start": "2027-01-09",
+      "end": "2027-02-21",
+      "url": "https://www.sompo-museum.org/en/exhibitions/2025/togoseiji-130th-anniversary/",
+      "note": "Ретроспектива японского художника от ранних авангардных работ до поздних полотен. В экспозиции также представлены иллюстрации и книжное оформление.",
+      "tags": [
+        "modern",
+        "east"
+      ]
+    },
+    {
+      "title": "Французская мода. Искусство элегантности",
+      "title_orig": "Mode Française — L’Art de l’élégance",
+      "venue": "Музей искусств SOMPO",
+      "city": "Токио",
+      "address": "1-26-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+      "country": "Япония",
+      "address_source": "https://www.sompo-museum.org/en/",
+      "start": "2027-04-24",
+      "end": "2027-06-27",
+      "url": "https://www.sompo-museum.org/en/exhibitions/2026/mode_francaise/",
+      "note": "Перемены в женской моде от Второй империи до 1920-х годов в живописи и печатной графике.",
+      "tags": [
+        "xix",
+        "modern"
+      ]
+    },
+    {
+      "title": "Барбизонская школа. Диалог пейзажистов по обе стороны Ла-Манша",
+      "title_orig": "Barbizon Painters: A Cross-Channel Dialogue of Landscapes",
+      "venue": "Музей искусств SOMPO",
+      "city": "Токио",
+      "address": "1-26-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo",
+      "country": "Япония",
+      "address_source": "https://www.sompo-museum.org/en/",
+      "start": "2027-09-18",
+      "end": "2027-12-12",
+      "url": "https://www.sompo-museum.org/en/exhibitions/2026/barbizon_school/",
+      "note": "Пейзажи из Национальных галерей Шотландии и японских собраний.",
+      "tags": [
+        "xix"
+      ]
+    },
+    {
+      "title": "Париж, Монмартр. На перекрёстке судеб художников",
+      "title_orig": "パリ・モンマルトル 芸術家の交差点―浮世と芸術が交わる街で",
+      "venue": "Художественный музей Мицубиси Итигокан",
+      "address": "2-6-2 Marunouchi, Chiyoda-ku, Tokyo",
+      "address_source": "https://mimt.jp/access",
+      "city": "Токио",
+      "country": "Япония",
+      "lat": 35.67847,
+      "lon": 139.76316,
+      "start": "2027-02-20",
+      "end": "2027-05-23",
+      "url": "https://mimt.jp/ex_sp/montmartre/teaser/",
+      "note": "Монмартр конца XIX века в живописи и рисунках Анри де Тулуз-Лотрека, Сюзанны Валадон и их современников.",
+      "tags": [
+        "xix",
+        "modern"
+      ]
+    },
+    {
+      "title": "Жизнь Киото. Двадцать четыре сезона",
+      "title_orig": "京都国立近代美術館所蔵作品にみる 京のくらし――二十四節気を愉しむ",
+      "venue": "Художественный музей Мицубиси Итигокан",
+      "address": "2-6-2 Marunouchi, Chiyoda-ku, Tokyo",
+      "address_source": "https://mimt.jp/access",
+      "city": "Токио",
+      "country": "Япония",
+      "lat": 35.67847,
+      "lon": 139.76316,
+      "start": "2027-06-18",
+      "end": "2027-09-12",
+      "url": "https://mimt.jp/exhibition/",
+      "note": "Годовой круг праздников и природных явлений в произведениях из Национального музея современного искусства в Киото. В первой части покажут ширму Китадзавы Эйгэцу 1936 года.",
+      "tags": [
+        "modern",
+        "east"
+      ]
+    },
+    {
+      "title": "Иллюзия знания. Корея XVIII–XX веков",
+      "title_orig": "Le savoir en trompe-l’œil. Corée, 18e-20e s.",
+      "venue": "Музей Гиме",
+      "address": "6 place d’Iéna, Paris",
+      "address_source": "https://www.openstreetmap.org/way/79641993",
+      "city": "Париж",
+      "country": "Франция",
+      "coordinates_source": "https://www.openstreetmap.org/way/79641993",
+      "lat": 48.865379,
+      "lon": 2.2935933,
+      "start": "2026-09-16",
+      "end": "2027-01-04",
+      "url": "https://www.guimet.fr/fr/expositions/le-savoir-en-trompe-loeil-coree-18e-20e-s",
+      "note": "Корейские ширмы с изображениями книг, полок и предметов кабинета учёного.",
+      "tags": [
+        "east"
+      ]
+    },
+    {
+      "title": "Искусство японской ширмы",
+      "title_orig": "L’art du paravent japonais",
+      "venue": "Музей Гиме",
+      "address": "6 place d’Iéna, Paris",
+      "address_source": "https://www.openstreetmap.org/way/79641993",
+      "city": "Париж",
+      "country": "Франция",
+      "coordinates_source": "https://www.openstreetmap.org/way/79641993",
+      "lat": 48.865379,
+      "lon": 2.2935933,
+      "start": "2027-03-10",
+      "end": "2027-07-05",
+      "url": "https://www.guimet.fr/fr/expositions/exposition-lart-du-paravent-japonais",
+      "note": "Японская ширма как произведение живописи и часть интерьера.",
+      "tags": [
+        "east"
+      ]
+    },
+    {
+      "title": "Пряности и чудеса. Плавание по Индийскому океану",
+      "title_orig": "Épices et merveilles. Naviguer sur l’océan Indien",
+      "venue": "Музей Гиме",
+      "address": "6 place d’Iéna, Paris",
+      "address_source": "https://www.openstreetmap.org/way/79641993",
+      "city": "Париж",
+      "country": "Франция",
+      "coordinates_source": "https://www.openstreetmap.org/way/79641993",
+      "lat": 48.865379,
+      "lon": 2.2935933,
+      "start": "2027-05-12",
+      "end": "2027-09-06",
+      "url": "https://www.guimet.fr/fr/actualites-du-musee/exposition-epices-et-merveilles-naviguer-sur-locean-indien",
+      "note": "Парижская версия проекта с Лувром Абу-Даби о морских путях и культурных связях от Античности до XVII века.",
+      "tags": [
+        "east",
+        "old"
+      ]
+    },
+    {
+      "title": "Американский модернизм из собрания Чарльза Батта",
+      "title_orig": "American Modernism from the Charles Butt Collection",
+      "venue": "Музей изящных искусств Хьюстона, корпус Бек",
+      "city": "Хьюстон",
+      "address": "5601 Main Street, Houston",
+      "country": "США",
+      "address_source": "https://www.mfah.org/visit/accessibility-resources",
+      "start": "2026-10-25",
+      "end": "2027-01-18",
+      "url": "https://www.mfah.org/art/exhibitions/american-modernism-from-the-charles-butt-collection",
+      "note": "В числе участников выставки — Артур Доув, Марсден Хартли и Джон Марин.",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "title": "Суть дизайна. Искусство парфюмерного флакона",
+      "title_orig": "The Essence of Design: The Art of the Perfume Bottle",
+      "venue": "Музей изящных искусств Хьюстона, корпус Бек",
+      "city": "Хьюстон",
+      "address": "5601 Main Street, Houston",
+      "country": "США",
+      "address_source": "https://www.mfah.org/visit/accessibility-resources",
+      "start": "2026-11-11",
+      "end": "2027-10-24",
+      "url": "https://www.mfah.org/art/exhibitions/the-essence-of-design-the-art-of-the-perfume-bottle",
+      "note": "История художественного оформления флаконов на примере собрания Элис и Майка Хогг.",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "title": "Прикосновение художника. Целительная сила искусства",
+      "title_orig": "Artist’s Touch/Healing Impulse: Selections from the Department of Prints & Drawings",
+      "venue": "Музей изящных искусств Хьюстона, корпус Киндер",
+      "city": "Хьюстон",
+      "address": "5500 Main Street, Houston",
+      "country": "США",
+      "address_source": "https://www.mfah.org/visit/accessibility-resources",
+      "start": "2026-09-05",
+      "end": "2027-03-21",
+      "url": "https://www.mfah.org/art/exhibitions/artists-touch-healing-impulse",
+      "note": "Четыре раздела из собрания графики музея, включая американские акварели рубежа XIX и XX веков.",
+      "tags": [
+        "xix",
+        "modern"
+      ]
+    },
+    {
+      "title": "Многоликие Балканы",
+      "venue": "Музей имени Андрея Рублёва",
+      "address": "Андроньевская площадь, 10, Москва",
+      "address_source": "https://www.rublev-museum.ru/poster/exhibition/5502/",
+      "city": "Москва",
+      "country": "Россия",
+      "lat": 55.74927,
+      "lon": 37.6701,
+      "start": "2026-12-03",
+      "end": "2027-02-07",
+      "url": "https://www.rublev-museum.ru/poster/exhibition/5615/",
+      "note": "Иконы, гравюры, резные кресты и серебро из Греции, Македонии, Сербии, Болгарии и с Афона.",
+      "tags": [
+        "old"
+      ]
+    },
+    {
+      "title": "Отечество в звуках и красках",
+      "venue": "Музей имени Андрея Рублёва",
+      "address": "Андроньевская площадь, 10, Москва",
+      "address_source": "https://www.rublev-museum.ru/poster/exhibition/5502/",
+      "city": "Москва",
+      "country": "Россия",
+      "lat": 55.74927,
+      "lon": 37.6701,
+      "start": "2026-11-12",
+      "end": "2027-01-24",
+      "url": "https://www.rublev-museum.ru/poster/exhibition/5586/",
+      "note": "Образ Святой Троицы в русской иконописи и литургических песнопениях. В центре выставки — икона рубежа XVI и XVII веков.",
+      "tags": [
+        "old",
+        "russian"
+      ]
+    },
+    {
+      "title": "Век археологии. Люди. Экспедиции. Находки",
+      "venue": "Государственный музей Востока, главное здание",
+      "city": "Москва",
+      "address": "Никитский бульвар, 12А, Москва",
+      "country": "Россия",
+      "address_source": "https://www.orientmuseum.ru/museum/kontakti/index.php",
+      "start": "2026-11-26",
+      "end": "2027-03-09",
+      "url": "https://www.orientmuseum.ru/vek_arheologii/index.php",
+      "note": "К столетию первой археологической экспедиции музея показывают резной декор дворца в Термезе и скульптуру буддийского центра Кара-тепе.",
+      "tags": [
+        "east",
+        "old"
+      ]
+    },
+    {
+      "title": "Язык цветов. Суфийские мистики и турецкие донжуаны",
+      "venue": "Государственный музей Востока, главное здание",
+      "city": "Москва",
+      "address": "Никитский бульвар, 12А, Москва",
+      "country": "Россия",
+      "address_source": "https://www.orientmuseum.ru/museum/kontakti/index.php",
+      "start": "2026-12-03",
+      "end": "2027-01-31",
+      "url": "https://www.orientmuseum.ru/yazik_cvetov/index.php",
+      "note": "Цветочные образы в искусстве Востока и ранние издания о символике цветов.",
+      "tags": [
+        "east"
+      ]
+    },
+    {
+      "title": "Фернан Леже. Формула стиля",
+      "venue": "«Арсенал» — Волго-Вятский филиал ГМИИ им. А. С. Пушкина",
+      "address": "Кремль, корпус 6, Нижний Новгород",
+      "address_source": "https://arsenal-museum.art",
+      "city": "Нижний Новгород",
+      "country": "Россия",
+      "museum": "Волго-Вятский филиал ГМИИ им. А. С. Пушкина (Арсенал)",
+      "start": "2026-10-20",
+      "end": "2027-01-24",
+      "url": "https://arsenal-museum.art/2026/fernand-leger/",
+      "note": "Цвет и форма в творчестве французского художника. Второй этаж правого крыла Арсенала.",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "title": "Вершины памяти. Анисимовы и Куприн",
+      "venue": "Серпуховский историко-художественный музей, галерея «Каретный сарай»",
+      "address": "Улица Чехова, 87, галерея «Каретный сарай», Серпухов",
+      "address_source": "https://serpuhov-museum.ru/",
+      "city": "Серпухов",
+      "country": "Россия",
+      "lat": 54.90407,
+      "lon": 37.42608,
+      "start": "2026-12-16",
+      "end": "2027-01-31",
+      "url": "https://serpuhov-museum.ru/vistavki/vershiny-pamyati-anisimovy-i-kupriny/",
+      "note": "Этюды и акварели Татьяны Анисимовой 1930-х годов, полевые дневники и фотографии кавказских экспедиций.",
+      "tags": [
+        "modern",
+        "russian"
+      ]
+    },
+    {
+      "title": "Манифест живописности. Владимир Клавихо-Телепнев и Николай Андреев",
+      "venue": "Серпуховский историко-художественный музей, усадьба Мараевых",
+      "city": "Серпухов",
+      "address": "Улица Чехова, 87, Серпухов",
+      "country": "Россия",
+      "address_source": "https://serpuhov-museum.ru/",
+      "start": "2026-12-11",
+      "end": "2027-05-30",
+      "url": "https://serpuhov-museum.ru/vistavki/manifest-zhivopisnosti-nikolaj-andreev-i-vladimir-klaviho-telepnev/",
+      "note": "Пикториальная фотография Николая Андреева начала XX века и её современное прочтение. Второй этаж особняка Мараевой.",
+      "tags": [
+        "modern",
+        "russian"
+      ]
+    },
+    {
+      "title": "Православные древности Серпуховского края",
+      "venue": "Серпуховский историко-художественный музей, усадьба Мараевых",
+      "city": "Серпухов",
+      "address": "Улица Чехова, 87, Серпухов",
+      "country": "Россия",
+      "address_source": "https://serpuhov-museum.ru/",
+      "start": "2025-04-23",
+      "end": "2030-03-31",
+      "url": "https://serpuhov-museum.ru/vistavki/pravoslavnye-drevnosti-serpuhovskogo-kraya/",
+      "note": "Иконы новгородской и московской школ, местные образы и памятники церковного искусства Нового времени.",
+      "tags": [
+        "old",
+        "russian"
+      ]
+    },
+    {
+      "title": "Терракотовые воины. Хранители вечности",
+      "venue": "Выставочный комплекс Государственного исторического музея",
+      "city": "Москва",
+      "country": "Россия",
+      "address": "Площадь Революции, 2/3, Москва",
+      "address_source": "https://shm.ru/shows/terrakotovye-voiny/",
+      "start": "2026-12-30",
+      "end": "2027-06-29",
+      "url": "https://shm.ru/shows/terrakotovye-voiny/",
+      "note": "Искусство древнего Китая из собраний музеев провинции Шэньси, в том числе фигуры терракотовой армии императора Цинь Шихуанди.",
+      "tags": [
+        "east",
+        "old"
+      ]
+    },
+    {
+      "title": "Народы России. Адыги (черкесы)",
+      "venue": "Государственный исторический музей, вход № 1",
+      "city": "Москва",
+      "country": "Россия",
+      "address": "Красная площадь, 1, Москва",
+      "address_source": "https://shm.ru/shows/vystavka-narody-rossii-adygi-cherkesy/",
+      "start": "2026-11-11",
+      "end": "2027-02-15",
+      "url": "https://shm.ru/shows/vystavka-narody-rossii-adygi-cherkesy/",
+      "note": "Старинное золотное шитьё, украшения, оружие и доспехи из собраний Исторического музея и Национального музея Республики Адыгея. Зал № 36.",
+      "tags": [
+        "old",
+        "russian"
+      ]
+    },
+    {
+      "title": "Искусство и изобилие. Американские лоскутные одеяла",
+      "venue": "Институт искусств Миннеаполиса",
+      "city": "Миннеаполис",
+      "country": "США",
+      "address": "2400 Third Avenue South, Minneapolis, MN 55404",
+      "address_source": "https://new.artsmia.org/exhibitions",
+      "title_orig": "Artistry and Abundance: American Crazy Quilts",
+      "start": "2027-06-19",
+      "end": "2028-05-21",
+      "url": "https://new.artsmia.org/exhibition/american-crazy-quilts",
+      "note": "Американские текстильные панно и одеяла конца XIX века из лоскутов шёлка и бархата с орнаментальной вышивкой. Зал 281.",
+      "tags": [
+        "xix"
+      ]
+    },
+    {
+      "title": "Живопись огнём. Сюзанна де Кур и искусство эмали",
+      "url": "https://www.frick.org/exhibitions/de_court",
+      "start": "2027-04-08",
+      "end": "2027-07-12",
+      "note": "Около 45 произведений мастера расписной эмали, работавшей в Лиможе на рубеже XVI и XVII веков.",
+      "tags": [
+        "old"
+      ],
+      "venue": "Коллекция Фрика",
+      "city": "Нью-Йорк",
+      "lat": 40.7712589,
+      "lon": -73.9671675,
+      "country": "США",
+      "address": "1 East 70th Street, New York",
+      "address_source": "https://www.openstreetmap.org/node/14075405131",
+      "coordinates_source": "https://www.openstreetmap.org/node/14075405131",
+      "title_orig": "Painting with Fire: Susanne de Court and the Art of Enamel"
+    },
+    {
+      "title": "Филарете. У истоков Ренессанса",
+      "url": "https://www.frick.org/exhibitions/filarete",
+      "start": "2027-10-13",
+      "end": "2028-01-10",
+      "note": "Бронзы Антонио Аверлино, известного под именем Филарете, и его обращение к искусству Античности.",
+      "tags": [
+        "old"
+      ],
+      "venue": "Коллекция Фрика",
+      "city": "Нью-Йорк",
+      "lat": 40.7712589,
+      "lon": -73.9671675,
+      "country": "США",
+      "address": "1 East 70th Street, New York",
+      "address_source": "https://www.openstreetmap.org/node/14075405131",
+      "coordinates_source": "https://www.openstreetmap.org/node/14075405131",
+      "title_orig": "Filarete: Founder of the Renaissance"
+    },
+    {
+      "title": "Вильгельм Хаммерсхёй. Картины дома",
+      "url": "https://www.frick.org/exhibitions/hammershoi",
+      "start": "2027-11-11",
+      "end": "2028-02-14",
+      "note": "Нью-йоркский показ серии интерьеров датского живописца.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Коллекция Фрика",
+      "city": "Нью-Йорк",
+      "lat": 40.7712589,
+      "lon": -73.9671675,
+      "country": "США",
+      "address": "1 East 70th Street, New York",
+      "address_source": "https://www.openstreetmap.org/node/14075405131",
+      "coordinates_source": "https://www.openstreetmap.org/node/14075405131",
+      "title_orig": "Vilhelm Hammershøi: Pictures from Home"
+    },
+    {
+      "title": "Истории пейзажа. От Моне до Хокни",
+      "url": "https://www.museedegrenoble.fr/3348-histoires-de-paysages.-de-monet-a-hockney-1890-2026.htm",
+      "start": "2027-03-06",
+      "end": "2027-07-04",
+      "note": "Расширенная версия парижского проекта о пейзаже с 1890 года до наших дней.",
+      "tags": [
+        "xix",
+        "modern"
+      ],
+      "venue": "Музей Гренобля",
+      "city": "Гренобль",
+      "country": "Франция",
+      "address": "5, place Lavalette, Grenoble",
+      "address_source": "https://www.museedegrenoble.fr/3348-histoires-de-paysages.-de-monet-a-hockney-1890-2026.htm",
+      "title_orig": "Histoires de paysages. De Monet à Hockney (1890-2026)"
+    },
+    {
+      "title": "Сокровища Кремля. От Петра Великого до Екатерины Великой",
+      "url": "https://kreml.ru/ru/news/vystavka-sokrovishha-kremlia-ot-petra-velikogo-do-e",
+      "start": "2026-11-19",
+      "end": "2027-03-07",
+      "note": "Придворное искусство России XVIII века, ювелирные украшения, костюмы и оружие из собрания Музеев Московского Кремля.",
+      "tags": [
+        "old",
+        "russian"
+      ],
+      "venue": "Музей Всемирной выставки",
+      "city": "Шанхай",
+      "country": "Китай",
+      "address": "818 Mengzi Road, Huangpu, Shanghai",
+      "address_source": "https://english.shanghai.gov.cn/en-ArtExhibitions/20261124/9c972a9f468d47689855bc6ddef5d4ba.html",
+      "source": "https://kreml.ru/exhibitions",
+      "free": true,
+      "title_orig": "Treasures of the Kremlin: From Peter the Great to Catherine the Great"
     }
   ],
   "sources": [
