@@ -254,6 +254,10 @@
     "site": "https://permartmuseum.ru",
     "address": "улица Советская, 1, корпус 5, Пермь"
   },
+  "Музей Карнавале, Париж": {
+    "site": "https://www.carnavalet.paris.fr/",
+    "address": "23 rue Madame de Sévigné, 75003 Paris"
+  },
   "Музей д’Орсе, Париж": {
     "site": "https://www.musee-orsay.fr",
     "address": "1 Rue de la Légion d'Honneur, Paris"

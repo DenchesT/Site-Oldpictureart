@@ -752,5 +752,15 @@
     "display_name": "Музей искусств Толидо, Толидо",
     "source": "override",
     "precision": "exact"
+  },
+  "Музей Карнавале, Париж": {
+    "lat": 48.8570674,
+    "lon": 2.3628706,
+    "display_name": "23, Rue Madame de Sévigné, Quartier des Archives, III округ, Париж, Иль-де-Франс, Метрополия Франции, 75003, Франция",
+    "source": "nominatim",
+    "precision": "exact",
+    "kind": "place=house",
+    "query": "23 rue Madame de Sévigné, 75003 Paris",
+    "hint": "23 rue Madame de Sévigné, 75003 Paris\n"
   }
 }

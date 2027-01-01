@@ -6211,5 +6211,59 @@
         "still-life": 0.117
       }
     }
+  },
+  {
+    "id": 665,
+    "date": "2027-01-01",
+    "filename": "cadolle-vid-na-parizh-s-triumfalnoi-arki-na-ploschadi-zv-1843.html",
+    "images": [
+      "images/cadolle-vid-na-parizh-s-triumfalnoi-arki-na-ploschadi-zv-1843-1.jpg"
+    ],
+    "hires": [],
+    "thumbs": [
+      "images/thumbs/cadolle-vid-na-parizh-s-triumfalnoi-arki-na-ploschadi-zv-1843.jpg"
+    ],
+    "links": [],
+    "artist": "Огюст Жан-Батист Антуан Кадоль",
+    "title": "Vue de Paris, prise de l'arc de triomphe de l'Étoile (Вид на Париж с Триумфальной арки на площади Звезды), 1843",
+    "medium": "Холст, масло, 48,8 x 83,6 см",
+    "material": "Холст",
+    "techniques": [
+      "масло"
+    ],
+    "size": "48,8 x 83,6 см",
+    "museum": "Музей Карнавале, Париж",
+    "history": [],
+    "description": "На переднем плане - таможенные павильоны стены Генеральных откупщиков (застава Нёйи), построенные по проекту Клода-Никола Леду. За левым павильоном - застройка на месте бывшего сада Божон с ветряной мельницей. На заднем плане слева - холм Монмартр.",
+    "urls": [
+      "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/vue-de-paris-prise-de-l-arc-de-triomphe-de-l-etoile#infos-principales"
+    ],
+    "tags": [
+      "cadolle",
+      "carnavalet",
+      "картина"
+    ],
+    "raw": "Огюст Жан-Батист Антуан Кадоль\n⸻\nVue de Paris, prise de l'arc de triomphe de l'Étoile (Вид на Париж с Триумфальной арки на площади Звезды), 1843\n⸻\nХолст, масло, 48,8 x 83,6 см\n⸻\nМузей Карнавале, Париж\n⸻\nНа переднем плане - таможенные павильоны стены Генеральных откупщиков (застава Нёйи), построенные по проекту Клода-Никола Леду. За левым павильоном - застройка на месте бывшего сада Божон с ветряной мельницей. На заднем плане слева - холм Монмартр.\n⸻\nhttps://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/vue-de-paris-prise-de-l-arc-de-triomphe-de-l-etoile#infos-principales\n⸻\n#cadolle@oldpictureart \n#carnavalet@oldpictureart \n#картина@oldpictureart\n",
+    "creation_year": 1843,
+    "card": "images/cards/cadolle-vid-na-parizh-s-triumfalnoi-arki-na-ploschadi-zv-1843.jpg",
+    "auto_topics": {
+      "model": "clip-vit-b32-q8-v1",
+      "image": "222dce466774c63dca2726614eb86f1ce851ec1270775b2ab77d52a0d17c6eb3",
+      "scores": {
+        "landscape": 0.515,
+        "people": -0.673,
+        "city": 3.073,
+        "night": -2.037,
+        "water": -2.045,
+        "winter": -1.037,
+        "portrait": -3.435,
+        "animals": -0.971,
+        "mountains": -1.705,
+        "interior": 1.282,
+        "bridges": 1.457,
+        "paris": 6.905,
+        "still-life": -1.33
+      }
+    }
   }
 ]
