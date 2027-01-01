@@ -1,5 +1,5 @@
 # Только для локального распознавания в .opa-cache/clip/env.
-numpy==2.2.6
-onnxruntime==1.23.2
+numpy==2.6.0
+onnxruntime==1.32.0
 tokenizers==0.21.4
 Pillow==13.0.0
